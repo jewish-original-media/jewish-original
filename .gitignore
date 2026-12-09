@@ -19,6 +19,9 @@
 
 # platform
 .vercel
+.open-next
+.wrangler
+.dev.vars*
 
 # logs and editor files
 *.log
