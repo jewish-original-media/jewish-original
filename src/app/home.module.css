@@ -3571,3 +3571,65 @@
     gap: 4rem;
   }
 }
+
+/* Folk-art accents: warm grain, little stars, vine dividers */
+.livingArchive {
+  --folk-orange: #e0742f;
+  position: relative;
+}
+
+.livingArchive::after {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background: url("/art/grain.svg");
+  content: "";
+  mix-blend-mode: soft-light;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.sectionLabel::before {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.55em;
+  vertical-align: -0.12em;
+  background: var(--folk-orange, #e0742f);
+  clip-path: polygon(
+    50% 0,
+    62% 25%,
+    93% 25%,
+    75% 50%,
+    93% 75%,
+    62% 75%,
+    50% 100%,
+    38% 75%,
+    7% 75%,
+    25% 50%,
+    7% 25%,
+    38% 25%
+  );
+  content: "";
+}
+
+.newsletter,
+.support {
+  position: relative;
+}
+
+.newsletter::before,
+.support::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4.5rem;
+  background: url("/art/folk-strip.svg") center / 720px auto repeat-x;
+  content: "";
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.support::before {
+  filter: brightness(0.25);
+  opacity: 0.35;
+}

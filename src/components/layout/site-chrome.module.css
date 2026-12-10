@@ -982,3 +982,22 @@
     background-position: 100% 0;
   }
 }
+
+/* Folk-art header: faint hand-drawn stars, hamsas and flowers over grain */
+.header::before {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-night) 70%, transparent),
+      color-mix(in srgb, var(--color-night) 90%, transparent)
+    ),
+    url("/art/grain.svg"),
+    url("/art/folk-strip.svg") center 40% / 720px auto repeat-x,
+    radial-gradient(
+      60% 140% at 50% 0%,
+      rgb(224 116 47 / 0.28),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--color-night) 94%, transparent);
+  background-blend-mode: normal, soft-light, normal, normal, normal;
+}
