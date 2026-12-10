@@ -3534,3 +3534,40 @@
   display: block;
   margin-top: 0.5rem;
 }
+
+.newsletter {
+  background: var(--paper-soft, #f6f1e7);
+}
+
+.newsletterInner {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.newsletterTitle {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.newsletterCopy {
+  margin: 0;
+  max-width: 34rem;
+  line-height: 1.55;
+}
+
+.newsletterFrame {
+  width: 100%;
+  min-height: 15rem;
+  border: 0;
+  background: transparent;
+}
+
+@media (min-width: 56rem) {
+  .newsletterInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    gap: 4rem;
+  }
+}

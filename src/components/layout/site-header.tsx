@@ -32,7 +32,7 @@ export function SiteHeader({
   ribbon?: readonly SiteRibbonItem[];
 }) {
   const desktopNavigation = navigation.filter(
-    (item) => item.href !== "/podcasts" && item.href !== "/support",
+    (item) => item.href !== "/support",
   );
 
   return (
@@ -57,9 +57,6 @@ export function SiteHeader({
         </div>
 
         <div className={styles.headerActions}>
-          <Link className={styles.quickLink} href="/podcasts">
-            Listen
-          </Link>
           <Link
             className={`${styles.quickLink} ${styles.support}`}
             href="/support"

@@ -5,6 +5,7 @@ import { HomeHistoryFeature } from "@/components/home/home-history-feature";
 import { HomeJewishToday } from "@/components/home/home-jewish-today";
 import { HomeLivingArchive } from "@/components/home/home-living-archive";
 import { HomeMasthead } from "@/components/home/home-masthead";
+import { HomeNewsletter } from "@/components/home/home-newsletter";
 import { HomeNews } from "@/components/home/home-news";
 import { HomeOriginals } from "@/components/home/home-originals";
 import { HomePodcastFeature } from "@/components/home/home-podcast-feature";
@@ -92,6 +93,8 @@ export function HomePageView({ data }: HomePageViewProps) {
           </div>
         </div>
       </section>
+
+      <HomeNewsletter />
 
       <section
         className={`${styles.band} ${styles.support}`}
