@@ -32,12 +32,14 @@ function LeadHistory({ entry }: { entry: HistoryEntrySummary }) {
 
   return (
     <article className={styles.historyLead}>
-      <HomeEditorialMedia
-        href={`/history/${entry.slug}`}
-        image={entry.primaryImage}
-        title={entry.title}
-        variant="lead"
-      />
+      {entry.primaryImage ? (
+        <HomeEditorialMedia
+          href={`/history/${entry.slug}`}
+          image={entry.primaryImage}
+          title={entry.title}
+          variant="lead"
+        />
+      ) : null}
       <p className={styles.historyCatalog}>Archive record</p>
       <p className={styles.historyDate}>{historyDate(entry)}</p>
       <h3 className={styles.historyTitle}>
@@ -86,12 +88,14 @@ function SupportingHistory({ entry }: { entry: HistoryEntrySummary }) {
 
   return (
     <article className={styles.supportingStory}>
-      <HomeEditorialMedia
-        href={`/history/${entry.slug}`}
-        image={entry.primaryImage}
-        title={entry.title}
-        variant="supporting"
-      />
+      {entry.primaryImage ? (
+        <HomeEditorialMedia
+          href={`/history/${entry.slug}`}
+          image={entry.primaryImage}
+          title={entry.title}
+          variant="supporting"
+        />
+      ) : null}
       <p className={styles.supportingDate}>{historyDate(entry)}</p>
       <h3 className={styles.supportingTitle}>
         <Link href={`/history/${entry.slug}`}>{entry.title}</Link>

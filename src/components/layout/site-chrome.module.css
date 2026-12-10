@@ -982,3 +982,22 @@
     background-position: 100% 0;
   }
 }
+
+/* Ticker: hide scrollbar and let only the main bar stay pinned on desktop */
+.dailyRibbonList {
+  scrollbar-width: none;
+}
+
+.dailyRibbonList::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .dailyRibbonList a {
+    min-height: 4rem;
+  }
+
+  .headerWithRibbon {
+    top: -4.2rem;
+  }
+}

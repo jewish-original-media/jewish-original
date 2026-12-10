@@ -36,7 +36,10 @@ export function SiteHeader({
   );
 
   return (
-    <header className={styles.header} data-site-header>
+    <header
+      className={`${styles.header} ${ribbon.length ? styles.headerWithRibbon : ""}`}
+      data-site-header
+    >
       <Container className={styles.bar}>
         <div className={styles.headerDate}>
           {today ? (

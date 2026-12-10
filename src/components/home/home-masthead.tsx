@@ -37,15 +37,9 @@ type HomeChapter = {
 
 type HomeMastheadProps = {
   chapters: HomeChapter[];
-  gregorianLabel: string;
-  hebrewDate?: string;
 };
 
-export function HomeMasthead({
-  chapters,
-  gregorianLabel,
-  hebrewDate,
-}: HomeMastheadProps) {
+export function HomeMasthead({ chapters }: HomeMastheadProps) {
   return (
     <section className={styles.masthead} aria-labelledby="home-masthead">
       <figure className={styles.heroFigure} data-home-hero>
@@ -120,10 +114,6 @@ export function HomeMasthead({
               Discover Jewish Today <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <p className={styles.mastheadMeta}>
-            <span>{gregorianLabel}</span>
-            {hebrewDate ? <span>{hebrewDate}</span> : null}
-          </p>
         </div>
       </div>
       <nav

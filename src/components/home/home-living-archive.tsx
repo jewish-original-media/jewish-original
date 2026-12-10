@@ -17,16 +17,16 @@ export function HomeLivingArchive() {
         <header className={styles.livingArchiveIntroduction}>
           <p className={styles.sectionLabel}>A living archive</p>
           <h2 className={styles.livingArchiveTitle} id="home-living-archive">
-            One people.
+            Dor l’dor.
             <br />
-            Many places.
+            Generation to generation,
             <br />
-            Time carried forward.
+            still here.
           </h2>
           <p className={styles.livingArchiveDek}>
-            Jewish identity has always moved through languages, cities, rituals,
-            arguments, melodies, and memory. These are not decorative fragments.
-            They are documented lives.
+            Jewish life has always traveled: through languages, cities, rituals,
+            arguments, and song. These are not museum pieces. They are real
+            lives, carried forward and documented.
           </p>
           <div className={styles.livingArchiveInvitation}>
             <p>
