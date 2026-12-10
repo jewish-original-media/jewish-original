@@ -2,6 +2,7 @@ import { cache } from "react";
 
 import type { HistoryEntrySummary } from "@/content/history/types";
 
+import { fetchSefariaPortionBrief } from "../../integrations/sefaria/calendar";
 import { fetchHebcalCalendar } from "../../integrations/hebcal/client";
 import {
   emptyJewishTodayDay,
@@ -76,11 +77,20 @@ export const getJewishToday = cache(async function getJewishToday(
 
     const fetchTorahPortionBrief =
       options.fetchTorahPortionBrief ?? getPublishedTorahBrief;
-    const brief = await fetchTorahPortionBrief({
+    const editorialBrief = await fetchTorahPortionBrief({
       canonicalTitle: mappedDay.parashah.title,
       observedOn: mappedDay.parashah.observedOn,
       hebcalSourceHref: mappedDay.parashah.sourceHref,
     }).catch(() => null);
+    const brief =
+      editorialBrief ??
+      (options.fetchTorahPortionBrief
+        ? null
+        : await fetchSefariaPortionBrief({
+            canonicalTitle: mappedDay.parashah.title,
+            observedOn: mappedDay.parashah.observedOn,
+            hebcalSourceHref: mappedDay.parashah.sourceHref,
+          }).catch(() => null));
 
     return brief
       ? {
