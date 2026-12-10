@@ -988,11 +988,11 @@
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--color-night) 70%, transparent),
-      color-mix(in srgb, var(--color-night) 90%, transparent)
+      color-mix(in srgb, var(--color-night) 38%, transparent),
+      color-mix(in srgb, var(--color-night) 62%, transparent)
     ),
     url("/art/grain.svg"),
-    url("/art/folk-strip.svg") center 40% / 720px auto repeat-x,
+    url("/art/folk-strip.svg") center 30% / 1000px auto repeat-x,
     radial-gradient(
       60% 140% at 50% 0%,
       rgb(224 116 47 / 0.28),
