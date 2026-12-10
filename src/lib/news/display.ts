@@ -19,13 +19,18 @@ export function newsIndexState(
 export function formatNewsTime(value: string) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
+  const parts = new Intl.DateTimeFormat("en-US", {
+    month: "long",
     day: "numeric",
-    hour: "numeric",
+    year: "numeric",
+    hour: "2-digit",
     minute: "2-digit",
+    hourCycle: "h23",
     timeZone: "America/New_York",
-  }).format(date);
+  }).formatToParts(date);
+  const get = (type: string) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("month")} ${get("day")}, ${get("year")} · ${get("hour")}:${get("minute")}`;
 }
 
 export function newsDeskLabel(desk: NewsDesk) {

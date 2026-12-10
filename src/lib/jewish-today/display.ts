@@ -5,10 +5,26 @@ export function firstSentence(
   if (!value) return undefined;
 
   const trimmed = value.trim();
-  const sentence = trimmed.match(/^.+?[.!?](?:\s|$)/u)?.[0]?.trim() ?? trimmed;
-  if (sentence.length <= maxLength) return sentence;
+  const wasCut = /(?:…|\.\.\.)$/u.test(trimmed);
+  const body = wasCut
+    ? trimmed.replace(/(?:…|\.\.\.)$/u, "").trimEnd()
+    : trimmed;
+  const sentence = body.match(/^.+?[.!?](?:\s|$)/u)?.[0]?.trim();
 
-  return `${sentence.slice(0, maxLength - 1).trimEnd()}…`;
+  // Prefer a complete sentence that fits.
+  if (sentence && sentence.length <= maxLength) return sentence;
+  if (!sentence && !wasCut && body.length <= maxLength) return body;
+
+  // Otherwise cut at a word boundary, never leaving a dangling word.
+  const dangling =
+    /\s(?:a|an|the|of|to|in|on|at|for|and|or|but|with|by|as|that|from|is|are|was)$/iu;
+  let cut = body.slice(0, maxLength - 1);
+  cut = cut.slice(
+    0,
+    cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : cut.length,
+  );
+  while (dangling.test(cut)) cut = cut.replace(dangling, "");
+  return `${cut.replace(/[,;:\s]+$/u, "")}…`;
 }
 
 export function calendarHighlights(input: {

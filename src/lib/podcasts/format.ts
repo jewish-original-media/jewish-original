@@ -69,3 +69,34 @@ export function excerptFromDescription(description: string, max = 220) {
   if (sentence && sentence.length <= max) return sentence;
   return `${compact.slice(0, max - 1).trimEnd()}…`;
 }
+
+const SMALL_WORDS = new Set([
+  "a",
+  "an",
+  "and",
+  "at",
+  "for",
+  "in",
+  "of",
+  "on",
+  "or",
+  "the",
+  "to",
+  "with",
+]);
+
+/** Converts ALL CAPS episode titles to normal title case; leaves others alone. */
+export function formatEpisodeTitle(title: string) {
+  const letters = title.replace(/[^A-Za-z]/gu, "");
+  if (letters.length < 4 || letters !== letters.toUpperCase()) return title;
+  return title
+    .toLowerCase()
+    .split(/(\s+)/u)
+    .map((word, index) =>
+      /^\s+$/u.test(word) || (index > 0 && SMALL_WORDS.has(word))
+        ? word
+        : word.charAt(0).toUpperCase() + word.slice(1),
+    )
+    .join("")
+    .replace(/\b(\d{4})\b/gu, "$1");
+}
