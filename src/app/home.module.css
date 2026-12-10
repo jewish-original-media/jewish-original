@@ -1917,7 +1917,7 @@
 
 .archiveObjectCaption {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem 1.5rem;
   padding: 1.1rem 0.65rem 0;
   color: rgb(255 255 255 / 0.58);
@@ -1950,7 +1950,8 @@
 .archiveObjectCaption a {
   min-height: 44px;
   color: inherit;
-  text-align: right;
+  overflow-wrap: anywhere;
+  text-align: left;
   text-decoration-color: rgb(210 144 70 / 0.6);
   text-underline-offset: 0.25rem;
 }
