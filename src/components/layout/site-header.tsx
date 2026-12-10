@@ -32,14 +32,11 @@ export function SiteHeader({
   ribbon?: readonly SiteRibbonItem[];
 }) {
   const desktopNavigation = navigation.filter(
-    (item) => item.href !== "/support",
+    (item) => item.href !== "/podcasts" && item.href !== "/support",
   );
 
   return (
-    <header
-      className={`${styles.header} ${ribbon.length ? styles.headerWithRibbon : ""}`}
-      data-site-header
-    >
+    <header className={styles.header} data-site-header>
       <Container className={styles.bar}>
         <div className={styles.headerDate}>
           {today ? (
@@ -57,6 +54,9 @@ export function SiteHeader({
         </div>
 
         <div className={styles.headerActions}>
+          <Link className={styles.quickLink} href="/podcasts">
+            Listen
+          </Link>
           <Link
             className={`${styles.quickLink} ${styles.support}`}
             href="/support"

@@ -6,7 +6,7 @@ import { EpisodeCard } from "@/components/podcasts/episode-card";
 import { FOUNDER_PHOTOS } from "@/content/media/public-assets";
 import type { PodcastShow } from "@/content/podcasts/types";
 import type { HomePodcastPresentation } from "@/features/homepage/podcasts";
-import { formatEpisodeTitle, formatPublishedDate } from "@/lib/podcasts/format";
+import { formatPublishedDate } from "@/lib/podcasts/format";
 import { podcastEpisodePath } from "@/lib/podcasts/urls";
 
 import styles from "@/app/home.module.css";
@@ -136,7 +136,7 @@ export function HomePodcastFeature({
                       <span className={styles.episodeRailDate}>
                         {formatPublishedDate(episode.publishedAt)}
                       </span>
-                      {formatEpisodeTitle(episode.title)}
+                      {episode.title}
                     </Link>
                   </li>
                 ))}

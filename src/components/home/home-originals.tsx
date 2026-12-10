@@ -11,12 +11,7 @@ import { firstSentence } from "@/lib/jewish-today/display";
 
 import styles from "@/app/home.module.css";
 
-export function HomeOriginals({
-  items: allItems,
-}: {
-  items: OriginalSummary[];
-}) {
-  const items = allItems.filter((item) => !isSampleOriginal(item.slug));
+export function HomeOriginals({ items }: { items: OriginalSummary[] }) {
   if (items.length === 0) return null;
 
   const [lead, ...rest] = items;
