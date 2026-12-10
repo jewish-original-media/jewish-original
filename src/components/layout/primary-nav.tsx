@@ -58,10 +58,6 @@ function PrimaryNavItem({ item }: { item: SiteNavItem }) {
       </Link>
       {item.children?.length ? (
         <div className={styles.megaPanel}>
-          <p className={styles.megaKicker}>{item.menuKicker ?? item.label}</p>
-          {item.menuIntroduction ? (
-            <p className={styles.megaIntroduction}>{item.menuIntroduction}</p>
-          ) : null}
           <ul>
             {item.children.map((child) => (
               <li key={`${child.href}-${child.label}`}>

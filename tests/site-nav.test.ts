@@ -12,15 +12,15 @@ import {
   siteSocial,
 } from "../src/lib/site";
 
-test("primary nav is one flat row and adds Originals, News and Events only when live", () => {
+test("primary nav stays short and adds Originals, News and Events only when live", () => {
   const baseline = resolvePrimaryNavigation();
   assert.deepEqual(
     baseline.map((item) => item.href),
     ["/today", "/history", "/podcasts", "/about", "/support"],
   );
   assert.ok(
-    baseline.every((item) => !item.children?.length),
-    "navigation has no dropdowns",
+    baseline.every((item) => (item.children?.length ?? 0) <= 3),
+    "dropdowns stay short",
   );
   assert.equal(
     baseline.some((item) => item.href === "/explore"),

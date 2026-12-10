@@ -1001,3 +1001,27 @@
     top: -4.2rem;
   }
 }
+
+/* Simple dropdowns: plain short lists, no kicker, intro or descriptions */
+.megaKicker,
+.megaIntroduction,
+.megaPanel a small {
+  display: none;
+}
+
+.megaPanel {
+  min-width: 14rem;
+  width: max-content;
+  max-width: 18rem;
+}
+
+.megaPanel {
+  left: 0;
+  translate: 0 0;
+  padding: 0.75rem 0.5rem;
+}
+
+.primaryNavItem:nth-last-child(-n + 2) .megaPanel {
+  left: auto;
+  right: 0;
+}

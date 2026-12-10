@@ -136,15 +136,43 @@ export function resolvePrimaryNavigation(input?: {
   originalEssays?: readonly { title: string; slug: string }[];
   onThisDayHref?: string;
 }): SiteNavItem[] {
-  // One flat row: every destination is a single click, with no dropdowns.
+  // Simple dropdowns: short plain lists, no descriptions.
+  const instagram = siteSocial[0];
   const items: Array<SiteNavItem | null> = [
-    { label: "Today", href: "/today" },
-    { label: "History", href: "/history" },
+    {
+      label: "Today",
+      href: "/today",
+      children: [
+        { label: "Jewish calendar", href: "/today#jewish-calendar" },
+        { label: "This week in Torah", href: "/today#weekly-torah" },
+        { label: "On This Day", href: "/today#today-in-history" },
+      ],
+    },
+    {
+      label: "History",
+      href: "/history",
+      children: [
+        { label: "The archive", href: "/history" },
+        { label: "Search the archive", href: "/explore" },
+      ],
+    },
     input?.newsLive ? { label: "News", href: "/news" } : null,
     input?.eventsLive ? { label: "Events", href: "/events" } : null,
     input?.originalsLive ? { label: "Originals", href: "/originals" } : null,
     { label: "Podcasts", href: "/podcasts" },
-    { label: "About", href: "/about" },
+    {
+      label: "About",
+      href: "/about",
+      children: [
+        { label: "Our story", href: "/about" },
+        {
+          label: "Instagram",
+          href: instagram.href,
+          external: true,
+          analyticsEvent: instagram.analyticsEvent,
+        },
+      ],
+    },
     { label: "Support", href: "/support", emphasis: true },
   ];
   return items.filter(isPresent);
