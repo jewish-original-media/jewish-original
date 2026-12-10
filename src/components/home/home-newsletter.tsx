@@ -1,6 +1,6 @@
 import styles from "@/app/home.module.css";
 
-const BEEHIIV_FORM_ID = "86ad59ad-b558-4e71-8d14-05c57517d8aa";
+const BEEHIIV_FORM_ID = "f72626a4-1683-4409-ba6f-5b85a2c17a71";
 
 export function HomeNewsletter() {
   return (
