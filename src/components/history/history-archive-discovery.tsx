@@ -196,9 +196,6 @@ export function HistoryArchiveDiscovery({
               </select>
             </div>
           </div>
-          <p className="history-discovery__search-help">
-            Date browse matches verified Gregorian anniversaries only.
-          </p>
           <div className="history-discovery__filter-actions">
             <button className="button button--secondary" type="submit">
               Apply filters
@@ -326,7 +323,7 @@ export function HistoryArchiveDiscovery({
         </div>
       ) : (
         <div className="history-archive-empty" role="status">
-          <h3>No reviewed stories match these filters.</h3>
+          <h3>No stories match these filters.</h3>
           <p>
             Try a broader search, remove a filter, or return to the full public
             archive.

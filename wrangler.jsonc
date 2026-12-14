@@ -37,6 +37,8 @@
     "vars": {
       "NEXT_PUBLIC_SITE_URL": "https://jewish-original.otd-jewishistory.workers.dev",
       "DEPLOY_ENV": "preview",
+      // Preview builds read the staging copy of the Sanity data.
+      "SANITY_DATASET": "staging",
     },
     "r2_buckets": [
       {

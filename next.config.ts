@@ -1,6 +1,8 @@
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 
+import removedHistorySlugs from "./scripts/history/data/removed-slugs.json";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
@@ -12,6 +14,13 @@ const nextConfig: NextConfig = {
         destination: "https://jewishoriginal.sanity.studio/:path*",
         permanent: false,
       },
+      // History entries removed when the archive was rebuilt from the
+      // founder CSV (written by scripts/history/import-founder-csv.ts).
+      ...(removedHistorySlugs as string[]).map((slug) => ({
+        source: `/history/${slug}`,
+        destination: "/history",
+        permanent: true,
+      })),
     ];
   },
   images: {

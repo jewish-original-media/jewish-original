@@ -9,7 +9,7 @@ This map says where a fact lives. It does not replace the linked documents.
 | Design                            | `docs/DESIGN_SYSTEM.md`                                                      |
 | Content model                     | `docs/CONTENT_MODEL.md`                                                      |
 | Launch readiness                  | `docs/launch-readiness/V1.md` (`docs/V1_LAUNCH.md` is a pointer)              |
-| History source files              | Canonical workbook + checksums in History docs                               |
+| History source files              | `scripts/history/data/jom-on-this-day.csv` (founder CSV, imported word for word) |
 | History editorial / public record | Sanity `development`                                                         |
 | News / Event public state         | Sanity `development`                                                         |
 | Originals public state            | Sanity `development` `article` documents                                     |

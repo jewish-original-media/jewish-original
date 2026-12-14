@@ -523,12 +523,7 @@ function publicationReadiness(document: SanityDocument | undefined) {
       });
     }
   }
-  if (!draft.citations?.length) {
-    errors.push({
-      message: "Add at least one citation before publication.",
-      path: ["citations"],
-    });
-  }
+  // Citations are optional: the founder CSV is the source of record.
   if (draft.primaryImage?.asset) {
     if (!draft.primaryImage.alt?.trim()) {
       errors.push({

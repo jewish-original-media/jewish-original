@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 
 import { ArchiveTrail } from "@/components/explore/archive-trail";
 import { HistoryBody } from "@/components/history/history-body";
-import { HistoryCitations } from "@/components/history/history-citations";
 import { HistoryEntryCard } from "@/components/history/history-entry-card";
 import {
   HistoryFeaturedMedia,
@@ -84,13 +83,6 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
     hasPublishedRelatedHistoryEntry(relationship.entry),
   );
   const eventLocation = historyEventLocation(entry);
-  const referenceCount =
-    entry.topics.length +
-    entry.people.length +
-    entry.places.length +
-    entry.geographicRegions.length +
-    entry.eras.length +
-    entry.organizations.length;
 
   return (
     <>
@@ -147,10 +139,6 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
 
             <div className="history-archive-rail">
               <p className="eyebrow">Archive record</p>
-              <p className="history-archive-rail__text">
-                Read the event, then follow its documented sources and archive
-                threads.
-              </p>
               <dl className="history-accession-list">
                 <div>
                   <dt>Date</dt>
@@ -162,14 +150,6 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
                     <dd>{eventLocation}</dd>
                   </div>
                 ) : null}
-                <div>
-                  <dt>Verified sources</dt>
-                  <dd>{entry.citations.length}</dd>
-                </div>
-                <div>
-                  <dt>Archive threads</dt>
-                  <dd>{referenceCount}</dd>
-                </div>
               </dl>
             </div>
           </Container>
@@ -198,27 +178,6 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
               ) : null}
 
               <HistoryBody value={entry.body} />
-              <HistoryCitations citations={entry.citations} preview={preview} />
-              {preview && !entry.citations.length ? (
-                <section
-                  className="history-sources"
-                  aria-labelledby="sources-pending-heading"
-                >
-                  <p className="eyebrow">Research trail</p>
-                  <h2
-                    className="history-section-title"
-                    id="sources-pending-heading"
-                  >
-                    Sources pending review
-                  </h2>
-                  <p className="text-charcoal mt-4 mb-0 max-w-xl text-sm leading-6">
-                    No citations are attached to this draft. Institutional
-                    sources must be reviewed before publication. This note is
-                    visible in preview only.
-                  </p>
-                </section>
-              ) : null}
-
               <section
                 className="history-closing"
                 aria-labelledby="share-heading"
@@ -268,42 +227,15 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
             </div>
 
             <aside className="history-metadata">
-              <div className="history-metadata__introduction">
-                <p className="eyebrow">Archive index</p>
-                <p>
-                  Every visible thread below comes from a reviewed relationship
-                  on this record.
-                </p>
-              </div>
               <HistoryReferenceList
                 filterType="topic"
                 heading="Topics"
                 items={entry.topics}
               />
               <HistoryReferenceList
-                filterType="person"
-                heading="People"
-                items={entry.people}
-              />
-              <HistoryReferenceList
-                filterType="place"
-                heading="Places"
-                items={entry.places}
-              />
-              <HistoryReferenceList
                 filterType="region"
                 heading="Regions"
                 items={entry.geographicRegions}
-              />
-              <HistoryReferenceList
-                filterType="era"
-                heading="Eras"
-                items={entry.eras}
-              />
-              <HistoryReferenceList
-                filterType="organization"
-                heading="Organizations"
-                items={entry.organizations}
               />
             </aside>
           </Container>

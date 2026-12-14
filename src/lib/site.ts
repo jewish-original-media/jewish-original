@@ -153,13 +153,13 @@ function historyMenuChildren(input?: {
     {
       label: "The archive",
       href: "/history",
-      description: "Reviewed On This Day entries",
+      description: "Every On This Day story",
     },
     onThisDay,
     {
       label: "Search the archive",
       href: "/explore",
-      description: "Topics, places, people, and threads",
+      description: "Search by topic, region, or date",
     },
     ...(input?.historyFacets ?? []).map((facet) => ({
       label: facet.name,
@@ -209,7 +209,7 @@ export function resolvePrimaryNavigation(input?: {
     {
       label: "On This Day",
       href: "/today#today-in-history",
-      description: "Reviewed historical anniversaries",
+      description: "Jewish history on this date",
     },
     input?.newsLive
       ? {

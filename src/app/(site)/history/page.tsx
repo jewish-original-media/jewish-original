@@ -94,16 +94,15 @@ export default async function HistoryIndexPage({
             <p className="history-date-line">{formatCivilDateLabel(today)}</p>
             <h1 className="history-display">Explore Jewish history.</h1>
             <p className="history-lede">
-              Search published stories by person, place, topic, or verified
-              Gregorian date.
+              Search our stories by topic, region, or date.
             </p>
           </div>
           <aside className="history-archive-rail">
             <p className="eyebrow">On this day</p>
             <p className="history-archive-rail__text">
               {publishedEntries.length === 1
-                ? "The collection begins with one published story. More will appear here as they are reviewed and approved."
-                : `${publishedEntries.length} reviewed stories, opened by topic, place, and date.`}
+                ? "The collection begins with one story."
+                : `${publishedEntries.length} stories, by topic, region, and date.`}
             </p>
             <p className="history-archive-rail__note">
               Historical dates use the civil Gregorian calendar in Eastern Time.

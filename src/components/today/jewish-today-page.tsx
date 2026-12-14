@@ -528,8 +528,7 @@ export function JewishTodayPage({
               ) : (
                 <>
                   <p className={styles.historyEmpty}>
-                    No verified Gregorian anniversary is published for this
-                    date.
+                    We don’t have a story for this date yet.
                   </p>
                   <Link className={styles.archiveLink} href="/history">
                     Browse the archive
