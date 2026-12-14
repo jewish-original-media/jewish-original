@@ -36,6 +36,25 @@ const paragraphs = (body: string) =>
     .map((p) => p.trim().replace(/\n/g, " "))
     .filter(Boolean);
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// Pages can be slow or briefly error while they are first rendered: retry.
+async function getPage(url: string) {
+  let last = "";
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(url);
+      const html = await res.text();
+      if (res.ok && html.includes('<h1 class="history-display">')) return html;
+      last = `HTTP ${res.status}`;
+    } catch (error) {
+      last = String(error);
+    }
+    await sleep(1500 * attempt);
+  }
+  throw new Error(last);
+}
+
 async function main() {
   const rows = parse(
     await readFile(resolve("scripts/history/data/jom-on-this-day.csv"), "utf8"),
@@ -51,7 +70,14 @@ async function main() {
   const seen = new Set<string>();
   const problems: string[] = [];
   for (const path of paths) {
-    const html = await (await fetch(`${base}${path}`)).text();
+    let html: string;
+    try {
+      html = await getPage(`${base}${path}`);
+    } catch (error) {
+      problems.push(`COULD NOT LOAD: ${path} (${(error as Error).message})`);
+      continue;
+    }
+    await sleep(150);
     const title = decode(
       html.match(/<h1 class="history-display">([\s\S]*?)<\/h1>/)?.[1] ?? "",
     );
@@ -74,8 +100,12 @@ async function main() {
       );
     }
   }
-  for (const r of rows)
-    if (!seen.has(r.title)) problems.push(`MISSING ON SITE: "${r.title}"`);
+  const unloaded = problems.some((p) => p.startsWith("COULD NOT LOAD"));
+  if (!unloaded) {
+    for (const r of rows) {
+      if (!seen.has(r.title)) problems.push(`MISSING ON SITE: "${r.title}"`);
+    }
+  }
 
   console.log(
     `${base}: ${paths.length} history pages, ${rows.length} CSV entries`,
