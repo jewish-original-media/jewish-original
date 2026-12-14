@@ -25,7 +25,19 @@ export default {
     const request = new Request(`https://www.jewishoriginal.com${path}`, {
       headers: { authorization: `Bearer ${env.CRON_SECRET}` },
     });
-    ctx.waitUntil(handler.fetch(request, env, ctx));
+    ctx.waitUntil(
+      (async () => {
+        try {
+          const response: Response = await handler.fetch(request, env, ctx);
+          const body = await response.text();
+          console.log(
+            `cron ${controller.cron} ${path} -> ${response.status} ${body.slice(0, 1500)}`,
+          );
+        } catch (error) {
+          console.error(`cron ${controller.cron} ${path} failed`, error);
+        }
+      })(),
+    );
   },
 } satisfies ExportedHandler<Env>;
 
