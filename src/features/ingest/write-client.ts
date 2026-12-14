@@ -1,9 +1,10 @@
 import { createClient, type SanityClient } from "@sanity/client";
 
+import { sanityEnv } from "@/sanity/env";
+
 export function createIngestWriteClient(): SanityClient {
   const token = process.env.SANITY_API_WRITE_TOKEN;
-  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-  const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
+  const { projectId, dataset } = sanityEnv;
   if (!token) {
     throw new Error("SANITY_API_WRITE_TOKEN is required for ingest writes.");
   }
@@ -23,8 +24,7 @@ export function createIngestWriteClient(): SanityClient {
 export function createIngestReadClient(): SanityClient {
   const token =
     process.env.SANITY_API_WRITE_TOKEN || process.env.SANITY_API_READ_TOKEN;
-  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-  const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
+  const { projectId, dataset } = sanityEnv;
   if (!token || !projectId || !dataset) {
     throw new Error("Sanity read configuration is missing.");
   }
