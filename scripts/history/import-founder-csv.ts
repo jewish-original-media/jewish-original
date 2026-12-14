@@ -179,6 +179,20 @@ async function main() {
   // 2. Match each CSV row to an existing entry so its URL survives.
   const taken = new Set<string>();
   const matches = new Map<number, Existing>();
+  // Hand-checked pairs for entries whose title and date were rewritten.
+  const overrides = JSON.parse(
+    await readFile(resolve("scripts/history/data/url-overrides.json"), "utf8"),
+  ) as Record<string, string>;
+  const bySlug = new Map(existing.map((e) => [e.slug, e]));
+  for (const [i, r] of rows.entries()) {
+    const slug = overrides[r.source_row];
+    if (!slug) continue;
+    const e = bySlug.get(slug);
+    if (!e)
+      throw new Error(`Override for row ${r.source_row}: no entry ${slug}`);
+    matches.set(i, e);
+    taken.add(e._id);
+  }
   const sameDay = (r: CsvRow, e: Existing) =>
     e.year === +r.year && e.month === +r.month && e.day === +r.day;
   const scored = rows.flatMap((r, i) =>
