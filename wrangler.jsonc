@@ -32,6 +32,20 @@
     },
   ],
   "vars": { "NEXT_PUBLIC_SITE_URL": "https://www.jewishoriginal.com" },
+  // Preview builds (any branch except main): own cache bucket, no crons, noindex.
+  "previews": {
+    "vars": {
+      "NEXT_PUBLIC_SITE_URL": "https://jewish-original.otd-jewishistory.workers.dev",
+      "DEPLOY_ENV": "preview",
+    },
+    "r2_buckets": [
+      {
+        "binding": "NEXT_INC_CACHE_R2_BUCKET",
+        "bucket_name": "jewish-original-preview-cache",
+      },
+    ],
+    "images": { "binding": "IMAGES" },
+  },
   // Replaces the "crons" in vercel.json. See custom-worker.ts.
   "triggers": { "crons": ["0 */2 * * *", "5 4,5 * * *", "0 13,21 * * *"] },
 }

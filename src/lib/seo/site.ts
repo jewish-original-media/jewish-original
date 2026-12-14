@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 
 export function isPreviewDeployment() {
-  return process.env.VERCEL_ENV === "preview";
+  return (
+    process.env.VERCEL_ENV === "preview" || process.env.DEPLOY_ENV === "preview"
+  );
 }
 
 export function organizationJsonLd() {
