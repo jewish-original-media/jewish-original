@@ -64,3 +64,21 @@ test("falls back to archive order when no On This Day match exists", () => {
   assert.equal(composed.lead?._id, "first");
   assert.equal(composed.supporting[0]?._id, "second");
 });
+
+test("with a date, leads with the closest story and labels this week", () => {
+  const at = (id: string, month: number, day: number) => ({
+    ...entry(id, id),
+    historicalDate: { start: { year: 1940, month, day } },
+  });
+  const composed = composeHomeHistory(
+    [at("june", 6, 1), at("dec20", 12, 20), at("jan2", 1, 2)],
+    [],
+    { month: 12, day: 14 },
+  );
+  assert.equal(composed.lead?._id, "dec20");
+  assert.equal(composed.title, "This week in Jewish history");
+  assert.deepEqual(
+    composed.supporting.map((item) => item._id),
+    ["jan2", "june"],
+  );
+});

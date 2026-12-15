@@ -3,7 +3,6 @@ import { draftMode } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ArchiveTrail } from "@/components/explore/archive-trail";
 import { HistoryBody } from "@/components/history/history-body";
 import { HistoryEntryCard } from "@/components/history/history-entry-card";
 import {
@@ -154,7 +153,6 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
             </div>
           </Container>
         </header>
-        <ArchiveTrail current="history" />
 
         {entry.primaryImage ? (
           <HistoryFeaturedMedia image={entry.primaryImage} />

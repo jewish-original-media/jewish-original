@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import { SourcePreviewImage } from "@/components/home/source-preview-image";
-import { ArchiveTrail } from "@/components/explore/archive-trail";
 import { HistoryEntryCard } from "@/components/history/history-entry-card";
 import { Container } from "@/components/ui/container";
 import type { PublicEventCard } from "@/content/events/types";
@@ -278,7 +277,6 @@ export function JewishTodayPage({
             </div>
           </Container>
         </section>
-        <ArchiveTrail current="today" />
         <Container className={styles.dashboard}>
           {showCalendar ? (
             <section
@@ -521,8 +519,6 @@ export function JewishTodayPage({
                   ) : null}
                   <p className={styles.archivePaths}>
                     <Link href="/history">Browse every date</Link>
-                    <span aria-hidden="true"> · </span>
-                    <Link href="/explore">Follow every archive thread</Link>
                   </p>
                 </>
               ) : (

@@ -82,7 +82,7 @@ export function HistoryArchiveDiscovery({
   return (
     <div className="history-discovery">
       <form action="/history" className="history-discovery__form" method="get">
-        <div className="history-discovery__search">
+        <div className="history-discovery__search" id="search">
           <label htmlFor="history-search">Search the public archive</label>
           <div className="history-discovery__search-row">
             <HistorySearchCombobox facets={facets} search={search} />
@@ -91,8 +91,7 @@ export function HistoryArchiveDiscovery({
             </button>
           </div>
           <p className="history-discovery__search-help">
-            Search published stories by title, summary, people, places, topics,
-            and regions. Suggestions use the public archive only.
+            Search our stories by title, topic, or region.
           </p>
         </div>
 

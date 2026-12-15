@@ -1,13 +1,15 @@
 import Link from "next/link";
 
 import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
-import { ArchiveTrail } from "@/components/explore/archive-trail";
 import { HistoryHeroWatermark } from "@/components/history/history-hero-watermark";
 import { SourcePreviewImage } from "@/components/home/source-preview-image";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import type { CuratedNewsCard } from "@/content/news/types";
-import { civilDateParts, formatCivilDateLabel } from "@/lib/history/on-this-day";
+import {
+  civilDateParts,
+  formatCivilDateLabel,
+} from "@/lib/history/on-this-day";
 import {
   NEWS_INDEX_EMPTY,
   NEWS_INDEX_UNAVAILABLE,
@@ -59,13 +61,9 @@ export function NewsIndex({ items, unavailable = false }: NewsIndexProps) {
             <p className="history-archive-rail__note">
               Dates are Eastern Time. Stories older than 30 days leave the desk.
             </p>
-            <Link className="editorial-link" href="/explore?view=current">
-              See news and events together in Current
-            </Link>
           </aside>
         </Container>
       </header>
-      <ArchiveTrail current="news" />
       <Section className="history-archive-results" spacing="compact">
         <Container>
           {state === "unavailable" ? (

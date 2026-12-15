@@ -113,8 +113,8 @@ export function HomeMasthead({
             and identity.
           </p>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryPath} href="/explore">
-              Explore the Living Archive <span aria-hidden="true">↗</span>
+            <Link className={styles.primaryPath} href="/history">
+              Explore On This Day <span aria-hidden="true">↗</span>
             </Link>
             <Link className={styles.secondaryPath} href="/today">
               Discover Jewish Today <span aria-hidden="true">→</span>

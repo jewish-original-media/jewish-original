@@ -97,11 +97,6 @@ export default async function SiteLayout({
           analyticsEvent: "daily_ribbon_event_outbound",
         }
       : null,
-    {
-      eyebrow: "Living archive",
-      label: "Follow every thread",
-      href: "/explore",
-    },
   ].filter((item) => item !== null);
 
   return (

@@ -158,7 +158,7 @@ function historyMenuChildren(input?: {
     onThisDay,
     {
       label: "Search the archive",
-      href: "/explore",
+      href: "/history#search",
       description: "Search by topic, region, or date",
     },
     ...(input?.historyFacets ?? []).map((facet) => ({
@@ -295,7 +295,6 @@ export function resolveFooterExplore(input?: {
   eventsLive?: boolean;
 }): SiteNavItem[] {
   const items: Array<SiteNavItem | null> = [
-    { label: "Explore", href: "/explore" },
     { label: "Today", href: "/today" },
     { label: "History", href: "/history" },
     input?.originalsLive ? { label: "Originals", href: "/originals" } : null,

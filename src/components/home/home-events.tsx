@@ -63,10 +63,6 @@ export function HomeEvents({ items }: HomeEventsProps) {
           <Link className={styles.newsDeskLink} href="/events">
             Full calendar
           </Link>
-          <span aria-hidden="true"> · </span>
-          <Link className={styles.newsDeskLink} href="/explore?view=current">
-            News and events
-          </Link>
         </p>
       </div>
     </section>

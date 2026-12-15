@@ -45,10 +45,6 @@ export function HomeNews({ items }: HomeNewsProps) {
           <Link className={styles.newsDeskLink} href="/news">
             Full desk
           </Link>
-          <span aria-hidden="true"> · </span>
-          <Link className={styles.newsDeskLink} href="/explore?view=current">
-            News and events
-          </Link>
         </p>
       </div>
     </section>

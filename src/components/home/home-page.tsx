@@ -3,7 +3,6 @@ import Link from "next/link";
 import { HomeEvents } from "@/components/home/home-events";
 import { HomeHistoryFeature } from "@/components/home/home-history-feature";
 import { HomeJewishToday } from "@/components/home/home-jewish-today";
-import { HomeLivingArchive } from "@/components/home/home-living-archive";
 import { HomeMasthead } from "@/components/home/home-masthead";
 import { HomeNews } from "@/components/home/home-news";
 import { HomeOriginals } from "@/components/home/home-originals";
@@ -24,16 +23,18 @@ type HomePageViewProps = {
 };
 
 export function HomePageView({ data }: HomePageViewProps) {
+  const [, month, day] = data.jewishToday.gregorianDate.split("-").map(Number);
   const history = composeHomeHistory(
     data.history.entries,
     data.jewishToday.onThisDay,
+    month && day ? { month, day } : undefined,
   );
   const podcasts = composeHomePodcasts(data.podcasts.episodes);
   const showNews = data.news.length > 0;
   const showEvents = shouldShowHomepageEvents(data.events);
   const instagram = siteSocial[0];
   const chapters = [
-    { href: "/news", label: "News" },
+    { href: "/history", label: "On This Day" },
     { href: "/today#weekly-torah", label: "Torah" },
     {
       href: instagram.href,
@@ -43,7 +44,7 @@ export function HomePageView({ data }: HomePageViewProps) {
       accessibleName: `${instagram.account} on Instagram`,
     },
     { href: "/support", label: "Support" },
-    { href: "/explore", label: "Search the archive" },
+    { href: "/history#search", label: "Search the archive" },
   ];
 
   return (
@@ -56,16 +57,13 @@ export function HomePageView({ data }: HomePageViewProps) {
         hebrewDate={data.jewishToday.hebrewDate}
       />
 
-      <HomeJewishToday day={data.jewishToday} />
-
-      {showNews ? <HomeNews items={data.news} /> : null}
-
-      <HomeLivingArchive />
-
+      {/* Our own On This Day writing leads the page. */}
       <HomeHistoryFeature
         history={history}
         unavailable={data.history.status === "unavailable"}
       />
+
+      <HomeJewishToday day={data.jewishToday} />
 
       {data.originals.length ? <HomeOriginals items={data.originals} /> : null}
       <HomePodcastFeature
@@ -74,6 +72,9 @@ export function HomePageView({ data }: HomePageViewProps) {
         status={data.podcasts.status}
       />
       {showEvents ? <HomeEvents items={data.events} /> : null}
+
+      {/* Outside headlines sit below our own work. */}
+      {showNews ? <HomeNews items={data.news} /> : null}
 
       <section
         className={`${styles.band} ${styles.aboutScene}`}

@@ -16,7 +16,6 @@ import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo/site";
 import { siteConfig } from "@/lib/site";
 
 import { ArchiveGrid } from "./archive-discovery";
-import { ArchiveTrail } from "./archive-trail";
 import styles from "./explore.module.css";
 
 const FACET_LABELS: Record<ArchiveFacetType, string> = {
@@ -88,7 +87,7 @@ export async function EntityArchivePage({
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Explore", path: "/explore" },
+          { name: "History", path: "/history" },
           { name: data.entity.name, path },
         ])}
       />
@@ -116,7 +115,7 @@ export async function EntityArchivePage({
       <header className={styles.entityHeader}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>
-            {FACET_LABELS[type]} · Living archive
+            {FACET_LABELS[type]} · Jewish history
           </p>
           <h1 className={styles.entityTitle}>{data.entity.name}</h1>
           {description ? (
@@ -128,11 +127,10 @@ export async function EntityArchivePage({
           </p>
         </div>
       </header>
-      <ArchiveTrail current="explore" />
       <div className={styles.entityContent}>
         <div className={styles.entityPaths}>
-          <Link className={styles.entityBack} href="/explore">
-            ← Explore the full archive
+          <Link className={styles.entityBack} href="/history">
+            ← Browse the full archive
           </Link>
           <Link
             className={styles.entityFilterLink}

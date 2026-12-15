@@ -33,7 +33,7 @@ test("primary nav keeps Explore secondary and adds Originals only when live", ()
       .find((item) => item.href === "/history")
       ?.children?.some(
         (child) =>
-          child.href === "/explore" && child.label === "Search the archive",
+          child.href === "/history#search" && child.label === "Search the archive",
       ),
     true,
   );
@@ -161,7 +161,6 @@ test("footer Explore adds Originals when the journal is live and keeps News", ()
   assert.deepEqual(
     explore.map((item) => item.href),
     [
-      "/explore",
       "/today",
       "/history",
       "/originals",

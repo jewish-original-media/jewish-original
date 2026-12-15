@@ -1,7 +1,5 @@
-import Link from "next/link";
 
 import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
-import { ArchiveTrail } from "@/components/explore/archive-trail";
 import { Container } from "@/components/ui/container";
 import type { PublicEventCard } from "@/content/events/types";
 import { eventDateParts, eventPlaceLabel } from "@/lib/events/display";
@@ -23,14 +21,8 @@ export function EventsIndex({ items }: EventsIndexProps) {
             A museum calendar of official Jewish programs. Times stay in each
             event’s own timezone.
           </p>
-          <p className={styles.path}>
-            <Link href="/explore?view=current">
-              See events and news together in Current →
-            </Link>
-          </p>
         </Container>
       </section>
-      <ArchiveTrail current="events" />
       <section className="section">
         <Container>
           {items.length === 0 ? (

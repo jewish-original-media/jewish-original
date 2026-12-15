@@ -13,7 +13,6 @@ export function revalidateNewsSurfaces(
   revalidate.path("/");
   revalidate.path("/news");
   revalidate.path("/today");
-  revalidate.path("/explore");
   return true;
 }
 

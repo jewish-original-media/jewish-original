@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
         destination: "https://jewishoriginal.sanity.studio/:path*",
         permanent: false,
       },
+      // "Living archive" and "Current" were retired: search lives on History.
+      {
+        source: "/explore",
+        has: [{ type: "query", key: "view", value: "current" }],
+        destination: "/news",
+        permanent: true,
+      },
+      { source: "/explore", destination: "/history", permanent: true },
       // History entries removed when the archive was rebuilt from the
       // founder CSV (written by scripts/history/import-founder-csv.ts).
       ...(removedHistorySlugs as string[]).map((slug) => ({
