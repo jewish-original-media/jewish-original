@@ -31,7 +31,12 @@
       "new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache"],
     },
   ],
-  "vars": { "NEXT_PUBLIC_SITE_URL": "https://www.jewishoriginal.com" },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://www.jewishoriginal.com",
+    // Cached Sanity responses outlive deploys. Bump this to start the page and
+    // data cache from empty (v2: after the December 2026 archive import).
+    "NEXT_INC_CACHE_R2_PREFIX": "incremental-cache-v2",
+  },
   // Preview builds (any branch except main): own cache bucket, no crons, noindex.
   "previews": {
     "vars": {
