@@ -1324,6 +1324,7 @@ a.j-card:hover {
   margin-top: clamp(36px, 4vw, 60px);
 }
 .j-century .j-h3 {
+  text-transform: none;
   padding-bottom: 20px;
 }
 .j .j-hubs {

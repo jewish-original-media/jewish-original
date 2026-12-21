@@ -1,4 +1,5 @@
 import { MONTHS } from "@/lib/history/calendar";
+import { describe } from "@/lib/seo/describe";
 
 import type { HistoryEntrySummary, HistoryReference } from "./types";
 
@@ -22,7 +23,7 @@ const PATHS: Record<HubKind, string> = {
 };
 
 const NEEDS_THE =
-  /^(United|Netherlands|Middle East|Americas|Caribbean|Balkans)/;
+  /^(United|Netherlands|Middle East|Americas|Caribbean|Balkans|Holocaust|Inquisition)/;
 
 function hubReferences(entry: HistoryEntrySummary, kind: HubKind) {
   if (kind === "topic") return entry.topics;
@@ -95,16 +96,21 @@ export function hubsForEntry(
   });
 }
 
+function properName(name: string) {
+  return NEEDS_THE.test(name) ? `the ${name}` : name;
+}
+
 export function hubHeading({ kind, name }: HistoryHub) {
-  if (kind === "topic") return name;
+  if (kind === "topic") return properName(name).replace(/^the/, "The");
   if (kind === "month") return `${name} in Jewish History`;
-  return `Jewish History in ${NEEDS_THE.test(name) ? "the " : ""}${name}`;
+  return `Jewish History in ${properName(name)}`;
 }
 
 export function hubTitle(hub: HistoryHub) {
+  const stories = `${hub.entries.length} Stories`;
   return hub.kind === "topic"
-    ? `${hub.name}: ${hub.entries.length} Stories from Jewish History`
-    : `${hubHeading(hub)}: ${hub.entries.length} Stories`;
+    ? `${hubHeading(hub)}: ${stories} from Jewish History`
+    : `${hubHeading(hub)}: ${stories}`;
 }
 
 function year(entry: HistoryEntrySummary) {
@@ -116,14 +122,16 @@ export function hubIntroduction(hub: HistoryHub) {
   const first = Math.min(...years);
   const last = Math.max(...years);
   const span =
-    years.length && first > 0 && first !== last
-      ? `, from ${first} to ${last}`
-      : "";
-  const count = hub.entries.length;
-  if (hub.kind === "month") {
-    return `${count} stories from Jewish history that happened in ${hub.name}${span}. Find your birthday and see what you share it with.`;
-  }
-  return `${count} stories${span}, from On This Day in Jewish History. Start anywhere.`;
+    years.length && first > 0 && first !== last ? `, ${first} to ${last}` : "";
+  return `${hub.entries.length} stories from On This Day in Jewish History${span}.`;
+}
+
+/** For search results: the count and years, then the first few stories. */
+export function hubDescription(hub: HistoryHub) {
+  const titles = groupHubEntries(hub)
+    .flatMap(({ items }) => items)
+    .map(({ title }) => title);
+  return describe(`${hubIntroduction(hub)} ${titles.join("; ")}`);
 }
 
 /** Months run by day; topics and regions run by century, oldest first. */

@@ -122,7 +122,7 @@ test("a topic gets a page only once it has five stories", () => {
   assert.equal(holocaust?.path, "/topics/holocaust");
   assert.equal(
     hubTitle(holocaust!),
-    "Holocaust: 5 Stories from Jewish History",
+    "The Holocaust: 5 Stories from Jewish History",
   );
   assert.equal(
     collectHubs(stories(5), "month")[0]?.path,

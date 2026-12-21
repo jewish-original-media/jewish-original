@@ -9,6 +9,7 @@ import {
   collectHubs,
   findHub,
   groupHubEntries,
+  hubDescription,
   hubHeading,
   hubIntroduction,
   hubTitle,
@@ -16,7 +17,7 @@ import {
   type HubKind,
 } from "@/content/history/hubs";
 import { formatHistoricalDate } from "@/lib/history/format-date";
-import { historyEntryUrl } from "@/lib/seo/history";
+import { fitTitle, historyEntryUrl } from "@/lib/seo/history";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
@@ -41,8 +42,9 @@ export async function hubMetadata(
   const hub = findHub(await getHistoryIndex(false), kind, slug);
   if (!hub) return { robots: { index: false } };
   return buildPageMetadata({
-    title: hubTitle(hub),
-    description: hubIntroduction(hub),
+    title: fitTitle(hubTitle(hub)),
+    absolute: true,
+    description: hubDescription(hub),
     path: hub.path,
     image: SHARE_IMAGES.history,
   });
@@ -86,7 +88,7 @@ export async function HubPage({ kind, slug }: { kind: HubKind; slug: string }) {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: hubHeading(hub),
-          description: hubIntroduction(hub),
+          description: hubDescription(hub),
           url: `${siteConfig.url}${hub.path}`,
           mainEntity: {
             "@type": "ItemList",

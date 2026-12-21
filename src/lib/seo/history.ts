@@ -64,6 +64,15 @@ export function buildHistoryArchiveJsonLd(entries: HistoryEntrySummary[]) {
 const TITLE_MAX = 62;
 const BRAND = ` | ${siteConfig.shortName}`;
 
+/** The first version that fits in a search result, with the brand if it can. */
+export function fitTitle(...titles: [string, ...string[]]) {
+  return (
+    titles
+      .flatMap((title) => [`${title}${BRAND}`, title])
+      .find((candidate) => candidate.length <= TITLE_MAX) ?? titles.at(-1)!
+  );
+}
+
 /** The date and brand go in when they fit; the story's own title always does. */
 export function historySearchTitle(
   entry: Pick<HistoryEntry, "title" | "historicalDate" | "entryKind">,
@@ -76,11 +85,7 @@ export function historySearchTitle(
     date.calendarSystem === "gregorian"
       ? ` (${formatHistoricalDate(date, entry.entryKind)})`
       : "";
-  return (
-    [`${title}${day}${BRAND}`, `${title}${day}`, `${title}${BRAND}`].find(
-      (candidate) => candidate.length <= TITLE_MAX,
-    ) ?? title
-  );
+  return fitTitle(`${title}${day}`, title);
 }
 
 function bodyText(entry: HistoryEntry) {
