@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
-import { NewsCard } from "@/components/news/news-index";
+import { NewsCard } from "@/components/news/news-card";
 import { Button } from "@/components/site/button";
 import type { PublicEventCard } from "@/content/events/types";
 import type { HistoryEntrySummary } from "@/content/history/types";
@@ -277,7 +277,6 @@ export function JewishTodayPage({
             <h2 className="j-h2" id="today-news">
               What we’re following
             </h2>
-            <Button href="/news">All headlines</Button>
           </div>
           <ol className="j-newslist">
             {news.slice(0, 3).map((item) => (

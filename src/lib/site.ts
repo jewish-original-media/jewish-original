@@ -299,7 +299,6 @@ export function resolveFooterExplore(input?: {
     { label: "History", href: "/history" },
     input?.originalsLive ? { label: "Originals", href: "/originals" } : null,
     { label: "Podcasts", href: "/podcasts" },
-    { label: "News", href: "/news" },
     input?.eventsLive ? { label: "Events", href: "/events" } : null,
     { label: "About", href: "/about" },
     { label: "Support", href: "/support" },

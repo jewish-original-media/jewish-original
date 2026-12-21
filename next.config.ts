@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
       {
         source: "/explore",
         has: [{ type: "query", key: "view", value: "current" }],
-        destination: "/news",
+        destination: "/today",
         permanent: true,
       },
       { source: "/explore", destination: "/history", permanent: true },
@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
         destination: "/about",
         permanent: false,
       })),
+      // The News page was retired December 2026. Today still shows headlines.
+      { source: "/news", destination: "/today", permanent: false },
       { source: "/originals", destination: "/about", permanent: false },
       // History entries removed when the archive was rebuilt from the
       // founder CSV (written by scripts/history/import-founder-csv.ts).

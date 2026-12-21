@@ -42,9 +42,6 @@ export function Footer() {
             <Link href="/today">Jewish Today</Link>
           </li>
           <li>
-            <Link href="/news">News</Link>
-          </li>
-          <li>
             <Link href="/support">Support</Link>
           </li>
           <li>

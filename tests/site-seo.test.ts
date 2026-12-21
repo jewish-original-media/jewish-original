@@ -3,7 +3,6 @@ import test from "node:test";
 
 import {
   breadcrumbJsonLd,
-  newsCollectionJsonLd,
   organizationJsonLd,
   publicStaticSitemapPaths,
   websiteJsonLd,
@@ -17,7 +16,6 @@ test("lists only launch-ready static sitemap paths", () => {
     "/today",
     "/history",
     "/podcasts",
-    "/news",
     "/about",
     "/support",
     "/privacy",
@@ -42,18 +40,12 @@ test("builds Organization and WebSite JSON-LD without a search action", () => {
   assert.equal("potentialAction" in website, false);
 });
 
-test("builds News as a CollectionPage, not article copies", () => {
-  const jsonLd = newsCollectionJsonLd();
-  assert.equal(jsonLd["@type"], "CollectionPage");
-  assert.match(jsonLd.description, /outbound/);
-});
-
 test("builds breadcrumbs from public paths", () => {
   const jsonLd = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "News", path: "/news" },
+    { name: "Podcasts", path: "/podcasts" },
   ]);
-  const [home, news] = jsonLd.itemListElement;
+  const [home, podcasts] = jsonLd.itemListElement;
   assert.equal(home?.item, siteConfig.url);
-  assert.equal(news?.item, `${siteConfig.url}/news`);
+  assert.equal(podcasts?.item, `${siteConfig.url}/podcasts`);
 });

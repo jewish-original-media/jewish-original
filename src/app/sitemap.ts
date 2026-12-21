@@ -55,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }).map((path) => ({
       url: path === "/" ? siteConfig.url : `${siteConfig.url}${path}`,
       changeFrequency:
-        path === "/" || path === "/today" || path === "/news"
+        path === "/" || path === "/today"
           ? ("daily" as const)
           : path === "/privacy"
             ? ("yearly" as const)
@@ -67,13 +67,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             ? 0.9
             : path === "/today" || path === "/podcasts"
               ? 0.8
-              : path === "/news"
-                ? 0.6
-                : path === "/about"
-                  ? 0.5
-                  : path === "/support"
-                    ? 0.4
-                    : 0.2,
+              : path === "/about"
+                ? 0.5
+                : path === "/support"
+                  ? 0.4
+                  : 0.2,
     })),
     ...WRITING_PIECES.map(({ slug }) => ({
       url: `${siteConfig.url}/writing/${slug}`,

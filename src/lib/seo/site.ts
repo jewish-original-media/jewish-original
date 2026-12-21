@@ -82,22 +82,6 @@ export function buildPageMetadata(input: {
   };
 }
 
-export function newsCollectionJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "What we’re following",
-    description:
-      "Publisher headlines Jewish Original is following, with short original context and outbound source links.",
-    url: `${siteConfig.url}/news`,
-    isPartOf: {
-      "@type": "WebSite",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-  };
-}
-
 export function publicStaticSitemapPaths(options?: {
   includeEvents?: boolean;
 }) {
@@ -106,11 +90,10 @@ export function publicStaticSitemapPaths(options?: {
     "/today",
     "/history",
     "/podcasts",
-    "/news",
     "/about",
     "/support",
     "/privacy",
   ];
-  if (options?.includeEvents) paths.splice(6, 0, "/events");
+  if (options?.includeEvents) paths.splice(5, 0, "/events");
   return paths;
 }
