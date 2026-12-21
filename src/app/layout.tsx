@@ -44,6 +44,8 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.shortName}`,
   },
   applicationName: siteConfig.name,
+  // Proves to Google Search Console that the site is ours. Keep it.
+  verification: { google: "9m-3JSp73TJkgm3AKH-giUWYhEQr2k1tauyOwzgV2fY" },
 };
 
 export const viewport: Viewport = {
