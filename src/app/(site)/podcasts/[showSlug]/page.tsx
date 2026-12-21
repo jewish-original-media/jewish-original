@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { MuseumFigure } from "@/components/media/museum-figure";
 import { EpisodeRow } from "@/components/podcasts/episode-row";
 import { PodcastPreviewBanner } from "@/components/podcasts/podcast-preview-banner";
-import { ButtonLink } from "@/components/ui/button-link";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
+import { Button } from "@/components/site/button";
 import { FOUNDER_PHOTOS } from "@/content/media/public-assets";
 import {
   getPodcastEpisodes,
@@ -78,100 +74,74 @@ export default async function PodcastShowPage({ params }: ShowPageProps) {
           />
         </>
       ) : null}
-      <section className="podcast-hero podcast-hero--show">
-        <Container className="podcast-hero__grid">
-          <div>
-            <nav aria-label="Breadcrumb">
-              <ol className="podcast-breadcrumb">
-                <li>
-                  <Link href="/">Jewish Original</Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li>
-                  <Link href="/podcasts">Podcasts</Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page">{show.title}</li>
-              </ol>
-            </nav>
-            {show.markSrc ? (
+      <div className="j">
+        <section className="j-pad j-show">
+          <div className="j-split">
+            <div className="j-stack">
+              <h1 className="j-badge">
+                <Image
+                  alt={show.title}
+                  height={469}
+                  priority
+                  sizes="280px"
+                  src="/brand/ttjs-logo.png"
+                  width={577}
+                />
+              </h1>
+              {show.tagline ? (
+                <p className="j-italic j-quote">{show.tagline}</p>
+              ) : null}
+              <p className="j-copy">{show.description}</p>
+              <div className="j-actions">
+                {show.spotifyUrl ? (
+                  <Button href={show.spotifyUrl}>Spotify</Button>
+                ) : null}
+                {show.appleUrl ? (
+                  <Button href={show.appleUrl}>Apple Podcasts</Button>
+                ) : null}
+                {show.youtubeUrl ? (
+                  <Button href={show.youtubeUrl}>YouTube</Button>
+                ) : null}
+              </div>
+            </div>
+            <div className="j-photo">
               <Image
-                alt={show.title}
-                className="podcast-mark-inline"
-                height={96}
+                alt={FOUNDER_PHOTOS.street.alt}
+                fill
                 priority
-                src={show.markSrc}
-                width={108}
+                sizes="(max-width: 820px) 100vw, 50vw"
+                src={FOUNDER_PHOTOS.street.src}
+                style={{ objectPosition: "55% 75%" }}
               />
-            ) : null}
-            <p className="podcast-kicker">Listening room</p>
-            <h1 className="podcast-display">{show.title}</h1>
-            {show.tagline ? (
-              <p className="podcast-tagline">{show.tagline}</p>
-            ) : null}
-            <p className="podcast-lede">{show.description}</p>
-            {show.hosts.length ? (
-              <ul className="podcast-hosts">
-                {show.hosts.map((host) => (
-                  <li key={host.slug || host.name}>
-                    <p className="podcast-host-name">{host.name}</p>
-                    <p className="podcast-host-caption">Host</p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            <div className="podcast-hero-actions">
-              {show.appleUrl ? (
-                <ButtonLink href={show.appleUrl}>Apple Podcasts</ButtonLink>
-              ) : null}
-              {show.spotifyUrl ? (
-                <ButtonLink href={show.spotifyUrl} variant="secondary">
-                  Spotify
-                </ButtonLink>
-              ) : null}
             </div>
           </div>
-          <div className="podcast-hero-portrait">
-            <MuseumFigure
-              photo={FOUNDER_PHOTOS.street}
-              priority
-              sizes="(max-width: 63.98rem) 100vw, 28rem"
-              tone="night"
-            />
-          </div>
-        </Container>
-      </section>
+        </section>
 
-      {latest ? (
-        <Section className="podcast-archive-section" spacing="compact">
-          <Container>
-            <p className="eyebrow">Latest episode</p>
-            <h2 className="podcast-section-title">Listen now</h2>
-            <div className="podcast-episode-list">
-              <EpisodeRow episode={latest} />
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      <Section className="podcast-archive-section" spacing="compact">
-        <Container>
-          <p className="eyebrow">Episode archive</p>
-          <h2 className="podcast-section-title">The listening room</h2>
-          <p className="podcast-section-copy">
-            {preview
-              ? `${episodes.length} imported draft episode${episodes.length === 1 ? "" : "s"} are visible in preview only.`
-              : `${episodes.length} published episode${episodes.length === 1 ? "" : "s"} from The Two Tall Jews Show.`}
-          </p>
-          {archive.length ? (
-            <div className="podcast-episode-list">
-              {archive.map((episode) => (
-                <EpisodeRow episode={episode} key={episode._id} />
-              ))}
-            </div>
+        <section className="j-pad" id="episodes">
+          {latest ? (
+            <>
+              <div className="j-row">
+                <h2 className="j-h2">Latest episode</h2>
+              </div>
+              <div className="j-episodes">
+                <EpisodeRow episode={latest} />
+              </div>
+            </>
           ) : null}
-        </Container>
-      </Section>
+          {archive.length ? (
+            <>
+              <div className="j-row" style={{ paddingTop: "var(--j-block)" }}>
+                <h2 className="j-h2">More to hear</h2>
+              </div>
+              <div className="j-episodes">
+                {archive.map((episode) => (
+                  <EpisodeRow episode={episode} key={episode._id} />
+                ))}
+              </div>
+            </>
+          ) : null}
+        </section>
+      </div>
     </>
   );
 }

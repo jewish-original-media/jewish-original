@@ -67,14 +67,14 @@ export function EpisodeInlinePlayer({
           <YouTubeFacade title={episode.title} videoId={episode.youtubeId} />
         ) : (
           <button
-            className="button button--secondary"
+            className="j-btn"
             onClick={() => {
               announcePlay();
               setYoutubeOpen(true);
             }}
             type="button"
           >
-            Load video
+            Watch the episode
           </button>
         )}
         {youtubeHref ? (

@@ -63,7 +63,7 @@ export function HomeView({
         </div>
         <div className="j-hero__art">
           <Image
-            alt="Poster illustration of Jerusalem at sunrise: a windmill, a domed synagogue, the old city wall and the Chords Bridge, framed by pomegranates"
+            alt="Poster illustration of Jerusalem at sunrise: the Montefiore windmill, the Hurva Synagogue behind the old city wall, the Tower of David and the Chords Bridge, with a hoopoe on a pomegranate branch"
             fill
             priority
             sizes="100vw"

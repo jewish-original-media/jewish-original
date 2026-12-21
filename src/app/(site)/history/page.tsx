@@ -7,8 +7,6 @@ import { HistoryPreviewBanner } from "@/components/history/history-preview-banne
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/site/button";
 import { YearBrowser } from "@/components/site/year-browser";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
 import {
   collectPublishedFacets,
   filterAndSortHistoryArchive,
@@ -78,9 +76,7 @@ export default async function HistoryIndexPage({
             <h1 className="j-h1">On This Day in Jewish History</h1>
             <Button href="/history">Walk through the year</Button>
           </header>
-        </div>
-        <Section className="history-archive-results" spacing="compact">
-          <Container>
+          <section className="j-pad">
             <HistoryArchiveDiscovery
               facets={collectPublishedFacets(entries)}
               items={page.items}
@@ -89,8 +85,8 @@ export default async function HistoryIndexPage({
               search={search}
               total={page.total}
             />
-          </Container>
-        </Section>
+          </section>
+        </div>
       </>
     );
   }

@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { HistoryEntryCard } from "@/components/history/history-entry-card";
 import { HistorySearchCombobox } from "@/components/history/history-search-combobox";
 import {
   FILTER_LABELS,
@@ -13,7 +12,10 @@ import type {
   HistoryArchiveFacets,
   HistoryEntrySummary,
 } from "@/content/history/types";
-import { GREGORIAN_MONTH_NAMES } from "@/lib/history/format-date";
+import {
+  GREGORIAN_MONTH_NAMES,
+  formatHistoricalDate,
+} from "@/lib/history/format-date";
 
 const days = Array.from({ length: 31 }, (_, index) => index + 1);
 
@@ -79,27 +81,25 @@ export function HistoryArchiveDiscovery({
     search.sort !== "historical-newest",
   );
 
+  const hasSelects = Boolean(
+    search.topic || search.place || search.region || search.month,
+  );
+
   return (
-    <div className="history-discovery">
+    <div className="j-find">
       <form action="/history" className="history-discovery__form" method="get">
-        <div className="history-discovery__search" id="search">
-          <label htmlFor="history-search">Search the public archive</label>
-          <div className="history-discovery__search-row">
-            <HistorySearchCombobox facets={facets} search={search} />
-            <button className="button button--primary" type="submit">
-              Search
-            </button>
-          </div>
-          <p className="history-discovery__search-help">
-            Search our stories by title, topic, or region.
-          </p>
+        <div className="j-search" id="search">
+          <label className="sr-only" htmlFor="history-search">
+            Search our stories
+          </label>
+          <HistorySearchCombobox facets={facets} search={search} />
+          <button className="j-btn" type="submit">
+            Search
+          </button>
         </div>
 
-        <details className="history-discovery__filters" open={hasFilters}>
-          <summary>
-            Filters
-            {hasFilters ? <span>Active</span> : null}
-          </summary>
+        <details className="history-discovery__filters" open={hasSelects}>
+          <summary>Narrow it down</summary>
           <div className="history-discovery__filter-grid">
             {showTopic ? (
               <div className="history-discovery__field">
@@ -153,7 +153,7 @@ export function HistoryArchiveDiscovery({
               </div>
             ) : null}
             <div className="history-discovery__field">
-              <label htmlFor="history-month">Gregorian month</label>
+              <label htmlFor="history-month">Month</label>
               <select
                 defaultValue={search.month ? String(search.month) : ""}
                 id="history-month"
@@ -168,7 +168,7 @@ export function HistoryArchiveDiscovery({
               </select>
             </div>
             <div className="history-discovery__field">
-              <label htmlFor="history-day">Gregorian day</label>
+              <label htmlFor="history-day">Day</label>
               <select
                 defaultValue={search.day ? String(search.day) : ""}
                 id="history-day"
@@ -185,40 +185,24 @@ export function HistoryArchiveDiscovery({
             <div className="history-discovery__field">
               <label htmlFor="history-sort">Sort</label>
               <select defaultValue={search.sort} id="history-sort" name="sort">
-                <option value="historical-newest">
-                  Historical date: newest
-                </option>
-                <option value="historical-oldest">
-                  Historical date: oldest
-                </option>
+                <option value="historical-newest">Newest history first</option>
+                <option value="historical-oldest">Oldest history first</option>
                 <option value="added-newest">Recently updated</option>
               </select>
             </div>
           </div>
           <div className="history-discovery__filter-actions">
-            <button className="button button--secondary" type="submit">
-              Apply filters
+            <button className="j-btn" type="submit">
+              Show stories
             </button>
             {hasFilters ? <Link href="/history">Clear all</Link> : null}
           </div>
         </details>
       </form>
 
-      <div className="history-discovery__results-header">
-        <div>
-          <p className="eyebrow">Public archive</p>
-          <h2 className="history-section-title" id="history-results">
-            {total === 1 ? "1 story" : `${total} stories`}
-          </h2>
-        </div>
-        <p className="history-discovery__sort-note">
-          {search.sort === "added-newest"
-            ? "Sorted by last editorial update, not historical date or import time"
-            : search.sort === "historical-oldest"
-              ? "Sorted by historical date, oldest first"
-              : "Sorted by historical date, newest first"}
-        </p>
-      </div>
+      <h2 className="j-count" id="history-results">
+        {total === 1 ? "1 story" : `${total} stories`}
+      </h2>
 
       {hasFilters ? (
         <ul aria-label="Active filters" className="history-discovery__chips">
@@ -315,19 +299,31 @@ export function HistoryArchiveDiscovery({
       ) : null}
 
       {items.length ? (
-        <div aria-labelledby="history-results" className="history-archive-list">
+        <ul aria-labelledby="history-results" className="j-stories">
           {items.map((entry) => (
-            <HistoryEntryCard entry={entry} key={entry._id} variant="archive" />
+            <li key={entry._id}>
+              <Link className="j-story-card" href={`/history/${entry.slug}`}>
+                <span>
+                  <span className="j-story-card__year">
+                    {formatHistoricalDate(
+                      entry.historicalDate,
+                      entry.entryKind,
+                      entry.observanceRule,
+                    )}
+                  </span>
+                  <span className="j-story-card__title">{entry.title}</span>
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
         <div className="history-archive-empty" role="status">
-          <h3>No stories match these filters.</h3>
+          <h3 className="j-card__title">No stories match that yet.</h3>
           <p>
-            Try a broader search, remove a filter, or return to the full public
-            archive.
+            Try another word, or{" "}
+            <Link href="/history">walk through the year</Link>.
           </p>
-          <Link href="/history">View the full archive</Link>
         </div>
       )}
 

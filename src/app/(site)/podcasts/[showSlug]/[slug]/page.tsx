@@ -3,13 +3,13 @@ import { draftMode } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { EpisodeCard } from "@/components/podcasts/episode-card";
+import { EpisodeRow } from "@/components/podcasts/episode-row";
 import {
   EpisodeMedia,
   PodcastMediaAbsent,
 } from "@/components/podcasts/episode-media";
 import { PodcastPreviewBanner } from "@/components/podcasts/podcast-preview-banner";
-import { ButtonLink } from "@/components/ui/button-link";
+import { Button } from "@/components/site/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { archiveEntityHref } from "@/content/archive/search";
@@ -98,40 +98,20 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
           />
         </>
       ) : null}
-      <article>
-        <header className="podcast-episode-header">
-          <Container className="podcast-episode-hero">
-            <nav aria-label="Breadcrumb">
-              <ol className="podcast-breadcrumb">
-                <li>
-                  <Link href="/">Jewish Original</Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li>
-                  <Link href="/podcasts">Podcasts</Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li>
-                  <Link href={`/podcasts/${episode.showSlug}`}>
-                    {episode.showTitle}
-                  </Link>
-                </li>
-              </ol>
-            </nav>
-            <p className="podcast-kicker">Listening room</p>
-            <p className="podcast-date-line">
-              {[date, duration, number].filter(Boolean).join(" · ")}
-            </p>
-            <h1 className="podcast-episode-display">{episode.title}</h1>
-            {episode.excerpt ? (
-              <p className="podcast-lede">{episode.excerpt}</p>
-            ) : null}
-            {episode.guestNames.length ? (
-              <p className="podcast-host-line">
-                With {episode.guestNames.join(", ")}
-              </p>
-            ) : null}
-          </Container>
+      <article className="j j-episode-page">
+        <header className="j-show j-story-head">
+          <p className="j-date">
+            {[date, duration, number].filter(Boolean).join(" · ")}
+          </p>
+          <h1 className="j-story-title">{episode.title}</h1>
+          {episode.guestNames.length ? (
+            <p>With {episode.guestNames.join(", ")}</p>
+          ) : null}
+          <p className="j-back">
+            <Link href={`/podcasts/${episode.showSlug}`}>
+              {episode.showTitle}
+            </Link>
+          </p>
         </header>
 
         {hasMedia ? (
@@ -295,12 +275,9 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
             <section className="podcast-support">
               <h2 className="podcast-section-title">Support</h2>
               <p className="podcast-section-copy">
-                Jewish Original is building durable episode pages around this
-                archive. There is no payment form on this page.
+                If you enjoy the show, you can help us make more of it.
               </p>
-              <ButtonLink href="/support" variant="secondary">
-                Support Jewish Original
-              </ButtonLink>
+              <Button href="/support">Support the show</Button>
             </section>
           </Container>
         </Section>
@@ -308,11 +285,10 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
         {episode.relatedEpisodes.length ? (
           <Section className="podcast-related-section" spacing="compact">
             <Container>
-              <p className="eyebrow">More from the show</p>
-              <h2 className="podcast-section-title">Other episodes</h2>
-              <div className="podcast-episode-list">
+              <h2 className="j-h2">More to hear</h2>
+              <div className="j-episodes">
                 {episode.relatedEpisodes.map((related) => (
-                  <EpisodeCard episode={related} key={related._id} />
+                  <EpisodeRow episode={related} key={related._id} />
                 ))}
               </div>
             </Container>
