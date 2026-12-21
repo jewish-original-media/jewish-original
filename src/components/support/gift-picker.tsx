@@ -99,7 +99,12 @@ export function GiftPicker() {
             This opens an email to us. We’ll write back with how to pay.
           </p>
         ) : (
-          <p className="j-small">Secure checkout by Stripe.</p>
+          <p className="j-small">
+            Secure checkout by Stripe.
+            {gift.frequency === "monthly"
+              ? " To change or stop, just email us."
+              : ""}
+          </p>
         )}
       </div>
     </div>

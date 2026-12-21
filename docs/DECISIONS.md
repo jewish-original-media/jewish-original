@@ -944,3 +944,13 @@ source-body repair is checksum-verified and draft-only. No migration overwrites
 a published record, an existing editorial draft, or immutable provenance.
 Third-party news remains outbound context only and never receives this
 full-text treatment.
+
+## ADR-059 — Gifts check out on Stripe; dedications stay by email
+
+**Status:** Accepted, 2026-12-21 (Andy). Amends ADR-047.
+
+`/support` sends gifts to live Stripe Payment Links: $18, $36, $72 and $180,
+once or monthly, plus a one-time amount the supporter chooses. The project the
+supporter picks travels as `client_reference_id` on the payment. Dedications
+and partnerships still start with an email so the date and wording are agreed
+first. The News page is retired; `/news` redirects to `/today`.
