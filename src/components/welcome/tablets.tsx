@@ -41,14 +41,16 @@ export function Tablets({ onClose }: { onClose: () => void }) {
             Bruchim haba’im
           </h2>
           <p>
-            Welcome, and thank you for coming by. These have been hard years for
-            our people. We have stayed strong, and we have stood with one
-            another. Am Yisrael chai.
+            Thank you for stopping by. The last few years have been heavy ones
+            for our people, and through all of it we have stayed strong and
+            stood with one another. We will continue to do so, as those before
+            us did, and as our children will after us. Am Yisrael chai.
           </p>
           <p>
             Join our mailing list, or{" "}
             <a href={`mailto:${siteConfig.email}`}>write and say shalom</a>.
-            We’d love to hear from you. Don’t be a stranger.
+            We’d love to hear from you, and about your family too. Don’t be a
+            stranger.
           </p>
           <p className="j-italic">Meyer and Isaac</p>
           {joining ? (
