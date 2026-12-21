@@ -926,8 +926,7 @@ a.j-card:hover {
   font-size: 1.0625rem;
 }
 .j-small a,
-.j-back a,
-.j-readings a {
+.j-back a {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -1076,56 +1075,6 @@ a.j-card:hover {
 }
 
 /* News and Today */
-.j .j-newslist {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: 12px;
-}
-.j-news {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 100%;
-  padding: clamp(20px, 2.2vw, 30px);
-  border-radius: 24px;
-  background: #f9f1e3;
-  text-decoration: none;
-}
-.j-news:hover .j-card__title {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-}
-.j-readings {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 40px;
-  margin: 0;
-}
-.j-readings dt {
-  font-family: var(--font-serif);
-  font-style: italic;
-}
-.j-readings dd {
-  margin: 4px 0 0;
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-.j-teaching {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: clamp(24px, 3vw, 44px);
-  border-radius: 26px;
-  background: var(--j-sky);
-}
-.j-teaching blockquote {
-  margin: 0;
-}
-.j-teaching figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
 
 /* Search */
 .j-find .history-discovery__form {

@@ -82,7 +82,7 @@ export type PodcastEpisode = PodcastEpisodeSummary & {
   }[];
   relatedEpisodes: PodcastEpisodeSummary[];
   seo?: PodcastSeo;
-  source: "sanity" | "local-pilot";
+  source: "sanity" | "feed";
 };
 
 export type PodcastSeo = {

@@ -61,10 +61,7 @@ export async function GET(request: Request) {
     if (!candidate) {
       return new Response("Preview candidate not found.", { status: 404 });
     }
-    destination = new URL(
-      `/podcasts/${candidate.slug}`,
-      requestOrigin(request),
-    );
+    destination = new URL("/podcasts", requestOrigin(request));
   } else {
     const candidate = await getDraftCandidateSlug(slug);
     if (!candidate) {

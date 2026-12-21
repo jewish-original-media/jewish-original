@@ -18,8 +18,10 @@ const nextConfig: NextConfig = {
       // Pages retired in December 2026, and addresses people guess.
       ...Object.entries({
         "/explore": "/history",
-        "/news": "/today",
-        "/events": "/today",
+        "/news": "/history",
+        "/events": "/history",
+        "/today": "/history",
+        "/podcasts/the-two-tall-jews-show": "/podcasts",
         "/originals": "/about",
         "/originals/:slug": "/about",
         "/topics": "/history#browse",

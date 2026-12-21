@@ -37,12 +37,9 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;
-  --space-16: 4rem;
-  --space-32: 8rem;
 
   /* Shape and depth */
   --radius-sm: 0.25rem;
-  --radius-pill: 999px;
   --shadow-nav: 0 8px 30px rgb(0 0 0 / 0.16);
 
   /* Layout */
@@ -52,8 +49,6 @@
   --header-height: 7.125rem;
 
   /* Motion */
-  --duration-fast: 140ms;
-  --duration-standard: 240ms;
   --duration-editorial: 480ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }

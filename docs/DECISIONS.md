@@ -968,3 +968,15 @@ Events decisions above.
 - Visits are counted by Cloudflare Web Analytics only.
 - The first-build scripts, page specs and planning documents were deleted. They
   remain in git history before this date.
+
+## ADR-061 — Episodes come from the feed; Jewish Today is retired
+
+**Status:** Accepted, 2026-12-21 (Andy). Supersedes the news, calendar and
+podcast import decisions above.
+
+- The site reads the podcast's own feed, so every episode is listed and new ones
+  need no work here. A Sanity episode with the same address replaces the feed's.
+- There is one podcast page, `/podcasts`. The show's second page redirects to it.
+- Jewish Today, its calendar and Torah data, the automatic news feed with its
+  AI-written context lines, and all timed jobs are gone. `/today` redirects to
+  `/history`.

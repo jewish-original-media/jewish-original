@@ -105,9 +105,7 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
             <p>With {episode.guestNames.join(", ")}</p>
           ) : null}
           <p className="j-back">
-            <Link href={`/podcasts/${episode.showSlug}`}>
-              {episode.showTitle}
-            </Link>
+            <Link href={"/podcasts"}>{episode.showTitle}</Link>
           </p>
         </header>
 

@@ -11,8 +11,8 @@ import { TTJS_SHOW_SLUG } from "@/lib/podcasts/urls";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   buildPodcastBreadcrumbJsonLd,
-  buildPodcastHomeJsonLd,
   buildPodcastHomeMetadata,
+  buildPodcastShowJsonLd,
 } from "@/lib/seo/podcasts";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,7 +44,7 @@ export default async function PodcastsPage() {
       {preview ? <PodcastPreviewBanner /> : null}
       {!preview ? (
         <>
-          <JsonLd data={buildPodcastHomeJsonLd(show)} />
+          <JsonLd data={buildPodcastShowJsonLd(show, episodes)} />
           <JsonLd data={buildPodcastBreadcrumbJsonLd()} />
         </>
       ) : null}

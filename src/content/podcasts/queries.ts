@@ -130,23 +130,6 @@ export const podcastEpisodeQuery = defineQuery(`*[
   seo
 }`);
 
-export const podcastEpisodeSlugsQuery = defineQuery(`*[
-  _type == "podcastEpisode" &&
-  ${publicVisibility} &&
-  defined(slug.current) &&
-  defined(show->slug.current)
-]{
-  "showSlug": show->slug.current,
-  "slug": slug.current,
-  _updatedAt
-}`);
-
-export const podcastShowSlugsQuery = defineQuery(`*[
-  _type == "podcastShow" &&
-  ${publicVisibility} &&
-  defined(slug.current)
-]{"showSlug": slug.current}`);
-
 export const draftPodcastCandidateQuery = defineQuery(`*[
   _type == "podcastEpisode" &&
   publicTestCandidate == true &&

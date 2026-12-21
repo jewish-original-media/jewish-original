@@ -4,10 +4,6 @@ export function podcastsHomePath() {
   return "/podcasts";
 }
 
-export function podcastShowPath(showSlug: string) {
-  return `/podcasts/${showSlug}`;
-}
-
 export function podcastEpisodePath(showSlug: string, episodeSlug: string) {
   return `/podcasts/${showSlug}/${episodeSlug}`;
 }

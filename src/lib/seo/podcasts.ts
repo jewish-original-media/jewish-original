@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 
 import type { PodcastEpisode, PodcastShow } from "@/content/podcasts/types";
-import {
-  podcastEpisodePath,
-  podcastShowPath,
-  podcastsHomePath,
-} from "@/lib/podcasts/urls";
+import { podcastEpisodePath, podcastsHomePath } from "@/lib/podcasts/urls";
 import { youtubeWatchUrl } from "@/lib/podcasts/youtube";
 import { serializeJsonLd } from "@/lib/seo/serialize";
 import { describe } from "@/lib/seo/describe";
@@ -21,10 +17,6 @@ export function podcastHomeUrl() {
   return `${siteConfig.url}${podcastsHomePath()}`;
 }
 
-export function podcastShowUrl(showSlug: string) {
-  return `${siteConfig.url}${podcastShowPath(showSlug)}`;
-}
-
 export function podcastEpisodeUrl(showSlug: string, slug: string) {
   return `${siteConfig.url}${podcastEpisodePath(showSlug, slug)}`;
 }
@@ -35,17 +27,6 @@ export function buildPodcastHomeMetadata(): Metadata {
     description:
       "Meyer Grunberg in Jerusalem and Isaac Simon in New York sit down for long talks on Jewish history, culture and life. Listen to every episode.",
     path: podcastsHomePath(),
-    image: SHARE_IMAGES.podcasts,
-  });
-}
-
-export function buildPodcastShowMetadata(show: PodcastShow): Metadata {
-  return buildPageMetadata({
-    title: show.seo?.title || show.title,
-    absolute: Boolean(show.seo?.title),
-    description: show.seo?.description || describe(show.description),
-    path: podcastShowPath(show.slug),
-    index: !show.seo?.noIndex,
     image: SHARE_IMAGES.podcasts,
   });
 }
@@ -74,27 +55,6 @@ export function buildPodcastEpisodeMetadata(episode: PodcastEpisode): Metadata {
   };
 }
 
-export function buildPodcastHomeJsonLd(show: PodcastShow) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Podcasts",
-    description:
-      "Jewish Original podcasts, beginning with The Two Tall Jews Show.",
-    url: podcastHomeUrl(),
-    isPartOf: {
-      "@type": "WebSite",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    hasPart: {
-      "@type": "PodcastSeries",
-      name: show.title,
-      url: podcastShowUrl(show.slug),
-    },
-  };
-}
-
 export function buildPodcastShowJsonLd(
   show: PodcastShow,
   episodes: { title: string; slug: string; excerpt?: string }[],
@@ -104,7 +64,7 @@ export function buildPodcastShowJsonLd(
     "@type": "PodcastSeries",
     name: show.title,
     description: show.description,
-    url: podcastShowUrl(show.slug),
+    url: podcastHomeUrl(),
     webFeed: show.rssUrl,
     author: show.hosts.map((host) => ({
       "@type": "Person",
@@ -139,7 +99,7 @@ export function buildPodcastEpisodeJsonLd(episode: PodcastEpisode) {
     partOfSeries: {
       "@type": "PodcastSeries",
       name: episode.showTitle,
-      url: podcastShowUrl(episode.showSlug),
+      url: podcastHomeUrl(),
     },
     associatedMedia: episode.youtubeId
       ? {
@@ -173,10 +133,6 @@ export function buildPodcastBreadcrumbJsonLd(input?: {
     { name: "Podcasts", path: "/podcasts" },
   ];
   if (input) {
-    items.push({
-      name: input.showTitle,
-      path: `/podcasts/${input.showSlug}`,
-    });
     if (input.episodeTitle && input.episodeSlug) {
       items.push({
         name: input.episodeTitle,

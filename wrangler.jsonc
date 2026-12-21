@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jewish-original",
-  "main": "custom-worker.ts",
+  "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
@@ -37,7 +37,7 @@
     // data cache from empty (v3: after the Frankfurt trial date fix).
     "NEXT_INC_CACHE_R2_PREFIX": "incremental-cache-v3",
   },
-  // Preview builds (any branch except main): own cache bucket, no crons, noindex.
+  // Preview builds (any branch except main): own cache bucket, noindex.
   "previews": {
     "vars": {
       "NEXT_PUBLIC_SITE_URL": "https://jewish-original.otd-jewishistory.workers.dev",
@@ -53,6 +53,6 @@
     ],
     "images": { "binding": "IMAGES" },
   },
-  // The routes these call are in custom-worker.ts.
-  "triggers": { "crons": ["0 */2 * * *", "5 4,5 * * *"] },
+  // No timed jobs. The empty list switches off the ones we used to have.
+  "triggers": { "crons": [] },
 }

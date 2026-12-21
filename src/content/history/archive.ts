@@ -186,8 +186,7 @@ function updatedTimestamp(entry: HistoryEntrySummary) {
 
 function matchesRegion(entry: HistoryEntrySummary, regionSlug: string) {
   return entry.geographicRegions.some(
-    (item) =>
-      item.slug === regionSlug || item.parent?.slug === regionSlug,
+    (item) => item.slug === regionSlug || item.parent?.slug === regionSlug,
   );
 }
 
@@ -315,9 +314,10 @@ function countedRegions(entries: HistoryEntrySummary[]) {
   for (const entry of entries) {
     const seen = new Set<string>();
     for (const region of entry.geographicRegions) {
-      const chain = region.parent?.slug && region.parent.name
-        ? [region, region.parent]
-        : [region];
+      const chain =
+        region.parent?.slug && region.parent.name
+          ? [region, region.parent]
+          : [region];
       for (const item of chain) {
         if (!item.slug || seen.has(item.slug)) continue;
         seen.add(item.slug);
