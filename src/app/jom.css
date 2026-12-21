@@ -1368,7 +1368,7 @@ a.j-card:hover {
   border: 44px solid transparent;
   border-image: url("/art/tablets/english.webp") 90 fill / 44px stretch;
   padding: 0 16px 8px 8px;
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   line-height: 1.5;
 }
 .j-welcome__words h2 {
@@ -1383,12 +1383,13 @@ a.j-card:hover {
   text-underline-offset: 4px;
 }
 .j-welcome__words .j-actions a {
+  padding: 0 26px;
   text-decoration: none;
 }
 .j-welcome__close {
   position: absolute;
-  top: 26px;
-  left: 26px;
+  top: -6px;
+  right: 4px;
   display: grid;
   place-items: center;
   width: 46px;
@@ -1423,5 +1424,8 @@ a.j-card:hover {
     border-image-width: 30px;
     padding: 0 10px 6px 0;
     font-size: 1.0625rem;
+  }
+  .j-welcome__words .j-btn {
+    padding: 0 20px;
   }
 }

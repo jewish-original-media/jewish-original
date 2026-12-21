@@ -30,7 +30,6 @@ export function Tablets({ onClose }: { onClose: () => void }) {
       <div className="j-welcome__pair">
         <picture className="j-welcome__hebrew">
           <source media="(max-width: 820px)" srcSet="/art/tablets/wide.webp" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt="A stone tablet carved with the Hebrew words shalom, bruchim haba’im and Am Yisrael chai, with pomegranates"
             src="/art/tablets/hebrew.webp"
