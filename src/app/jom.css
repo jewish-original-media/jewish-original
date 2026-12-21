@@ -1166,3 +1166,34 @@ a.j-card:hover {
 .j-find .history-pagination {
   border: 0;
 }
+.j-episode-page .podcast-media {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.j-episode-page .podcast-audio .podcast-kicker {
+  display: none;
+}
+.j-episode-page .podcast-kicker {
+  color: var(--j-ink);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.j-episode-page .podcast-platform-links a,
+.j-episode-page .podcast-share-links a,
+.j-episode-page .podcast-reference-list a {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.j-episode-page .podcast-share-sep {
+  margin-inline: 8px;
+}
+.j-episode-page .podcast-share-links {
+  margin-top: 12px;
+}
