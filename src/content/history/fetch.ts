@@ -6,16 +6,13 @@ import {
   getDraftSanityClient,
   getPublishedSanityClient,
 } from "@/lib/sanity/client";
-import { selectPreviousCalendarDate } from "@/lib/history/previous-calendar-date";
 
 import { selectPublishedHistoryEntries } from "./archive";
 import {
   draftCandidateSlugQuery,
   historyEntryQuery,
   historyFilterLabelQuery,
-  historyGregorianDatesQuery,
   historyIndexQuery,
-  historyOnThisDayQuery,
   historySlugsQuery,
 } from "./queries";
 import type { HistoryEntry, HistoryEntrySummary, HistoryFilter } from "./types";

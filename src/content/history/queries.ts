@@ -106,26 +106,6 @@ export const historyIndexQuery = defineQuery(`*[
   ${filterExpression} &&
   ${dateFilterExpression}
 ] | order(coalesce(historicalDate.start.year, 0) desc, coalesce(historicalDate.start.month, 0) desc, coalesce(historicalDate.start.day, 0) desc) ${summaryProjection}`);
-// No result cap: public discovery reads the complete published-ready archive.
-
-export const historyOnThisDayQuery = defineQuery(`*[
-  _type == "historyEntry" &&
-  defined(slug.current) &&
-  select($preview => ${previewVisibility}, ${publicVisibility}) &&
-  ${gregorianDayMatch} &&
-  historicalDate.start.month == $month &&
-  historicalDate.start.day == $day
-] | order(historicalDate.start.year desc) ${summaryProjection}`);
-
-export const historyGregorianDatesQuery = defineQuery(`*[
-  _type == "historyEntry" &&
-  defined(slug.current) &&
-  ${publicVisibility} &&
-  ${gregorianDayMatch}
-]{
-  "month": historicalDate.start.month,
-  "day": historicalDate.start.day
-} | order(month asc, day asc)`);
 
 export const historySlugsQuery = defineQuery(`*[
   _type == "historyEntry" &&
