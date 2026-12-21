@@ -7,15 +7,9 @@ import {
   evaluateNewsAiGates,
 } from "../src/features/ingest/news/gates";
 import { NEWS_SOURCE_REGISTRY } from "../src/features/ingest/news/sources";
-import {
-  deriveAttendance,
-  evaluateDeterministicEventGates,
-} from "../src/features/ingest/events/gates";
-import { EVENT_SOURCE_REGISTRY } from "../src/features/ingest/events/sources";
 import { emptySourceStats, summarizeRun } from "../src/features/ingest/log";
 
 const jta = NEWS_SOURCE_REGISTRY.find((source) => source.id === "jta")!;
-const huc = EVENT_SOURCE_REGISTRY.find((source) => source.id === "huc")!;
 const now = new Date("2026-09-09T16:00:00.000Z");
 
 describe("News auto-publish gates", () => {
@@ -148,14 +142,16 @@ describe("source diversity and isolation", () => {
     );
 
     assert.equal(selected.length, 3);
-    assert.deepEqual(
-      selected.map((item) => item.publisher).sort(),
-      ["Biblical Archaeology Society", "Forward", "JTA"],
-    );
-    assert.deepEqual(
-      selected.map((item) => item.desk).sort(),
-      ["culture", "heritage", "jewish-world"],
-    );
+    assert.deepEqual(selected.map((item) => item.publisher).sort(), [
+      "Biblical Archaeology Society",
+      "Forward",
+      "JTA",
+    ]);
+    assert.deepEqual(selected.map((item) => item.desk).sort(), [
+      "culture",
+      "heritage",
+      "jewish-world",
+    ]);
     assert.equal(selected.filter((item) => item.publisher === "JTA").length, 1);
   });
 
@@ -181,14 +177,12 @@ describe("source diversity and isolation", () => {
       { limit: 3, maxPerPublisher: 2 },
     );
     assert.equal(twoPublishers.length, 3);
-    assert.equal(
-      new Set(twoPublishers.map((item) => item.publisher)).size,
-      2,
-    );
-    assert.deepEqual(
-      twoPublishers.map((item) => item.desk).sort(),
-      ["culture", "heritage", "jewish-world"],
-    );
+    assert.equal(new Set(twoPublishers.map((item) => item.publisher)).size, 2);
+    assert.deepEqual(twoPublishers.map((item) => item.desk).sort(), [
+      "culture",
+      "heritage",
+      "jewish-world",
+    ]);
 
     const oneDesk = selectHomepageNews(
       [
@@ -257,43 +251,5 @@ describe("source diversity and isolation", () => {
     assert.equal(run.failures, 1);
     assert.equal(run.autoPublished, 2);
     assert.equal(run.fetched, 10);
-  });
-});
-
-describe("Event gates and timezone", () => {
-  it("requires timezone, future start, and official URL", () => {
-    const result = evaluateDeterministicEventGates({
-      source: huc,
-      title: "Public lecture on Jewish law",
-      url: "https://huc.edu/event/1",
-      uid: "huc-1",
-      startAt: "2026-09-21T23:00:00.000Z",
-      timezone: "America/New_York",
-      location: "New York",
-      description: "A public lecture",
-      status: "scheduled",
-      now,
-    });
-    assert.equal(result.action, "continue");
-    assert.equal(deriveAttendance("Zoom webinar", "https://huc.edu"), "online");
-  });
-
-  it("exceptions missing timezone or invented-looking core facts", () => {
-    const missingZone = evaluateDeterministicEventGates({
-      source: huc,
-      title: "Public lecture on Jewish law",
-      url: "https://huc.edu/event/1",
-      uid: "huc-1",
-      startAt: "2026-09-21T23:00:00.000Z",
-      timezone: null,
-      location: "New York",
-      description: "",
-      status: "scheduled",
-      now,
-    });
-    assert.equal(
-      missingZone.action === "exception" && missingZone.reason,
-      "missing-timezone",
-    );
   });
 });

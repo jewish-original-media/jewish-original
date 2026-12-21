@@ -1,21 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import { NewsCard } from "@/components/news/news-card";
 import { Button } from "@/components/site/button";
-import type { PublicEventCard } from "@/content/events/types";
 import type { HistoryEntrySummary } from "@/content/history/types";
 import { FOUNDER_PHOTOS } from "@/content/media/public-assets";
 import type { CuratedNewsCard } from "@/content/news/types";
 import type { TorahBriefCitation } from "@/content/torah/types";
 import type { JewishTodayDay } from "@/features/jewish-today";
-import {
-  shouldShowHomepageEvents,
-  shouldShowHomepageNews,
-} from "@/features/ingest/select";
+import { shouldShowHomepageNews } from "@/features/ingest/select";
 import { formatGregorianLabel } from "@/features/jewish-today/timezone";
-import { eventDateParts, eventPlaceLabel } from "@/lib/events/display";
 import { formatHistoricalDate } from "@/lib/history/format-date";
 import {
   calendarHighlights,
@@ -27,7 +21,6 @@ import {
 
 type JewishTodayPageProps = {
   day: JewishTodayDay;
-  events?: PublicEventCard[];
   news?: CuratedNewsCard[];
   previousHistory?: HistoryEntrySummary[];
 };
@@ -98,7 +91,6 @@ function Sources({ citations }: { citations: TorahBriefCitation[] }) {
 
 export function JewishTodayPage({
   day,
-  events = [],
   news = [],
   previousHistory = [],
 }: JewishTodayPageProps) {
@@ -110,7 +102,6 @@ export function JewishTodayPage({
   const isToday = day.onThisDay.length > 0;
   const history = (isToday ? day.onThisDay : previousHistory).slice(0, 3);
   const showNews = shouldShowHomepageNews(news.length);
-  const showEvents = shouldShowHomepageEvents(events);
 
   return (
     <div className="j">
@@ -284,38 +275,6 @@ export function JewishTodayPage({
                 <NewsCard item={item} />
               </li>
             ))}
-          </ol>
-        </section>
-      ) : null}
-
-      {showEvents ? (
-        <section className="j-pad" aria-labelledby="today-events">
-          <div className="j-row">
-            <h2 className="j-h2" id="today-events">
-              Coming up
-            </h2>
-            <Button href="/events">Full calendar</Button>
-          </div>
-          <ol className="j-newslist">
-            {events.slice(0, 3).map((item) => {
-              const date = eventDateParts(item.startAt, item.timezone);
-              return (
-                <li key={item.id}>
-                  <TrackedAnchor
-                    className="j-news"
-                    event="event_outbound"
-                    href={item.eventUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <span className="j-italic">
-                      {date.month} {date.day}, {eventPlaceLabel(item)}
-                    </span>
-                    <span className="j-card__title">{item.title}</span>
-                  </TrackedAnchor>
-                </li>
-              );
-            })}
           </ol>
         </section>
       ) : null}

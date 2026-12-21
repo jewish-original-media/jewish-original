@@ -6,13 +6,11 @@ import {
   getDraftSanityClient,
   getPublishedSanityClient,
 } from "@/lib/sanity/client";
-import { TTJS_SHOW_SLUG } from "@/lib/podcasts/urls";
 import { isYouTubeId, parseYouTubeId } from "@/lib/podcasts/youtube";
 
 import {
   draftPodcastCandidateQuery,
   draftPodcastShowCandidateQuery,
-  podcastArchiveEpisodeIndexQuery,
   podcastEpisodeIndexQuery,
   podcastEpisodeQuery,
   podcastEpisodeSlugsQuery,
@@ -20,7 +18,6 @@ import {
   podcastShowSlugsQuery,
 } from "./queries";
 import type {
-  PodcastArchiveEpisode,
   PodcastEpisode,
   PodcastEpisodeSummary,
   PodcastShow,
@@ -80,22 +77,6 @@ export async function getPodcastEpisodes(showSlug: string, preview: boolean) {
   );
 }
 
-export async function getPodcastArchiveEpisodes(preview: boolean) {
-  const client = preview ? getDraftSanityClient() : getPublishedSanityClient();
-  return client.fetch<PodcastArchiveEpisode[]>(
-    podcastArchiveEpisodeIndexQuery,
-    { preview },
-    preview ? previewOptions : publishedOptions,
-  );
-}
-
-export async function getPublishedPodcastHome() {
-  const show = await getPodcastShow(TTJS_SHOW_SLUG, false);
-  if (!show) return null;
-  const episodes = await getPodcastEpisodes(show.slug, false);
-  return { show, episodes };
-}
-
 export const getPodcastEpisode = cache(
   async (showSlug: string, slug: string, preview: boolean) => {
     const client = preview
@@ -118,11 +99,9 @@ export const getPodcastEpisode = cache(
 );
 
 export async function getPublishedPodcastSlugs() {
-  return getPublishedSanityClient().fetch<{ showSlug: string; slug: string }[]>(
-    podcastEpisodeSlugsQuery,
-    {},
-    publishedOptions,
-  );
+  return getPublishedSanityClient().fetch<
+    { showSlug: string; slug: string; _updatedAt: string }[]
+  >(podcastEpisodeSlugsQuery, {}, publishedOptions);
 }
 
 export async function getPublishedPodcastShowSlugs() {

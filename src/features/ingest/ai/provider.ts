@@ -4,22 +4,9 @@ import {
   FALLBACK_AI_MODEL,
   INGEST_BUDGET,
 } from "../config";
-import type {
-  AiCallResult,
-  AiProviderStatus,
-  EventAiOutput,
-  NewsAiOutput,
-} from "./types";
-import {
-  EVENT_SYSTEM_PROMPT,
-  NEWS_SYSTEM_PROMPT,
-  wrapSourceData,
-} from "./prompts";
-import {
-  parseJsonObject,
-  validateEventAiOutput,
-  validateNewsAiOutput,
-} from "./validate";
+import type { AiCallResult, AiProviderStatus, NewsAiOutput } from "./types";
+import { NEWS_SYSTEM_PROMPT, wrapSourceData } from "./prompts";
+import { parseJsonObject, validateNewsAiOutput } from "./validate";
 
 const GATEWAY_URL = "https://ai-gateway.vercel.sh/v1/chat/completions";
 
@@ -151,53 +138,6 @@ export async function classifyNewsItem(input: {
         parseJsonObject(result.content),
         input.sourceText,
       );
-      if (parsed.ok) {
-        stickyModel = model;
-        return { ok: true, output: parsed.output, model, usage: result.usage };
-      }
-      lastError = parsed.error;
-    } catch {
-      lastError = "unparseable-json";
-    }
-  }
-
-  return { ok: false, error: lastError };
-}
-
-export async function classifyEventItem(input: {
-  title: string;
-  organizer: string;
-  location: string;
-  startAt: string;
-  timezone: string;
-  sourceText: string;
-}): Promise<AiCallResult<EventAiOutput>> {
-  const provider = resolveAiProvider();
-  if (!provider.ready) return { ok: false, error: "unconfigured" };
-
-  const user = wrapSourceData({
-    title: input.title,
-    organizer: input.organizer,
-    location: input.location,
-    startAt: input.startAt,
-    timezone: input.timezone,
-    sourceText: input.sourceText,
-  });
-
-  let lastError = "schema-validation-failed";
-  for (const model of modelsToTry(provider)) {
-    const result = await gatewayJsonWithRetry({
-      system: EVENT_SYSTEM_PROMPT,
-      user,
-      model,
-    });
-    if (!result.ok) {
-      lastError = result.error;
-      if (isRateLimited(result.error)) await sleep(2000);
-      continue;
-    }
-    try {
-      const parsed = validateEventAiOutput(parseJsonObject(result.content));
       if (parsed.ok) {
         stickyModel = model;
         return { ok: true, output: parsed.output, model, usage: result.usage };

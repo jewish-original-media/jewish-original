@@ -5,24 +5,17 @@ import { INGEST_WINDOWS } from "./config";
 import {
   buildApprovedSourceDocuments,
   buildCuratedNewsDocument,
-  buildEventDocument,
-  buildEventExceptionDocument,
   buildIngestRunDocument,
   buildNewsExceptionDocument,
   buildReceiptDocument,
 } from "./documents";
-import type {
-  EventCandidate,
-  EventDecision,
-  EventExisting,
-} from "./events/pipeline";
 import type { IngestRunLog } from "./log";
 import type {
   NewsCandidate,
   NewsDecision,
   NewsExistingIndex,
 } from "./news/pipeline";
-import { selectFirstEventBatch, selectFirstNewsBatch } from "./select";
+import { selectFirstNewsBatch } from "./select";
 import {
   assertIngestWriteBatch,
   type IngestWriteDocument,
@@ -32,14 +25,6 @@ export type PersistNewsOptions = {
   client: SanityClient;
   run: IngestRunLog;
   decisions: NewsDecision[];
-  firstPublish?: boolean;
-  now?: Date;
-};
-
-export type PersistEventsOptions = {
-  client: SanityClient;
-  run: IngestRunLog;
-  decisions: EventDecision[];
   firstPublish?: boolean;
   now?: Date;
 };
@@ -93,20 +78,6 @@ export async function loadNewsExistingIndex(
       0,
     ),
   };
-}
-
-export async function loadEventExisting(
-  client: SanityClient,
-): Promise<EventExisting[]> {
-  return client.fetch<EventExisting[]>(
-    `*[_type == "event" && !(_id in path("drafts.**"))]{
-      sourceUid,
-      "canonicalUrl": eventUrl,
-      organizer,
-      title,
-      startAt
-    }`,
-  );
 }
 
 export function isTransientIngestReason(reason: string) {
@@ -182,56 +153,6 @@ export async function persistNewsRun(options: PersistNewsOptions) {
         kind: "news",
         sourceId: candidate.sourceId,
         key: candidate.canonicalUrl,
-        outcome: "published",
-        reason: "gates-passed",
-        now,
-      }),
-    ),
-    buildIngestRunDocument(
-      {
-        ...options.run,
-        write: true,
-        dryRun: false,
-        autoPublished: publishCandidates.length,
-      },
-      now,
-    ),
-  ];
-
-  await commitDocuments(options.client, documents);
-  return {
-    published: publishCandidates,
-    exceptions: exceptions.length,
-    documents: documents.length,
-  };
-}
-
-export async function persistEventsRun(options: PersistEventsOptions) {
-  const now = options.now ?? new Date();
-  const publishCandidates = options.firstPublish
-    ? selectFirstEventBatch(options.decisions)
-    : options.decisions
-        .filter(
-          (
-            decision,
-          ): decision is EventDecision & { candidate: EventCandidate } =>
-            decision.action === "publish" && Boolean(decision.candidate),
-        )
-        .map((decision) => decision.candidate);
-
-  const exceptions = persistableExceptions(options.decisions);
-
-  const documents: IngestWriteDocument[] = [
-    ...buildApprovedSourceDocuments(now),
-    ...publishCandidates.map((candidate) =>
-      buildEventDocument(candidate, options.run.runId, now),
-    ),
-    ...exceptions.map((decision) => buildEventExceptionDocument(decision, now)),
-    ...publishCandidates.map((candidate) =>
-      buildReceiptDocument({
-        kind: "events",
-        sourceId: candidate.sourceId,
-        key: candidate.sourceUid,
         outcome: "published",
         reason: "gates-passed",
         now,

@@ -76,12 +76,3 @@ export function formatHistoricalDate(
   if (date.calendarSystem === "hebrew") return `${value} (Hebrew calendar)`;
   return value || "Date under review";
 }
-
-export function formatMonthName(month: number) {
-  return GREGORIAN_MONTH_NAMES[month] || "";
-}
-
-export function formatMonthDay(month: number, day: number) {
-  const monthName = formatMonthName(month);
-  return monthName ? `${monthName} ${day}` : "";
-}

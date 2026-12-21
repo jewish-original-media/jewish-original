@@ -1,5 +1,4 @@
 import { ingestCaps } from "./config";
-import type { EventCandidate, EventDecision } from "./events/pipeline";
 import type { NewsCandidate, NewsDecision } from "./news/pipeline";
 
 const GENERIC_CONTEXT = [
@@ -66,42 +65,6 @@ export function selectFirstNewsBatch(
   return selected;
 }
 
-export function selectFirstEventBatch(
-  decisions: readonly EventDecision[],
-  options?: { limit?: number },
-) {
-  const caps = ingestCaps();
-  const limit = options?.limit ?? caps.firstPublishEvents;
-  return decisions
-    .filter(
-      (decision): decision is EventDecision & { candidate: EventCandidate } =>
-        decision.action === "publish" && Boolean(decision.candidate),
-    )
-    .filter((decision) => !contextLooksGeneric(decision.candidate.jomContext))
-    .map((decision) => decision.candidate)
-    .slice(0, limit);
-}
-
 export function shouldShowHomepageNews(count: number) {
   return count >= 3;
-}
-
-export function shouldShowHomepageEvents(
-  items: readonly { organizer: string; geoBucket?: string }[],
-) {
-  if (items.length < 2) return false;
-  const geos = new Set(items.map((item) => item.geoBucket).filter(Boolean));
-  const organizers = new Set(items.map((item) => item.organizer));
-  return geos.size >= 2 && organizers.size >= 2;
-}
-
-export function newsNavEligible(items: readonly { publisher: string }[]) {
-  const publishers = new Set(items.map((item) => item.publisher));
-  return items.length >= 5 && publishers.size >= 3;
-}
-
-export function eventsNavEligible(
-  items: readonly { organizer: string; geoBucket?: string }[],
-) {
-  return shouldShowHomepageEvents(items);
 }

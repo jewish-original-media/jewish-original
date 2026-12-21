@@ -1318,3 +1318,51 @@ a.j-card:hover {
     transform: rotate(var(--tilt)) scaleX(1) rotate(calc(-1 * var(--tilt)));
   }
 }
+
+/* Topic, place and month pages, and the links to them */
+.j-century + .j-century {
+  margin-top: clamp(36px, 4vw, 60px);
+}
+.j-century .j-h3 {
+  padding-bottom: 20px;
+}
+.j .j-hubs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 0 28px;
+}
+.j-hubs .j-chip {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.j-hubs .j-chip:hover {
+  background: var(--j-gold-soft);
+}
+.j-cream .j-hubs .j-chip {
+  background: var(--j-sky);
+}
+.j-cream .j-hubs .j-chip:hover {
+  background: var(--j-gold-soft);
+}
+.j-hubs__label {
+  padding-top: 20px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+/* Privacy and Terms */
+.j-plain {
+  max-width: 620px;
+  margin: 0 auto;
+}
+.j-plain h2 {
+  padding: 32px 0 8px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.j-plain h2:first-child {
+  padding-top: 0;
+}

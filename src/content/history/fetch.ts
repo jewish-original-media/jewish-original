@@ -110,11 +110,9 @@ export const getHistoryEntry = cache(async (slug: string, preview: boolean) => {
 });
 
 export async function getPublishedHistorySlugs() {
-  return getPublishedSanityClient().fetch<{ slug: string }[]>(
-    historySlugsQuery,
-    {},
-    publishedOptions,
-  );
+  return getPublishedSanityClient().fetch<
+    { slug: string; _updatedAt: string }[]
+  >(historySlugsQuery, {}, publishedOptions);
 }
 
 export async function getDraftCandidateSlug(slug: string) {

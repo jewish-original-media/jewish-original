@@ -5,12 +5,10 @@ alwaysApply: true
 
 # Jewish Original Media
 
-- Official working positioning: "A modern home for Jewish history, culture,
-  education, connection, and identity."
 - Product principle: History is the foundation. Education transmits it.
   Identity is the product. Connection is the outcome.
 - Treat this as a production editorial, education, and identity platform.
-- Use `docs/` as the source of truth and update it with meaningful decisions.
+- Start with `README.md`; record meaningful decisions in `docs/DECISIONS.md`.
 - Do not fabricate history, Torah, news, sponsors, testimonials, or statistics.
 - Preserve provenance, citations, image rights, canonical URLs, and corrections.
 - Keep editorial content structured; do not collapse content types into generic posts.

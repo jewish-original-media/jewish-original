@@ -131,7 +131,7 @@ export const historySlugsQuery = defineQuery(`*[
   _type == "historyEntry" &&
   ${publicVisibility} &&
   defined(slug.current)
-]{"slug": slug.current}`);
+]{"slug": slug.current, _updatedAt}`);
 
 export const historyEntryQuery = defineQuery(`*[
   _type == "historyEntry" &&

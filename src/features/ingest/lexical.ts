@@ -79,14 +79,6 @@ const SENSITIVE_TERMS = [
   "massacre",
 ];
 
-const EVENT_DENYLIST = [
-  "happy hour",
-  "staff meeting",
-  "internal meeting",
-  "ticketed party",
-  "mixer afterparty",
-];
-
 function includesAny(value: string, terms: readonly string[]) {
   const haystack = value.toLowerCase();
   return terms.some((term) => haystack.includes(term));
@@ -108,10 +100,6 @@ export function isOpinionSignal(title: string, url = "") {
 
 export function isSensitiveSignal(value: string) {
   return includesAny(value, SENSITIVE_TERMS);
-}
-
-export function isDeniedEvent(value: string) {
-  return includesAny(value, EVENT_DENYLIST);
 }
 
 export function headlineIsValid(headline: string) {

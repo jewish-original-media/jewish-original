@@ -1,16 +1,17 @@
-import {
-  EntityArchivePage,
-  generateArchiveEntityMetadata,
-} from "@/components/explore/entity-archive-page";
+import { HubPage, hubMetadata, hubSlugs } from "@/components/history/hub-page";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: PageProps) {
-  const { slug } = await params;
-  return generateArchiveEntityMetadata("topic", slug);
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return (await hubSlugs("topic")).map((slug) => ({ slug: slug }));
 }
 
-export default async function TopicPage({ params }: PageProps) {
-  const { slug } = await params;
-  return <EntityArchivePage slug={slug} type="topic" />;
+export async function generateMetadata({ params }: PageProps) {
+  return hubMetadata("topic", (await params).slug);
+}
+
+export default async function Page({ params }: PageProps) {
+  return <HubPage kind="topic" slug={(await params).slug} />;
 }

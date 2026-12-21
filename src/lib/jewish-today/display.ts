@@ -82,7 +82,3 @@ export function torahReadingContext(readings: string[]) {
       : `${books.slice(0, -1).join(", ")} and ${books.at(-1)}`;
   return `The appointed Torah reading is drawn from ${source}. The chapter-and-verse links below open the source text with Hebrew and English.`;
 }
-
-export function hebcalSourceLabel(title: string) {
-  return `Calendar notes for ${title} on Hebcal`;
-}

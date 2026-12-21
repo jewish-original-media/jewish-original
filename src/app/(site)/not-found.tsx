@@ -1,28 +1,16 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-
-export const metadata: Metadata = {
-  title: "Page not found",
-  robots: { index: false, follow: false },
-};
+import { Button } from "@/components/site/button";
 
 export default function NotFound() {
   return (
-    <Section>
-      <Container size="content">
-        <p className="eyebrow">404</p>
-        <h1 className="display-title">This page is not available yet.</h1>
-        <p className="editorial-lede">
-          Jewish Original Media is building its archive carefully. Return home
-          for the current experience.
+    <div className="j">
+      <div className="j-pattern j-story-head">
+        <h1 className="j-h1">This page wandered off</h1>
+        <p className="j-italic j-lead">
+          We’ve been wandering for a while ourselves. Today’s story is a good
+          place to start again.
         </p>
-        <Link className="button button--primary mt-8" href="/">
-          Return home
-        </Link>
-      </Container>
-    </Section>
+        <Button href="/history">Today’s story</Button>
+      </div>
+    </div>
   );
 }

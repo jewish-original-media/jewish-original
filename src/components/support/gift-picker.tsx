@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import { Arrow } from "@/components/site/button";
 import {
   GIFT_AMOUNTS,
@@ -94,13 +93,9 @@ export function GiftPicker() {
         value={gift.amount}
       />
       <div className="j-stack" style={{ gap: 12 }}>
-        <TrackedAnchor
-          className="j-btn j-btn--gold"
-          event="support_inquiry_compose"
-          href={href}
-        >
+        <a className="j-btn j-btn--gold" href={href}>
           {label} <Arrow />
-        </TrackedAnchor>
+        </a>
         {href.startsWith("mailto:") ? (
           <p className="j-small">
             This opens an email to us, and we’ll set up the amount you’d like.

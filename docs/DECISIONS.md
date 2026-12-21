@@ -954,3 +954,17 @@ once or monthly, plus a one-time amount the supporter chooses. The project the
 supporter picks travels as `client_reference_id` on the payment. Dedications
 and partnerships still start with an email so the date and wording are agreed
 first. The News page is retired; `/news` redirects to `/today`.
+
+## ADR-060 — One look, one address, and only what is used
+
+**Status:** Accepted, 2026-12-21 (Andy). Supersedes the Explore, Originals and
+Events decisions above.
+
+- The published address is `https://www.jewishoriginal.com` everywhere.
+- Topics, regions and months are pages of their own, built from the stories and
+  shown once they have five. People, places, eras and organizations are not.
+- Explore, Originals, News and Events are gone from the site. Their addresses
+  redirect. The Sanity document types stay, so nothing stored is lost.
+- Visits are counted by Cloudflare Web Analytics only.
+- The first-build scripts, page specs and planning documents were deleted. They
+  remain in git history before this date.

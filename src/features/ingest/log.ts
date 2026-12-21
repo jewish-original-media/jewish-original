@@ -14,7 +14,7 @@ export type IngestSourceStats = {
 };
 
 export type IngestRunLog = {
-  job: "news" | "events";
+  job: "news";
   runId: string;
   dryRun: boolean;
   write: boolean;

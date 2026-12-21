@@ -9,12 +9,12 @@
  * Dry run (default) writes a backup and a report to artifacts/ and changes
  * nothing. --apply makes the changes in one transaction.
  *
- *   npm run history:founder-import:dry-run
- *   npm run history:founder-import
+ *   npm run history:import:dry-run
+ *   npm run history:import
  *
  * The dataset comes from NEXT_PUBLIC_SANITY_DATASET (default "development").
  * Run against "staging" first:
- *   NEXT_PUBLIC_SANITY_DATASET=staging npm run history:founder-import:dry-run
+ *   NEXT_PUBLIC_SANITY_DATASET=staging npm run history:import:dry-run
  */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";

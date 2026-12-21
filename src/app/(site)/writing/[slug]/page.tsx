@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
+import { JsonLd } from "@/components/seo/json-ld";
 import { PieceCard } from "@/components/site/piece-card";
 import {
   formatPublished,
@@ -9,7 +10,13 @@ import {
   WRITING_AUTHOR,
   WRITING_PIECES,
 } from "@/content/writing/pieces";
-import { buildPageMetadata } from "@/lib/seo/site";
+import { describe } from "@/lib/seo/describe";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  publisherJsonLd,
+} from "@/lib/seo/site";
+import { siteConfig } from "@/lib/site";
 
 type WritingPageProps = { params: Promise<{ slug: string }> };
 
@@ -26,8 +33,9 @@ export async function generateMetadata({
   if (!piece) return {};
   return buildPageMetadata({
     title: piece.title,
-    description: piece.body[0]!,
+    description: describe(piece.body.slice(0, 2).join(" ")),
     path: `/writing/${piece.slug}`,
+    type: "article",
   });
 }
 
@@ -38,6 +46,25 @@ export default async function WritingPage({ params }: WritingPageProps) {
 
   return (
     <div className="j">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: piece.title,
+          description: describe(piece.body.slice(0, 2).join(" ")),
+          url: `${siteConfig.url}/writing/${piece.slug}`,
+          datePublished: piece.published,
+          author: { "@type": "Person", name: WRITING_AUTHOR },
+          publisher: publisherJsonLd,
+          image: `${siteConfig.url}${piece.image ?? "/og/home.jpg"}`,
+        }}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Jewish Original", path: "/" },
+          { name: piece.title, path: `/writing/${piece.slug}` },
+        ])}
+      />
       <article>
         <header className="j-pad j-sand">
           <div className="j-split">

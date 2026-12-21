@@ -7,30 +7,38 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {
-    // The Sanity Studio is hosted by Sanity, not by this site.
     return [
+      // The Sanity editor is hosted by Sanity, not by this site.
       {
         source: "/admin/:path*",
-        destination: "https://jewishoriginal.sanity.studio/:path*",
+        destination:
+          "https://www.sanity.io/@o5gjjlw30/studio/wr4ppcim8un1ijkepqpuiasi/default/admin",
         permanent: false,
       },
-      // "Living archive" and "Current" were retired: search lives on History.
-      {
-        source: "/explore",
-        has: [{ type: "query", key: "view", value: "current" }],
-        destination: "/today",
+      // Pages retired in December 2026, and addresses people guess.
+      ...Object.entries({
+        "/explore": "/history",
+        "/news": "/today",
+        "/events": "/today",
+        "/originals": "/about",
+        "/originals/:slug": "/about",
+        "/topics": "/history#browse",
+        "/regions": "/history#browse",
+        "/eras/:slug": "/history",
+        "/people/:slug": "/history",
+        "/places/:slug": "/history",
+        "/organizations/:slug": "/history",
+        "/podcast": "/podcasts",
+        "/on-this-day": "/history",
+        "/contact": "/about",
+        "/donate": "/support",
+      }).map(([source, destination]) => ({
+        source,
+        destination,
         permanent: true,
-      },
-      { source: "/explore", destination: "/history", permanent: true },
-      // AI-written sample essays from the first build, retired December 2026.
-      ...["our-path-forward", "what-drives-us"].map((slug) => ({
-        source: `/originals/${slug}`,
-        destination: "/about",
-        permanent: false,
       })),
-      // The News page was retired December 2026. Today still shows headlines.
-      { source: "/news", destination: "/today", permanent: false },
-      { source: "/originals", destination: "/about", permanent: false },
+      // The Timeline gets its own page when it opens.
+      { source: "/timeline", destination: "/#timeline", permanent: false },
       // History entries removed when the archive was rebuilt from the
       // founder CSV (written by scripts/history/import-founder-csv.ts).
       ...(removedHistorySlugs as string[]).map((slug) => ({

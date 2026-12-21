@@ -5,12 +5,6 @@ export const SUPPORT_MONTHLY_STATUS = "proposed" as const;
 
 export const SUPPORT_MONTHLY_AMOUNTS = [18, 36, 72] as const;
 
-export const SUPPORT_MONTHLY_OFFERS = {
-  18: "monthly-18",
-  36: "monthly-36",
-  72: "monthly-72",
-} as const;
-
 export type SupportInquiryOffer =
   | "one-time"
   | "monthly-18"

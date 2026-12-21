@@ -1,6 +1,5 @@
 export const INGEST_WRITE_TYPES = [
   "curatedNewsItem",
-  "event",
   "ingestSource",
   "ingestRun",
   "ingestException",
@@ -11,7 +10,6 @@ export type IngestWriteType = (typeof INGEST_WRITE_TYPES)[number];
 
 export const INGEST_WRITE_ID_PREFIXES = [
   "curatedNewsItem.",
-  "event.",
   "ingestSource.",
   "ingestRun.",
   "ingestException.",

@@ -6,7 +6,13 @@ import type {
 } from "@/content/history/types";
 import { formatHistoricalDate } from "@/lib/history/format-date";
 import { serializeJsonLd } from "@/lib/seo/serialize";
-import { breadcrumbJsonLd } from "@/lib/seo/site";
+import { describe } from "@/lib/seo/describe";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  publisherJsonLd,
+  SHARE_IMAGES,
+} from "@/lib/seo/site";
 import { siteConfig } from "@/lib/site";
 
 export function historyEntryUrl(slug: string) {
@@ -17,48 +23,29 @@ export function historyArchiveUrl() {
   return `${siteConfig.url}/history`;
 }
 
+const archiveTitle = "On This Day in Jewish History";
 const archiveDescription =
-  "On This Day in Jewish History and the reviewed Jewish Original historical archive.";
+  "What happened today in Jewish history? Read today’s story, find your birthday, and walk through the year with Jewish Original.";
 
 export function buildHistoryArchiveMetadata(options: {
   browsing: boolean;
   preview: boolean;
   title?: string;
-  description?: string;
 }): Metadata {
-  const title = options.title || "On This Day in Jewish History";
-  const description = options.description || archiveDescription;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: "/history",
-    },
-    robots:
-      options.preview || options.browsing
-        ? { index: false, follow: true }
-        : { index: true, follow: true },
-    openGraph: {
-      type: "website",
-      siteName: siteConfig.name,
-      title,
-      description,
-      url: "/history",
-    },
-    twitter: {
-      card: "summary",
-      title,
-      description,
-    },
-  };
+  return buildPageMetadata({
+    title: options.title || archiveTitle,
+    description: archiveDescription,
+    path: "/history",
+    index: !options.preview && !options.browsing,
+    image: SHARE_IMAGES.history,
+  });
 }
 
 export function buildHistoryArchiveJsonLd(entries: HistoryEntrySummary[]) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "On This Day in Jewish History",
+    name: archiveTitle,
     description: archiveDescription,
     url: historyArchiveUrl(),
     isPartOf: {
@@ -70,51 +57,75 @@ export function buildHistoryArchiveJsonLd(entries: HistoryEntrySummary[]) {
       "@type": "Article",
       headline: entry.title,
       url: historyEntryUrl(entry.slug),
-      description: entry.excerpt,
     })),
   };
+}
+
+const TITLE_MAX = 62;
+const BRAND = ` | ${siteConfig.shortName}`;
+
+/** The date and brand go in when they fit; the story's own title always does. */
+export function historySearchTitle(
+  entry: Pick<HistoryEntry, "title" | "historicalDate" | "entryKind">,
+) {
+  const { title } = entry;
+  const date = entry.historicalDate;
+  const day =
+    entry.entryKind !== "recurringObservance" &&
+    date?.precision === "day" &&
+    date.calendarSystem === "gregorian"
+      ? ` (${formatHistoricalDate(date, entry.entryKind)})`
+      : "";
+  return (
+    [`${title}${day}${BRAND}`, `${title}${day}`, `${title}${BRAND}`].find(
+      (candidate) => candidate.length <= TITLE_MAX,
+    ) ?? title
+  );
+}
+
+function bodyText(entry: HistoryEntry) {
+  return entry.body
+    .flatMap((block) =>
+      block._type === "block" && Array.isArray(block.children)
+        ? [block.children.map((child) => child.text ?? "").join("")]
+        : [],
+    )
+    .join(" ")
+    .slice(0, 600);
+}
+
+export function historyDescription(entry: HistoryEntry) {
+  return (
+    entry.seo?.description ||
+    describe(entry.excerpt, bodyText(entry)) ||
+    `${entry.title}: a story from On This Day in Jewish History.`
+  );
 }
 
 export function buildHistoryMetadata(
   entry: HistoryEntry,
   preview: boolean,
 ): Metadata {
-  const url = historyEntryUrl(entry.slug);
-  const title = entry.seo?.title ? { absolute: entry.seo.title } : entry.title;
-  const description =
-    entry.seo?.description ||
-    entry.excerpt ||
-    `A Jewish Original history entry about ${entry.title}.`;
-  const image = entry.primaryImage?.asset.url;
-  const socialTitle =
-    entry.seo?.openGraphTitle || entry.seo?.title || entry.title;
-
+  const image = entry.primaryImage;
+  const metadata = buildPageMetadata({
+    title: entry.seo?.title || historySearchTitle(entry),
+    absolute: true,
+    description: historyDescription(entry),
+    path: `/history/${entry.slug}`,
+    index: !preview && !entry.seo?.noIndex,
+    type: "article",
+    image: image
+      ? { url: image.asset.url, alt: image.alt }
+      : SHARE_IMAGES.history,
+  });
   return {
-    title,
-    description,
-    alternates: {
-      canonical: entry.seo?.canonicalUrl || url,
-    },
-    robots:
-      preview || entry.seo?.noIndex
-        ? { index: false, follow: false }
-        : { index: true, follow: true },
+    ...metadata,
+    // A share card shows the site name already, so it gets the plain title.
     openGraph: {
-      type: "article",
-      siteName: siteConfig.name,
-      title: socialTitle,
-      description: entry.seo?.openGraphDescription || description,
-      url,
-      images: image
-        ? [{ url: image, alt: entry.primaryImage?.alt || entry.title }]
-        : undefined,
+      ...metadata.openGraph,
+      title: entry.seo?.openGraphTitle || entry.title,
     },
-    twitter: {
-      card: image ? "summary_large_image" : "summary",
-      title: socialTitle,
-      description,
-      images: image ? [image] : undefined,
-    },
+    twitter: { ...metadata.twitter, title: entry.title },
   };
 }
 
@@ -131,8 +142,7 @@ export function buildHistoryJsonLd(entry: HistoryEntry) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: entry.title,
-    description:
-      entry.excerpt || `A Jewish Original history entry about ${entry.title}.`,
+    description: historyDescription(entry),
     url,
     mainEntityOfPage: url,
     datePublished: entry._createdAt,
@@ -142,17 +152,16 @@ export function buildHistoryJsonLd(entry: HistoryEntry) {
       entry.entryKind,
       entry.observanceRule,
     ),
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
+    author: publisherJsonLd,
+    publisher: publisherJsonLd,
     about: about.length ? [...new Set(about)] : undefined,
     citation: entry.citations
       .filter((citation) => citation.verificationStatus === "verified")
       .map((citation) => citation.url || citation.title)
       .filter(Boolean),
-    image: entry.primaryImage?.asset.url,
+    image:
+      entry.primaryImage?.asset.url ??
+      `${siteConfig.url}${SHARE_IMAGES.history.url}`,
   };
 }
 
@@ -164,7 +173,7 @@ export function buildHistoryBreadcrumbJsonLd(entry?: {
 }) {
   const items = [
     { name: "Jewish Original", path: "/" },
-    { name: "History", path: "/history" },
+    { name: "On This Day", path: "/history" },
   ];
   if (entry) {
     items.push({ name: entry.title, path: `/history/${entry.slug}` });

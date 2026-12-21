@@ -3,6 +3,7 @@ import { draftMode } from "next/headers";
 import Image from "next/image";
 
 import { HistoryArchiveDiscovery } from "@/components/history/history-archive-discovery";
+import { HubLinks } from "@/components/history/hub-page";
 import { HistoryPreviewBanner } from "@/components/history/history-preview-banner";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/site/button";
@@ -17,6 +18,7 @@ import {
   getHistoryFilterLabel,
   getHistoryIndex,
 } from "@/content/history/fetch";
+import { collectHubs } from "@/content/history/hubs";
 import { composeHomeHistory } from "@/features/homepage/history";
 import { MONTHS } from "@/lib/history/calendar";
 import { formatHistoricalDate } from "@/lib/history/format-date";
@@ -181,7 +183,17 @@ export default async function HistoryIndexPage({
           <YearBrowser month={today.month} stories={stories} />
         </section>
 
-        <section style={{ padding: "0 var(--j-pad) var(--j-block)" }}>
+        <section className="j-pad j-cream" id="browse">
+          <h2 className="j-h2">Follow a thread</h2>
+          <h3 className="j-hubs__label">By topic</h3>
+          <HubLinks hubs={collectHubs(entries, "topic")} />
+          <h3 className="j-hubs__label">By place</h3>
+          <HubLinks hubs={collectHubs(entries, "region")} />
+          <h3 className="j-hubs__label">By month</h3>
+          <HubLinks hubs={collectHubs(entries, "month")} />
+        </section>
+
+        <section className="j-pad">
           <div className="j-banner">
             <div>
               <h2 className="j-h3">Read along with us</h2>

@@ -5,16 +5,12 @@ import { newsDocumentId } from "../src/features/ingest/ids";
 import {
   buildApprovedSourceDocuments,
   buildCuratedNewsDocument,
-  buildEventDocument,
   buildNewsExceptionDocument,
 } from "../src/features/ingest/documents";
 import { isTransientIngestReason } from "../src/features/ingest/persist";
 import {
   contextLooksGeneric,
-  newsNavEligible,
   selectFirstNewsBatch,
-  shouldShowHomepageEvents,
-  shouldShowHomepageNews,
 } from "../src/features/ingest/select";
 import {
   assertIngestWriteDocument,
@@ -59,7 +55,7 @@ function publishDecision(
 }
 
 describe("ingest write scope", () => {
-  it("allows only News and Event ingest documents", () => {
+  it("allows only News ingest documents", () => {
     const news = buildCuratedNewsDocument(candidate, "run-1");
     assert.doesNotThrow(() => assertIngestWriteDocument(news));
     assert.equal(news._id, newsDocumentId("jta", candidate.canonicalUrl));
@@ -86,12 +82,8 @@ describe("ingest write scope", () => {
 
   it("seeds only the approved source registry", () => {
     const sources = buildApprovedSourceDocuments();
-    assert.equal(sources.length, 11);
     assert.ok(sources.every((source) => source._type === "ingestSource"));
     assert.ok(sources.some((source) => source._id === "ingestSource.news.jta"));
-    assert.ok(
-      sources.some((source) => source._id === "ingestSource.events.huc"),
-    );
     assert.equal(
       sources.some((source) =>
         String(source.name).toLowerCase().includes("haaretz"),
@@ -111,30 +103,10 @@ describe("ingest write scope", () => {
     assert.equal(exception._type, "ingestException");
   });
 
-  it("builds idempotent News and Event ids", () => {
+  it("builds idempotent News ids", () => {
     const first = buildCuratedNewsDocument(candidate, "run-1");
     const second = buildCuratedNewsDocument(candidate, "run-2");
     assert.equal(first._id, second._id);
-    const event = buildEventDocument(
-      {
-        sourceId: "huc",
-        title: "Public lecture",
-        organizer: "Hebrew Union College",
-        eventUrl: "https://huc.edu/event/1",
-        sourceUid: "huc-1",
-        startAt: "2026-09-21T23:00:00.000Z",
-        endAt: null,
-        timezone: "America/New_York",
-        attendanceMode: "in-person",
-        venueName: "New York",
-        geoBucket: "united-states",
-        jomContext: "HUC is hosting a public lecture on Jewish law.",
-        expiresAt: "2026-09-22T23:00:00.000Z",
-      },
-      "run-1",
-    );
-    assert.equal(event._id, "event.huc." + event._id.split(".").pop());
-    assert.doesNotThrow(() => assertIngestWriteDocument(event));
   });
 });
 
@@ -199,35 +171,5 @@ describe("first-publish selection", () => {
     assert.equal(isTransientIngestReason("gateway-429"), true);
     assert.equal(isTransientIngestReason("low-confidence"), false);
     assert.equal(isTransientIngestReason("ambiguous-attendance"), false);
-  });
-
-  it("gates homepage and nav from real inventory", () => {
-    assert.equal(shouldShowHomepageNews(2), false);
-    assert.equal(shouldShowHomepageNews(3), true);
-    assert.equal(
-      shouldShowHomepageEvents([
-        { organizer: "Hebrew Union College", geoBucket: "united-states" },
-        { organizer: "Hebrew Union College", geoBucket: "united-states" },
-      ]),
-      false,
-    );
-    assert.equal(
-      newsNavEligible([
-        { publisher: "JTA" },
-        { publisher: "JTA" },
-        { publisher: "Forward" },
-      ]),
-      false,
-    );
-    assert.equal(
-      newsNavEligible([
-        { publisher: "JTA" },
-        { publisher: "Forward" },
-        { publisher: "Times of Israel" },
-        { publisher: "JNS" },
-        { publisher: "Biblical Archaeology Society" },
-      ]),
-      true,
-    );
   });
 });

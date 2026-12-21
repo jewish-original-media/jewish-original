@@ -8,22 +8,15 @@ export function newsDocumentId(sourceId: string, canonicalUrl: string) {
   return `curatedNewsItem.${sourceId}.${stableHash(canonicalUrl)}`;
 }
 
-export function eventDocumentId(sourceId: string, sourceUid: string) {
-  return `event.${sourceId}.${stableHash(sourceUid)}`;
-}
-
-export function receiptDocumentId(kind: "news" | "events", key: string) {
+export function receiptDocumentId(kind: "news", key: string) {
   return `ingestReceipt.${kind}.${stableHash(key)}`;
 }
 
-export function exceptionDocumentId(kind: "news" | "events", key: string) {
+export function exceptionDocumentId(kind: "news", key: string) {
   return `ingestException.${kind}.${stableHash(key)}`;
 }
 
-export function ingestSourceDocumentId(
-  kind: "news" | "events",
-  sourceId: string,
-) {
+export function ingestSourceDocumentId(kind: "news", sourceId: string) {
   return `ingestSource.${kind}.${sourceId}`;
 }
 

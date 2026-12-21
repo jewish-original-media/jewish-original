@@ -1,5 +1,3 @@
-import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
-
 type EpisodePlatformLinksProps = {
   appleUrl?: string;
   audioUrl?: string;
@@ -30,14 +28,9 @@ export function EpisodePlatformLinks({
       {youtubeUrl ? (
         <div>
           <p className="podcast-kicker">Watch</p>
-          <TrackedAnchor
-            event="podcast_listen"
-            href={youtubeUrl}
-            rel="noreferrer"
-            target="_blank"
-          >
+          <a href={youtubeUrl} rel="noreferrer" target="_blank">
             YouTube
-          </TrackedAnchor>
+          </a>
         </div>
       ) : null}
       {listen.length ? (
@@ -51,14 +44,9 @@ export function EpisodePlatformLinks({
                     ·
                   </span>
                 ) : null}
-                <TrackedAnchor
-                  event="podcast_listen"
-                  href={item.href}
-                  rel="noreferrer"
-                  target="_blank"
-                >
+                <a href={item.href} rel="noreferrer" target="_blank">
                   {item.label}
-                </TrackedAnchor>
+                </a>
               </span>
             ))}
           </p>

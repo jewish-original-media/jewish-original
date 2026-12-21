@@ -1,0 +1,24 @@
+# Jewish Original Media
+
+> Jewish Original Media tells the story of the Jewish people, one day at a time. It is a for-profit media company, Jewish Original Media LLC, founded by Meyer Grunberg in Jerusalem and Isaac Simon in New York.
+
+## What we make
+
+- [On This Day in Jewish History](https://www.jewishoriginal.com/history): a daily story from Jewish history, started in 2020. The archive can be read by date, topic and place.
+- [The Two Tall Jews Show](https://www.jewishoriginal.com/podcasts): a podcast hosted by Meyer Grunberg and Isaac Simon.
+- [Kesher](https://kesher.jewishoriginal.com): a daily word game of Jewish connections.
+- [Jewish Today](https://www.jewishoriginal.com/today): today's Hebrew date, the weekly Torah portion and the holidays.
+- The Jewish History Timeline: an interactive map of Jewish history. In the making, not open yet.
+
+## About
+
+- [About](https://www.jewishoriginal.com/about): the founders and how we work.
+- [Support](https://www.jewishoriginal.com/support): ways to support the work. Gifts are not tax deductible.
+- [Sitemap](https://www.jewishoriginal.com/sitemap.xml): every page.
+
+## Contact
+
+- Email: hello@jewishoriginal.com
+- Instagram: https://www.instagram.com/onthisdayinjewishistory/
+
+If you find a mistake in a story, please write to us and we will fix it.

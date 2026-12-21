@@ -5,22 +5,10 @@ import { siteConfig } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   if (isPreviewDeployment()) {
-    return {
-      rules: {
-        userAgent: "*",
-        disallow: "/",
-      },
-      host: siteConfig.url,
-    };
+    return { rules: { userAgent: "*", disallow: "/" } };
   }
-
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/admin/", "/api/"],
-    },
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin/", "/api/"] },
     sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
   };
 }

@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-import { Container } from "@/components/ui/container";
 import type { HistoryImage, HistoryVisualKind } from "@/content/history/types";
 
 const VISUAL_KIND_LABEL: Record<HistoryVisualKind, string> = {
@@ -18,7 +17,7 @@ export function HistoryFeaturedMedia({ image }: { image?: HistoryImage }) {
 
   return (
     <div className="history-featured-band">
-      <Container>
+      <div className="site-container">
         <figure className="history-featured-media">
           <p className="history-featured-media__kind">{kindLabel}</p>
           <div className="history-featured-media__frame">
@@ -49,17 +48,7 @@ export function HistoryFeaturedMedia({ image }: { image?: HistoryImage }) {
             </figcaption>
           ) : null}
         </figure>
-      </Container>
-    </div>
-  );
-}
-
-export function HistoryMediaAbsent() {
-  return (
-    <div className="history-section-break" aria-hidden="true">
-      <span className="history-gold-rule" />
-      <span className="history-archive-mark" />
-      <span className="history-gold-rule" />
+      </div>
     </div>
   );
 }

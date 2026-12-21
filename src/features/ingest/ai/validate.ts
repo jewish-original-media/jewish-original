@@ -1,12 +1,7 @@
-import {
-  EVENT_GEO_BUCKETS,
-  INGEST_CONTEXT,
-  NEWS_DESKS,
-  type NewsDesk,
-} from "../config";
+import { INGEST_CONTEXT, NEWS_DESKS, type NewsDesk } from "../config";
 import { contextLooksUnsafe, detectPromptInjection } from "../injection";
 import { sentenceCount, twelveWordOverlap } from "../text";
-import type { EventAiOutput, NewsAiOutput } from "./types";
+import type { NewsAiOutput } from "./types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -137,59 +132,6 @@ export function validateNewsAiOutput(
       sensitive,
       opinion,
       injection,
-      reason,
-    },
-  };
-}
-
-export function validateEventAiOutput(
-  raw: unknown,
-): { ok: true; output: EventAiOutput } | { ok: false; error: string } {
-  if (!isRecord(raw)) return { ok: false, error: "schema-not-object" };
-  const relevance = asNumber(raw.relevance);
-  const context = asString(raw.context);
-  const geoBucket = asString(raw.geoBucket);
-  const category = asString(raw.category) || "program";
-  const requiresHuman = asBoolean(raw.requiresHuman);
-  const injection = asBoolean(raw.injection);
-  const inventedFact = asBoolean(raw.inventedFact);
-  const reason = asString(raw.reason) || "";
-
-  if (
-    relevance === null ||
-    !context ||
-    !geoBucket ||
-    requiresHuman === null ||
-    injection === null ||
-    inventedFact === null
-  ) {
-    return { ok: false, error: "missing-fields" };
-  }
-  if (!EVENT_GEO_BUCKETS.includes(geoBucket as EventAiOutput["geoBucket"])) {
-    return { ok: false, error: "invalid-geo" };
-  }
-  if (relevance < 0 || relevance > 1)
-    return { ok: false, error: "score-range" };
-  if (
-    context.length < INGEST_CONTEXT.minLength ||
-    context.length > INGEST_CONTEXT.maxLength
-  ) {
-    return { ok: false, error: "context-length" };
-  }
-  if (contextLooksUnsafe(context) || injection) {
-    return { ok: false, error: "unsafe-context" };
-  }
-
-  return {
-    ok: true,
-    output: {
-      relevance,
-      category,
-      geoBucket: geoBucket as EventAiOutput["geoBucket"],
-      context,
-      requiresHuman,
-      injection,
-      inventedFact,
       reason,
     },
   };

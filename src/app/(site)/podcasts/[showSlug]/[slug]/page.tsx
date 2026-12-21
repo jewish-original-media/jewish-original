@@ -10,9 +10,6 @@ import {
 } from "@/components/podcasts/episode-media";
 import { PodcastPreviewBanner } from "@/components/podcasts/podcast-preview-banner";
 import { Button } from "@/components/site/button";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { archiveEntityHref } from "@/content/archive/search";
 import { hasPublishedRelatedHistoryEntry } from "@/content/history/archive";
 import {
   getPodcastEpisode,
@@ -75,7 +72,7 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
   const duration = formatDuration(episode.durationSeconds);
   const number = formatEpisodeNumber(episode);
   const shareUrl = podcastEpisodeUrl(episode.showSlug, episode.slug);
-  const shareText = `${episode.title} — ${episode.showTitle}`;
+  const shareText = `${episode.title} | ${episode.showTitle}`;
   const hasMedia = Boolean(
     episode.youtubeId || episode.artwork || episode.audioUrl,
   );
@@ -116,7 +113,7 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
 
         {hasMedia ? (
           <div className="podcast-featured-band">
-            <Container>
+            <div className="site-container">
               <EpisodeMedia
                 appleUrl={episode.appleUrl}
                 artwork={episode.artwork}
@@ -127,14 +124,14 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
                 youtubeId={episode.youtubeId}
                 youtubeUrl={episode.youtubeUrl}
               />
-            </Container>
+            </div>
           </div>
         ) : (
           <PodcastMediaAbsent />
         )}
 
-        <Section className="podcast-reading-section" spacing="compact">
-          <Container size="content">
+        <div className="podcast-reading-section">
+          <div className="content-container">
             {episode.description ? (
               <section>
                 <h2 className="podcast-section-title">About this episode</h2>
@@ -181,11 +178,7 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
                 <h2 className="podcast-section-title">Topics</h2>
                 <ul className="podcast-reference-list">
                   {episode.topics.map((topic) => (
-                    <li key={topic.slug}>
-                      <Link href={archiveEntityHref("topic", topic.slug)}>
-                        {topic.name}
-                      </Link>
-                    </li>
+                    <li key={topic.slug}>{topic.name}</li>
                   ))}
                 </ul>
               </section>
@@ -196,11 +189,7 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
                 <h2 className="podcast-section-title">People</h2>
                 <ul className="podcast-reference-list">
                   {[...episode.hosts, ...episode.people].map((person) => (
-                    <li key={person.slug}>
-                      <Link href={archiveEntityHref("person", person.slug)}>
-                        {person.name}
-                      </Link>
-                    </li>
+                    <li key={person.slug}>{person.name}</li>
                   ))}
                 </ul>
               </section>
@@ -211,11 +200,7 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
                 <h2 className="podcast-section-title">Places</h2>
                 <ul className="podcast-reference-list">
                   {episode.places.map((place) => (
-                    <li key={place.slug}>
-                      <Link href={archiveEntityHref("place", place.slug)}>
-                        {place.name}
-                      </Link>
-                    </li>
+                    <li key={place.slug}>{place.name}</li>
                   ))}
                 </ul>
               </section>
@@ -279,20 +264,20 @@ export default async function PodcastEpisodePage({ params }: EpisodePageProps) {
               </p>
               <Button href="/support">Support the show</Button>
             </section>
-          </Container>
-        </Section>
+          </div>
+        </div>
 
         {episode.relatedEpisodes.length ? (
-          <Section className="podcast-related-section" spacing="compact">
-            <Container>
+          <div className="podcast-related-section">
+            <div className="site-container">
               <h2 className="j-h2">More to hear</h2>
               <div className="j-episodes">
                 {episode.relatedEpisodes.map((related) => (
                   <EpisodeRow episode={related} key={related._id} />
                 ))}
               </div>
-            </Container>
-          </Section>
+            </div>
+          </div>
         ) : null}
       </article>
     </>

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import { siteConfig, siteSocial } from "@/lib/site";
 
 const RIBBONS = [
@@ -47,20 +46,18 @@ export function Footer() {
           <li>
             <Link href="/privacy">Privacy</Link>
           </li>
+          <li>
+            <Link href="/terms">Terms</Link>
+          </li>
         </ul>
         <ul>
           <li>
             <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           </li>
           <li>
-            <TrackedAnchor
-              event={siteSocial[0].analyticsEvent}
-              href={siteSocial[0].href}
-              rel="noreferrer"
-              target="_blank"
-            >
+            <a href={siteSocial[0].href} rel="noreferrer" target="_blank">
               Instagram
-            </TrackedAnchor>
+            </a>
           </li>
         </ul>
       </div>

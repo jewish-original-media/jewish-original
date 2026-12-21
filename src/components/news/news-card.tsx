@@ -1,12 +1,10 @@
-import { TrackedAnchor } from "@/components/analytics/tracked-anchor";
 import type { CuratedNewsCard } from "@/content/news/types";
 import { formatNewsTime } from "@/lib/news/display";
 
 export function NewsCard({ item }: { item: CuratedNewsCard }) {
   return (
-    <TrackedAnchor
+    <a
       className="j-news"
-      event="news_outbound"
       href={item.sourceUrl}
       rel="noopener noreferrer"
       target="_blank"
@@ -19,6 +17,6 @@ export function NewsCard({ item }: { item: CuratedNewsCard }) {
       </span>
       <span className="j-card__title">{item.headline}</span>
       <span>{item.jomContext}</span>
-    </TrackedAnchor>
+    </a>
   );
 }

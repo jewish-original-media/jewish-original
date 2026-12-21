@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Frank_Ruhl_Libre, Jost, Libre_Baskerville } from "next/font/google";
 
-import { SiteAnalytics } from "@/components/analytics/providers";
-import { isPreviewDeployment } from "@/lib/seo/site";
+import { buildPageMetadata } from "@/lib/seo/site";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
@@ -31,34 +30,20 @@ const hebrew = Frank_Ruhl_Libre({
   preload: false,
 });
 
+const home = buildPageMetadata({
+  title: siteConfig.name,
+  description: siteConfig.description,
+  path: "/",
+});
+
 export const metadata: Metadata = {
+  ...home,
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.shortName}`,
   },
-  description: siteConfig.description,
   applicationName: siteConfig.name,
-  category: "Jewish history and culture",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    siteName: siteConfig.name,
-    title: siteConfig.name,
-    description: siteConfig.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-  },
-  robots: isPreviewDeployment()
-    ? { index: false, follow: false }
-    : { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -77,10 +62,7 @@ export default function RootLayout({
       className={`${sans.variable} ${serif.variable} ${hebrew.variable}`}
       data-scroll-behavior="smooth"
     >
-      <body>
-        {children}
-        <SiteAnalytics />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

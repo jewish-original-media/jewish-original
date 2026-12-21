@@ -65,43 +65,6 @@ export function findNewsDuplicate(
   return null;
 }
 
-export function findEventDuplicate(
-  candidate: {
-    sourceUid: string;
-    canonicalUrl: string;
-    organizer: string;
-    title: string;
-    startAt: string;
-  },
-  existing: readonly {
-    sourceUid: string;
-    canonicalUrl: string;
-    organizer: string;
-    title: string;
-    startAt: string;
-  }[],
-) {
-  for (const item of existing) {
-    if (item.sourceUid && item.sourceUid === candidate.sourceUid) {
-      return { kind: "source-uid" as const, against: item.sourceUid };
-    }
-    if (item.canonicalUrl && item.canonicalUrl === candidate.canonicalUrl) {
-      return { kind: "canonical-url" as const, against: item.canonicalUrl };
-    }
-    if (
-      normalizeTitle(item.organizer) === normalizeTitle(candidate.organizer) &&
-      normalizeTitle(item.title) === normalizeTitle(candidate.title) &&
-      minuteKey(item.startAt) === minuteKey(candidate.startAt)
-    ) {
-      return {
-        kind: "organizer-title-start" as const,
-        against: item.sourceUid || item.canonicalUrl,
-      };
-    }
-  }
-  return null;
-}
-
 function withinHours(
   left: string | undefined,
   right: string | undefined,
@@ -112,10 +75,4 @@ function withinHours(
   const b = right ? Date.parse(right) : now.getTime();
   if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
   return Math.abs(a - b) <= hours * 60 * 60 * 1000;
-}
-
-function minuteKey(value: string) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toISOString().slice(0, 16);
 }

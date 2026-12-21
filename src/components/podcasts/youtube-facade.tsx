@@ -1,6 +1,5 @@
 "use client";
 
-import { track } from "@vercel/analytics";
 import { useState } from "react";
 
 import {
@@ -44,10 +43,7 @@ export function YouTubeFacade({ videoId, title }: YouTubeFacadeProps) {
       <div className="podcast-media-frame">
         <button
           className="podcast-youtube-facade"
-          onClick={() => {
-            track("podcast_listen");
-            setPlaying(true);
-          }}
+          onClick={() => setPlaying(true)}
           type="button"
         >
           {/* External poster is decorative; the button name is the accessible name. */}

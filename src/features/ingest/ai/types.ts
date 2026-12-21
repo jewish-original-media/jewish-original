@@ -1,18 +1,4 @@
 import type { NewsDesk } from "../config";
-import type { EventGeoBucket } from "../config";
-
-export const NEWS_AI_KEYS = [
-  "relevance",
-  "desk",
-  "deskConfidence",
-  "topics",
-  "context",
-  "requiresHuman",
-  "sensitive",
-  "opinion",
-  "injection",
-  "reason",
-] as const;
 
 export type NewsAiOutput = {
   relevance: number;
@@ -24,17 +10,6 @@ export type NewsAiOutput = {
   sensitive: boolean;
   opinion: boolean;
   injection: boolean;
-  reason: string;
-};
-
-export type EventAiOutput = {
-  relevance: number;
-  category: string;
-  geoBucket: EventGeoBucket;
-  context: string;
-  requiresHuman: boolean;
-  injection: boolean;
-  inventedFact: boolean;
   reason: string;
 };
 

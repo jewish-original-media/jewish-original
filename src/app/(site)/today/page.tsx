@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 
-import { TrackPageOpen } from "@/components/analytics/track-page-open";
 import { JsonLd } from "@/components/seo/json-ld";
 import { JewishTodayPage } from "@/components/today/jewish-today-page";
-import { getHomepageEvents } from "@/content/events/fetch";
 import { getPreviousCalendarHistory } from "@/content/history/fetch";
 import { getHomepageNews } from "@/content/news/fetch";
 import { getJewishToday } from "@/features/jewish-today";
 import { isIsoDate } from "@/features/jewish-today/timezone";
-import { breadcrumbJsonLd } from "@/lib/seo/site";
-import { siteConfig } from "@/lib/site";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo/site";
 
 export const revalidate = 3600;
 
@@ -43,34 +40,15 @@ export async function generateMetadata({
     forceCalendarUnavailable,
   });
 
-  const title = "Jewish Today";
-  const description = day.hebrewDate
-    ? `${day.gregorianLabel}. ${day.hebrewDate}. Daily Jewish calendar context from Jewish Original.`
-    : `Daily Jewish calendar context for ${day.gregorianLabel}.`;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: "/today",
-    },
-    robots:
-      requestedDate || forceCalendarUnavailable
-        ? { index: false, follow: true }
-        : undefined,
-    openGraph: {
-      type: "website",
-      siteName: siteConfig.name,
-      title,
-      description,
-      url: "/today",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  return buildPageMetadata({
+    title: "Jewish Today: Hebrew Date, Torah Portion and History",
+    absolute: true,
+    description: `${day.gregorianLabel}${
+      day.hebrewDate ? `, ${day.hebrewDate}` : ""
+    }. Today’s Hebrew date, this week’s Torah portion, the holidays, and what happened today in Jewish history.`,
+    path: "/today",
+    index: !requestedDate && !forceCalendarUnavailable,
+  });
 }
 
 export default async function TodayPage({ searchParams }: TodayPageProps) {
@@ -84,17 +62,15 @@ export default async function TodayPage({ searchParams }: TodayPageProps) {
   const [, month = 1, dayOfMonth = 1] = day.gregorianDate
     .split("-")
     .map(Number);
-  const [previousHistory, news, events] = await Promise.all([
+  const [previousHistory, news] = await Promise.all([
     day.onThisDay.length
       ? Promise.resolve([])
       : getPreviousCalendarHistory(month, dayOfMonth).catch(() => []),
     getHomepageNews().catch(() => []),
-    getHomepageEvents().catch(() => []),
   ]);
 
   return (
     <>
-      {!requestedDate ? <TrackPageOpen event="today_open" /> : null}
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -103,7 +79,6 @@ export default async function TodayPage({ searchParams }: TodayPageProps) {
       />
       <JewishTodayPage
         day={day}
-        events={events}
         news={news}
         previousHistory={previousHistory}
       />

@@ -14,22 +14,11 @@ export const NEWS_DESK_LABELS: Record<NewsDesk, string> = {
   heritage: "Heritage",
 };
 
-export const EVENT_GEO_BUCKETS = [
-  "online",
-  "israel",
-  "united-states",
-  "international",
-] as const;
-
-export type EventGeoBucket = (typeof EVENT_GEO_BUCKETS)[number];
-
 export const INGEST_THRESHOLDS = {
   newsRelevance: 0.78,
   newsDeskConfidence: 0.72,
   newsSkipRelevance: 0.45,
   newsFuzzyTitle: 0.86,
-  eventRelevance: 0.8,
-  eventDeskConfidence: 0.72,
 } as const;
 
 export const INGEST_WINDOWS = {
@@ -40,20 +29,15 @@ export const INGEST_WINDOWS = {
   newsExpiresDays: 30,
   receiptDays: 30,
   exceptionDays: 14,
-  eventHorizonDays: 90,
-  homepageEventMin: 2,
 } as const;
 
 export const INGEST_CAPS = {
   homepageNews: 5,
   homepageNewsPrefer: 3,
   homepageNewsPerPublisher: 2,
-  homepageEvents: 3,
   newsDailyGlobal: 18,
   newsAiCallsPerRun: 24,
-  eventsAiCallsPerRun: 12,
   firstPublishNews: 10,
-  firstPublishEvents: 10,
 } as const;
 
 export const INGEST_BUDGET = {
@@ -66,7 +50,7 @@ export const INGEST_BUDGET = {
 export const INGEST_FETCH = {
   timeoutMs: 10_000,
   userAgent:
-    "JewishOriginalMedia/1.0 (editorial ingest; +https://jewishoriginal.com)",
+    "JewishOriginalMedia/1.0 (editorial ingest; +https://www.jewishoriginal.com)",
 } as const;
 
 export const INGEST_CONTEXT = {
@@ -104,10 +88,6 @@ export function ingestThresholds() {
       "NEWS_FUZZY_TITLE_THRESHOLD",
       INGEST_THRESHOLDS.newsFuzzyTitle,
     ),
-    eventRelevance: readNumberEnv(
-      "EVENT_RELEVANCE_THRESHOLD",
-      INGEST_THRESHOLDS.eventRelevance,
-    ),
   };
 }
 
@@ -121,10 +101,6 @@ export function ingestCaps() {
     newsAiCallsPerRun: readNumberEnv(
       "NEWS_AI_MAX_CALLS_PER_RUN",
       INGEST_CAPS.newsAiCallsPerRun,
-    ),
-    eventsAiCallsPerRun: readNumberEnv(
-      "EVENTS_AI_MAX_CALLS_PER_RUN",
-      INGEST_CAPS.eventsAiCallsPerRun,
     ),
     homepageNewsPerPublisher: readNumberEnv(
       "NEWS_HOMEPAGE_PER_PUBLISHER",

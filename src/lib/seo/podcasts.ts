@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import type { PodcastEpisode, PodcastShow } from "@/content/podcasts/types";
-import { formatPublishedDate } from "@/lib/podcasts/format";
 import {
   podcastEpisodePath,
   podcastShowPath,
@@ -9,7 +8,13 @@ import {
 } from "@/lib/podcasts/urls";
 import { youtubeWatchUrl } from "@/lib/podcasts/youtube";
 import { serializeJsonLd } from "@/lib/seo/serialize";
-import { breadcrumbJsonLd } from "@/lib/seo/site";
+import { describe } from "@/lib/seo/describe";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  publisherJsonLd,
+  SHARE_IMAGES,
+} from "@/lib/seo/site";
 import { siteConfig } from "@/lib/site";
 
 export function podcastHomeUrl() {
@@ -25,91 +30,47 @@ export function podcastEpisodeUrl(showSlug: string, slug: string) {
 }
 
 export function buildPodcastHomeMetadata(): Metadata {
-  const title = "Podcasts";
-  const description =
-    "Listen to The Two Tall Jews Show and other Jewish Original conversations about history, culture, and Jewish life.";
-  return {
-    title,
-    description,
-    alternates: { canonical: podcastsHomePath() },
-    openGraph: {
-      type: "website",
-      siteName: siteConfig.name,
-      title: `${title} | ${siteConfig.shortName}`,
-      description,
-      url: podcastsHomePath(),
-    },
-    twitter: {
-      card: "summary",
-      title: `${title} | ${siteConfig.shortName}`,
-      description,
-    },
-  };
+  return buildPageMetadata({
+    title: "Podcasts: The Two Tall Jews Show",
+    description:
+      "Meyer Grunberg in Jerusalem and Isaac Simon in New York sit down for long talks on Jewish history, culture and life. Listen to every episode.",
+    path: podcastsHomePath(),
+    image: SHARE_IMAGES.podcasts,
+  });
 }
 
 export function buildPodcastShowMetadata(show: PodcastShow): Metadata {
-  const title = show.seo?.title ? { absolute: show.seo.title } : show.title;
-  const description = show.seo?.description || show.description;
-  const url = podcastShowPath(show.slug);
-  return {
-    title,
-    description,
-    alternates: { canonical: show.seo?.canonicalUrl || url },
-    robots: show.seo?.noIndex
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
-    openGraph: {
-      type: "website",
-      siteName: siteConfig.name,
-      title: show.seo?.openGraphTitle || show.seo?.title || show.title,
-      description: show.seo?.openGraphDescription || description,
-      url,
-    },
-    twitter: {
-      card: "summary",
-      title: show.seo?.openGraphTitle || show.seo?.title || show.title,
-      description,
-    },
-  };
+  return buildPageMetadata({
+    title: show.seo?.title || show.title,
+    absolute: Boolean(show.seo?.title),
+    description: show.seo?.description || describe(show.description),
+    path: podcastShowPath(show.slug),
+    index: !show.seo?.noIndex,
+    image: SHARE_IMAGES.podcasts,
+  });
 }
 
 export function buildPodcastEpisodeMetadata(episode: PodcastEpisode): Metadata {
-  const title = episode.seo?.title
-    ? { absolute: episode.seo.title }
-    : episode.title;
-  const description =
-    episode.seo?.description ||
-    episode.excerpt ||
-    `An episode of ${episode.showTitle}.`;
-  const url = podcastEpisodePath(episode.showSlug, episode.slug);
-  const image = episode.artwork?.url;
-  const socialTitle =
-    episode.seo?.openGraphTitle || episode.seo?.title || episode.title;
-
+  const withShow = `${episode.title} | ${episode.showTitle}`;
+  const metadata = buildPageMetadata({
+    title:
+      episode.seo?.title || (withShow.length <= 65 ? withShow : episode.title),
+    absolute: true,
+    description:
+      episode.seo?.description ||
+      describe(episode.excerpt, episode.description) ||
+      `An episode of ${episode.showTitle}.`,
+    path: podcastEpisodePath(episode.showSlug, episode.slug),
+    index: !episode.seo?.noIndex,
+    type: "article",
+    image: episode.artwork
+      ? { url: episode.artwork.url, alt: episode.artwork.alt }
+      : SHARE_IMAGES.podcasts,
+  });
   return {
-    title,
-    description,
-    alternates: { canonical: episode.seo?.canonicalUrl || url },
-    robots: episode.seo?.noIndex
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
-    openGraph: {
-      type: "article",
-      siteName: siteConfig.name,
-      title: socialTitle,
-      description: episode.seo?.openGraphDescription || description,
-      url,
-      publishedTime: episode.publishedAt,
-      images: image
-        ? [{ url: image, alt: episode.artwork?.alt || episode.title }]
-        : undefined,
-    },
-    twitter: {
-      card: image ? "summary_large_image" : "summary",
-      title: socialTitle,
-      description,
-      images: image ? [image] : undefined,
-    },
+    ...metadata,
+    openGraph: { ...metadata.openGraph, title: episode.title },
+    twitter: { ...metadata.twitter, title: episode.title },
   };
 }
 
@@ -149,11 +110,7 @@ export function buildPodcastShowJsonLd(
       "@type": "Person",
       name: host.name,
     })),
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
+    publisher: publisherJsonLd,
     episode: episodes.map((episode) => ({
       "@type": "PodcastEpisode",
       name: episode.title,
@@ -199,11 +156,7 @@ export function buildPodcastEpisodeJsonLd(episode: PodcastEpisode) {
           }
         : undefined,
     image: episode.artwork?.url,
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
+    publisher: publisherJsonLd,
   };
 }
 
@@ -232,8 +185,4 @@ export function buildPodcastBreadcrumbJsonLd(input?: {
     }
   }
   return breadcrumbJsonLd(items);
-}
-
-export function formatEpisodeDateLabel(publishedAt: string) {
-  return formatPublishedDate(publishedAt);
 }

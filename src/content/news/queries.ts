@@ -17,11 +17,6 @@ const newsProjection = `{
   "topics": coalesce(topics, [])
 }`;
 
-export const newsIndexQuery = defineQuery(`
-  *[_type == "curatedNewsItem" && ${publicNews}]
-    | order(sourcePublishedAt desc)[0...80] ${newsProjection}
-`);
-
 export const newsHomeQuery = defineQuery(`
   *[_type == "curatedNewsItem" && ${publicNews}]
     | order(sourcePublishedAt desc)[0...40] ${newsProjection}

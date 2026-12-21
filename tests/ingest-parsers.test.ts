@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import {
-  isValidIanaTimeZone,
-  nextRruleInstance,
-  parseIcsEvents,
-} from "../src/features/ingest/ics";
 import { parseRssFeed } from "../src/features/ingest/rss";
 
 describe("RSS parser", () => {
@@ -36,49 +31,5 @@ describe("RSS parser", () => {
       </entry>
     </feed>`);
     assert.equal(feed.items[0]?.link, "https://forward.com/news/story");
-  });
-});
-
-describe("ICS parser", () => {
-  it("reads VEVENT fields and timezone", () => {
-    const events = parseIcsEvents(`BEGIN:VCALENDAR
-BEGIN:VEVENT
-UID:huc-1
-SUMMARY:Public lecture
-DTSTART;TZID=America/New_York:20260921T190000
-DTEND;TZID=America/New_York:20260921T203000
-LOCATION:New York
-URL:https://huc.edu/event/1
-STATUS:CONFIRMED
-DESCRIPTION:Do not reprint this long official blurb as JOM voice.
-END:VEVENT
-END:VCALENDAR`);
-    assert.equal(events.length, 1);
-    assert.equal(events[0]?.uid, "huc-1");
-    assert.equal(events[0]?.timezone, "America/New_York");
-    assert.equal(events[0]?.url, "https://huc.edu/event/1");
-    assert.ok(events[0]?.startAt);
-    assert.equal(isValidIanaTimeZone("America/New_York"), true);
-    assert.equal(isValidIanaTimeZone("Not/AZone"), false);
-  });
-
-  it("returns the next RRULE instance only", () => {
-    const events = parseIcsEvents(`BEGIN:VCALENDAR
-BEGIN:VEVENT
-UID:huc-2
-SUMMARY:Weekly seminar
-DTSTART:20260105T190000Z
-RRULE:FREQ=WEEKLY;INTERVAL=1
-URL:https://huc.edu/event/2
-END:VEVENT
-END:VCALENDAR`);
-    const next = nextRruleInstance(
-      events[0]!,
-      new Date("2026-09-09T00:00:00.000Z"),
-    );
-    assert.ok(next);
-    assert.ok(
-      Date.parse(next.startAt) > Date.parse("2026-09-09T00:00:00.000Z"),
-    );
   });
 });

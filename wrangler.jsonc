@@ -53,6 +53,6 @@
     ],
     "images": { "binding": "IMAGES" },
   },
-  // Replaces the "crons" in vercel.json. See custom-worker.ts.
-  "triggers": { "crons": ["0 */2 * * *", "5 4,5 * * *", "0 13,21 * * *"] },
+  // The routes these call are in custom-worker.ts.
+  "triggers": { "crons": ["0 */2 * * *", "5 4,5 * * *"] },
 }

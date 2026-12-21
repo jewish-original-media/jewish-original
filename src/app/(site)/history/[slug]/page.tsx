@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { HistoryBody } from "@/components/history/history-body";
 import { HistoryFeaturedMedia } from "@/components/history/history-featured-media";
+import { HubLinks } from "@/components/history/hub-page";
 import { HistoryPreviewBanner } from "@/components/history/history-preview-banner";
 import { Button } from "@/components/site/button";
 import {
@@ -13,6 +14,7 @@ import {
   getHistoryIndex,
   getPublishedHistorySlugs,
 } from "@/content/history/fetch";
+import { hubsForEntry } from "@/content/history/hubs";
 import { formatContentWarningList } from "@/lib/history/content-warnings";
 import { formatHistoricalDate } from "@/lib/history/format-date";
 import { selectRelated } from "@/lib/history/select-related";
@@ -70,7 +72,9 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
   );
   const shareUrl = historyEntryUrl(entry.slug);
   const shareText = `${entry.title} | Jewish Original`;
-  const related = selectRelated(entry, await getHistoryIndex(false));
+  const entries = await getHistoryIndex(false);
+  const related = selectRelated(entry, entries);
+  const hubs = hubsForEntry(entry, entries);
 
   return (
     <>
@@ -168,6 +172,12 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
                   </Link>
                 ))}
               </div>
+            </>
+          ) : null}
+          {hubs.length ? (
+            <>
+              <h2 className="j-hubs__label">Follow a thread</h2>
+              <HubLinks hubs={hubs} />
             </>
           ) : null}
           <Button href="/history#year">Walk through the year</Button>
