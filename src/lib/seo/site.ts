@@ -106,7 +106,6 @@ export function publicStaticSitemapPaths(options?: {
     "/today",
     "/history",
     "/podcasts",
-    "/originals",
     "/news",
     "/about",
     "/support",

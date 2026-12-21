@@ -68,7 +68,7 @@
   --width-editorial: 70rem;
   --width-site: 90rem;
   --gutter: clamp(1.25rem, 3.6vw, 4.5rem);
-  --header-height: 9.75rem;
+  --header-height: 7.125rem;
   --grid-gap: clamp(1rem, 2vw, 1.75rem);
 
   /* Motion */
@@ -113,26 +113,7 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background-color: var(--color-canvas);
-  background-image:
-    radial-gradient(rgb(46 52 96 / 0.035) 0.65px, transparent 0.75px),
-    repeating-linear-gradient(
-      180deg,
-      transparent,
-      transparent 6.25rem,
-      rgb(46 52 96 / 0.02) 6.25rem,
-      rgb(46 52 96 / 0.02) 6.3rem
-    ),
-    linear-gradient(
-      180deg,
-      rgb(238 224 203 / 0.42),
-      rgb(247 243 234 / 0.18) 22rem,
-      transparent 36rem
-    );
-  background-size:
-    3px 3px,
-    auto,
-    auto;
+  background-color: #fffdf9;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -256,7 +237,7 @@ svg {
   justify-content: center;
   gap: var(--space-2);
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-pill);
   padding: 0.75rem 1.125rem;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -295,7 +276,7 @@ svg {
 
 .card {
   border: 1px solid var(--color-rule);
-  border-radius: 0;
+  border-radius: 1.5rem;
   background: var(--color-paper);
   padding: clamp(var(--space-6), 4vw, var(--space-8));
 }
@@ -349,7 +330,7 @@ svg {
 
 @media (min-width: 64rem) {
   :root {
-    --header-height: 12.25rem;
+    --header-height: 10rem;
   }
 
   .editorial-grid {
@@ -1551,7 +1532,7 @@ svg {
 
 @media (max-width: 47.99rem) {
   :root {
-    --header-height: 9.5rem;
+    --header-height: 7.125rem;
   }
 
   .button {

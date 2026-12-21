@@ -1,29 +1,21 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { HistoryBody } from "@/components/history/history-body";
-import { HistoryEntryCard } from "@/components/history/history-entry-card";
-import {
-  HistoryFeaturedMedia,
-  HistoryMediaAbsent,
-} from "@/components/history/history-featured-media";
-import { HistoryHeroWatermark } from "@/components/history/history-hero-watermark";
+import { HistoryFeaturedMedia } from "@/components/history/history-featured-media";
 import { HistoryPreviewBanner } from "@/components/history/history-preview-banner";
-import { HistoryReferenceList } from "@/components/history/history-reference-list";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import {
-  hasPublishedRelatedHistoryEntry,
-  historyEventLocation,
-} from "@/content/history/archive";
+import { Button } from "@/components/site/button";
 import {
   getHistoryEntry,
+  getHistoryIndex,
   getPublishedHistorySlugs,
 } from "@/content/history/fetch";
 import { formatContentWarningList } from "@/lib/history/content-warnings";
 import { formatHistoricalDate } from "@/lib/history/format-date";
+import { selectRelated } from "@/lib/history/select-related";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   buildHistoryBreadcrumbJsonLd,
@@ -77,18 +69,14 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
     entry.observanceRule,
   );
   const shareUrl = historyEntryUrl(entry.slug);
-  const shareText = `${entry.title} — Jewish Original`;
-  const relatedEntries = entry.relatedHistory.filter((relationship) =>
-    hasPublishedRelatedHistoryEntry(relationship.entry),
-  );
-  const eventLocation = historyEventLocation(entry);
+  const shareText = `${entry.title} | Jewish Original`;
+  const related = selectRelated(entry, await getHistoryIndex(false));
 
   return (
     <>
       {preview ? (
         <HistoryPreviewBanner workflowStatus={entry.workflowStatus} />
-      ) : null}
-      {!preview ? (
+      ) : (
         <>
           <JsonLd data={buildHistoryJsonLd(entry)} />
           <JsonLd
@@ -98,179 +86,93 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
             })}
           />
         </>
-      ) : null}
+      )}
 
-      <article>
-        <header className="history-entry-header">
-          <HistoryHeroWatermark />
-          <Container className="history-entry-hero">
-            <div className="history-hero-copy">
-              <nav aria-label="Breadcrumb">
-                <ol className="history-breadcrumb">
-                  <li>
-                    <Link href="/">Jewish Original</Link>
-                  </li>
-                  <li aria-hidden="true">/</li>
-                  <li>
-                    <Link href="/history">History</Link>
-                  </li>
-                  <li aria-hidden="true">/</li>
-                  <li aria-current="page" className="max-w-52 truncate">
-                    {entry.title}
-                  </li>
-                </ol>
-              </nav>
+      <div className="j">
+        <article>
+          <header className="j-pattern j-story-head">
+            <Link href="/history">
+              <Image
+                alt="On This Day in Jewish History"
+                height={934}
+                sizes="128px"
+                src="/brand/otd-seal.png"
+                style={{ width: 128, height: "auto" }}
+                width={944}
+              />
+            </Link>
+            <p className="j-date">{displayDate}</p>
+            <h1 className="j-story-title">{entry.title}</h1>
+          </header>
 
-              <p className="history-date-line">
-                {displayDate}
-                {eventLocation ? ` · ${eventLocation}` : null}
-              </p>
-              <h1 className="history-display">{entry.title}</h1>
-              {entry.excerpt ? (
-                <>
-                  <p className="eyebrow history-context-label">
-                    Historical context
-                  </p>
-                  <p className="history-lede">{entry.excerpt}</p>
-                </>
-              ) : null}
-            </div>
+          {entry.primaryImage ? (
+            <HistoryFeaturedMedia image={entry.primaryImage} />
+          ) : null}
 
-            <div className="history-archive-rail">
-              <p className="eyebrow">Archive record</p>
-              <dl className="history-accession-list">
-                <div>
-                  <dt>Date</dt>
-                  <dd>{displayDate}</dd>
-                </div>
-                {eventLocation ? (
-                  <div>
-                    <dt>Place</dt>
-                    <dd>{eventLocation}</dd>
-                  </div>
-                ) : null}
-              </dl>
-            </div>
-          </Container>
-        </header>
-
-        {entry.primaryImage ? (
-          <HistoryFeaturedMedia image={entry.primaryImage} />
-        ) : (
-          <HistoryMediaAbsent />
-        )}
-
-        <Section className="history-reading-section" spacing="compact">
-          <Container className="history-reading-grid">
-            <div>
+          <div className="j-pad">
+            <div className="j-reading">
               {entry.contentWarnings.length ? (
-                <aside
-                  className="history-content-note"
-                  aria-label="Content note"
-                >
+                <aside aria-label="Content note" className="j-warning">
                   <strong>Content note:</strong>{" "}
                   {entry.contentWarningNote ||
                     formatContentWarningList(entry.contentWarnings)}
                   .
                 </aside>
               ) : null}
-
               <HistoryBody value={entry.body} />
-              <section
-                className="history-closing"
-                aria-labelledby="share-heading"
-              >
-                <h2 className="history-kicker" id="share-heading">
-                  Share this history
-                </h2>
-                <div className="history-share-links">
-                  <a
-                    href={`mailto:?subject=${encodeURIComponent(shareText)}&body=${encodeURIComponent(shareUrl)}`}
-                  >
-                    Email
-                  </a>
-                  <span aria-hidden="true" className="history-share-sep">
-                    ·
-                  </span>
-                  <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
-                    rel="noreferrer"
-                  >
-                    Facebook
-                  </a>
-                  <span aria-hidden="true" className="history-share-sep">
-                    ·
-                  </span>
-                  <a
-                    href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}
-                    rel="noreferrer"
-                  >
-                    X
-                  </a>
-                </div>
-              </section>
-
-              <section
-                className="history-support"
-                aria-labelledby="support-heading"
-              >
-                <h2 className="history-kicker" id="support-heading">
-                  Support the work
-                </h2>
-                <p className="history-support__text">
-                  If this history matters to you, you can{" "}
-                  <Link href="/support">support Jewish Original</Link>.
-                </p>
-              </section>
-            </div>
-
-            <aside className="history-metadata">
-              <HistoryReferenceList
-                filterType="topic"
-                heading="Topics"
-                items={entry.topics}
-              />
-              <HistoryReferenceList
-                filterType="region"
-                heading="Regions"
-                items={entry.geographicRegions}
-              />
-            </aside>
-          </Container>
-        </Section>
-
-        {relatedEntries.length ? (
-          <Section className="history-related-section" spacing="compact">
-            <Container>
-              <p className="eyebrow">Continue through history</p>
-              <h2 className="history-section-title">
-                Related Jewish Original stories
-              </h2>
-              <div className="history-related-list">
-                {relatedEntries.map((relationship) =>
-                  relationship.entry ? (
-                    <HistoryEntryCard
-                      entry={relationship.entry}
-                      key={`${relationship.relationType}-${relationship.entry._id}`}
-                      variant="related"
-                    />
-                  ) : null,
-                )}
+              <div className="j-share">
+                <span>Share this story</span>
+                <a
+                  href={`mailto:?subject=${encodeURIComponent(shareText)}&body=${encodeURIComponent(shareUrl)}`}
+                >
+                  Email
+                </a>
+                <a
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                  rel="noreferrer"
+                >
+                  Facebook
+                </a>
+                <a
+                  href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`}
+                  rel="noreferrer"
+                >
+                  X
+                </a>
               </div>
-            </Container>
-          </Section>
-        ) : preview && entry.relatedHistory.length ? (
-          <Section spacing="compact">
-            <Container>
-              <p className="text-muted m-0 max-w-2xl text-sm leading-6">
-                Related draft stories are attached in the CMS but are not shown
-                until those entries can be resolved in preview. Nothing extra is
-                published.
-              </p>
-            </Container>
-          </Section>
-        ) : null}
-      </article>
+            </div>
+          </div>
+        </article>
+
+        <section style={{ padding: "0 var(--j-pad) var(--j-block)" }}>
+          {related.length ? (
+            <>
+              <h2 className="j-h3" style={{ paddingBottom: 24 }}>
+                Keep reading
+              </h2>
+              <div className="j-cards" style={{ paddingBottom: 28 }}>
+                {related.map((item) => (
+                  <Link
+                    className="j-card"
+                    href={`/history/${item.slug}`}
+                    key={item._id}
+                  >
+                    <span className="j-italic">
+                      {formatHistoricalDate(
+                        item.historicalDate,
+                        item.entryKind,
+                        item.observanceRule,
+                      )}
+                    </span>
+                    <span className="j-card__title">{item.title}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          ) : null}
+          <Button href="/history#year">Walk through the year</Button>
+        </section>
+      </div>
     </>
   );
 }

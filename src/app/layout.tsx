@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Jost, Libre_Baskerville } from "next/font/google";
+import { Frank_Ruhl_Libre, Jost, Libre_Baskerville } from "next/font/google";
 
 import { SiteAnalytics } from "@/components/analytics/providers";
 import { isPreviewDeployment } from "@/lib/seo/site";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
+import "./jom.css";
 
 const sans = Jost({
   subsets: ["latin"],
@@ -20,6 +21,14 @@ const serif = Libre_Baskerville({
   style: ["normal", "italic"],
   variable: "--font-libre-baskerville",
   display: "swap",
+});
+
+const hebrew = Frank_Ruhl_Libre({
+  subsets: ["hebrew"],
+  weight: "500",
+  variable: "--font-hebrew",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -54,7 +63,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#08090c",
+  themeColor: "#fffdf9",
 };
 
 export default function RootLayout({
@@ -65,7 +74,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable}`}
+      className={`${sans.variable} ${serif.variable} ${hebrew.variable}`}
       data-scroll-behavior="smooth"
     >
       <body>

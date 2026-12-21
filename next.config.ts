@@ -22,6 +22,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/explore", destination: "/history", permanent: true },
+      // AI-written sample essays from the first build, retired December 2026.
+      ...["our-path-forward", "what-drives-us"].map((slug) => ({
+        source: `/originals/${slug}`,
+        destination: "/about",
+        permanent: false,
+      })),
+      { source: "/originals", destination: "/about", permanent: false },
       // History entries removed when the archive was rebuilt from the
       // founder CSV (written by scripts/history/import-founder-csv.ts).
       ...(removedHistorySlugs as string[]).map((slug) => ({

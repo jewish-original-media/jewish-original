@@ -36,7 +36,7 @@ describe("ingest revalidation", () => {
       true,
     );
     assert.deepEqual(changed.tags, ["news"]);
-    assert.deepEqual(changed.paths, ["/", "/news", "/today", "/explore"]);
+    assert.deepEqual(changed.paths, ["/", "/news", "/today"]);
   });
 
   it("invalidates the calendar tag and its two date surfaces", () => {

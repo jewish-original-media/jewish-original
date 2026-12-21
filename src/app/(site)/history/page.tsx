@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
-import Link from "next/link";
+import Image from "next/image";
 
 import { HistoryArchiveDiscovery } from "@/components/history/history-archive-discovery";
-import { HistoryHeroWatermark } from "@/components/history/history-hero-watermark";
 import { HistoryPreviewBanner } from "@/components/history/history-preview-banner";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Button } from "@/components/site/button";
+import { YearBrowser } from "@/components/site/year-browser";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import {
@@ -18,10 +19,11 @@ import {
   getHistoryFilterLabel,
   getHistoryIndex,
 } from "@/content/history/fetch";
-import {
-  civilDateParts,
-  formatCivilDateLabel,
-} from "@/lib/history/on-this-day";
+import { composeHomeHistory } from "@/features/homepage/history";
+import { MONTHS } from "@/lib/history/calendar";
+import { formatHistoricalDate } from "@/lib/history/format-date";
+import { selectOnThisDay } from "@/lib/history/select-today";
+import { siteSocial } from "@/lib/site";
 import {
   buildHistoryArchiveJsonLd,
   buildHistoryArchiveMetadata,
@@ -61,73 +63,138 @@ export default async function HistoryIndexPage({
     searchParams,
   ]);
   const search = parseHistoryArchiveSearch(resolvedSearchParams);
-  const today = civilDateParts();
-  const publishedEntries = await getHistoryIndex(false);
-  const facets = collectPublishedFacets(publishedEntries);
-  const filteredEntries = filterAndSortHistoryArchive(publishedEntries, search);
-  const page = paginateHistoryArchive(filteredEntries, search.page);
+  const entries = await getHistoryIndex(false);
+
+  if (search.isBrowsing) {
+    const page = paginateHistoryArchive(
+      filterAndSortHistoryArchive(entries, search),
+      search.page,
+    );
+    return (
+      <>
+        {preview ? <HistoryPreviewBanner /> : null}
+        <div className="j">
+          <header className="j-pattern j-story-head">
+            <h1 className="j-h1">On This Day in Jewish History</h1>
+            <Button href="/history">Walk through the year</Button>
+          </header>
+        </div>
+        <Section className="history-archive-results" spacing="compact">
+          <Container>
+            <HistoryArchiveDiscovery
+              facets={collectPublishedFacets(entries)}
+              items={page.items}
+              page={page.page}
+              pageCount={page.pageCount}
+              search={search}
+              total={page.total}
+            />
+          </Container>
+        </Section>
+      </>
+    );
+  }
+
+  const { matches, today } = selectOnThisDay(entries);
+  const { lead, onThisDay } = composeHomeHistory(entries, matches, today);
+  const others = matches.filter((entry) => entry._id !== lead?._id);
+  const stories = entries
+    .flatMap((entry) => {
+      const start = entry.historicalDate?.start;
+      if (!start?.year || !start.month || !start.day) return [];
+      return [
+        {
+          slug: entry.slug,
+          title: entry.title,
+          year: start.year,
+          month: start.month,
+          day: start.day,
+          topics: entry.topics.map((topic) => topic.name),
+        },
+      ];
+    })
+    .sort((a, b) => a.month - b.month || a.day - b.day || a.year - b.year);
 
   return (
     <>
-      {preview ? <HistoryPreviewBanner /> : null}
-      {!preview && !search.isBrowsing ? (
+      {preview ? (
+        <HistoryPreviewBanner />
+      ) : (
         <>
-          <JsonLd data={buildHistoryArchiveJsonLd(publishedEntries)} />
+          <JsonLd data={buildHistoryArchiveJsonLd(entries)} />
           <JsonLd data={buildHistoryBreadcrumbJsonLd()} />
         </>
-      ) : null}
+      )}
+      <div className="j">
+        <section className="j-pattern j-pad">
+          <div className="j-split">
+            <div className="j-stack" style={{ flex: "1 1 330px" }}>
+              <Image
+                alt="On This Day in Jewish History"
+                className="j-seal"
+                height={934}
+                sizes="180px"
+                src="/brand/otd-seal.png"
+                width={944}
+              />
+              <h1 className="j-h1">
+                {onThisDay ? "On this day," : "Today is"}
+                <br />
+                {MONTHS[today.month - 1]} {today.day}
+              </h1>
+              <p className="j-italic j-lead">
+                A daily dose of Jewish history. Yesterday’s lessons for
+                tomorrow.
+              </p>
+            </div>
+            {lead ? (
+              <article className="j-today">
+                <p className="j-date">
+                  {formatHistoricalDate(
+                    lead.historicalDate,
+                    lead.entryKind,
+                    lead.observanceRule,
+                  )}
+                </p>
+                <h2 className="j-today__title">{lead.title}</h2>
+                {lead.excerpt ? (
+                  <p className="j-serif">{lead.excerpt}</p>
+                ) : null}
+                <Button href={`/history/${lead.slug}`}>
+                  Read the full story
+                </Button>
+                {others.map((entry) => (
+                  <p key={entry._id}>
+                    Also on this day:{" "}
+                    <a href={`/history/${entry.slug}`}>{entry.title}</a>
+                  </p>
+                ))}
+              </article>
+            ) : null}
+          </div>
+        </section>
 
-      <header className="history-entry-header history-discovery-hero">
-        <HistoryHeroWatermark />
-        <Container className="history-entry-hero">
-          <div className="history-hero-copy">
-            <nav aria-label="Breadcrumb">
-              <ol className="history-breadcrumb">
-                <li>
-                  <Link href="/">Jewish Original</Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page">History</li>
-              </ol>
-            </nav>
-            <p className="history-date-line">{formatCivilDateLabel(today)}</p>
-            <h1 className="history-display">Explore Jewish history.</h1>
-            <p className="history-lede">
-              Search our stories by topic, region, or date.
+        <section className="j-pad" id="year">
+          <div className="j-row">
+            <h2 className="j-h2">Walk through the year</h2>
+            <p className="j-copy" style={{ maxWidth: "34ch" }}>
+              {entries.length} stories and counting. Find your birthday, or
+              follow a thread across the centuries.
             </p>
           </div>
-          <aside className="history-archive-rail">
-            <p className="eyebrow">On this day</p>
-            <p className="history-archive-rail__text">
-              {publishedEntries.length === 1
-                ? "The collection begins with one story."
-                : `${publishedEntries.length} stories, by topic, region, and date.`}
-            </p>
-            <p className="history-archive-rail__note">
-              Historical dates use the civil Gregorian calendar in Eastern Time.
-            </p>
-            <Link
-              className="editorial-link"
-              href={`/history?month=${today.month}&day=${today.day}`}
-            >
-              Explore {formatCivilDateLabel(today).replace(/^\w+,\s/, "")}
-            </Link>
-          </aside>
-        </Container>
-      </header>
+          <YearBrowser month={today.month} stories={stories} />
+        </section>
 
-      <Section className="history-archive-results" spacing="compact">
-        <Container>
-          <HistoryArchiveDiscovery
-            facets={facets}
-            items={page.items}
-            page={page.page}
-            pageCount={page.pageCount}
-            search={search}
-            total={page.total}
-          />
-        </Container>
-      </Section>
+        <section style={{ padding: "0 var(--j-pad) var(--j-block)" }}>
+          <div className="j-banner">
+            <div>
+              <h2 className="j-h3">Read along with us</h2>
+              <p>Join 45,000 friends on Instagram, one story at a time.</p>
+            </div>
+            <Button href={siteSocial[0].href}>Follow On This Day</Button>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

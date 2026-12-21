@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
-import { HomePageView } from "@/components/home/home-page";
-import { getHomePageData } from "@/features/homepage";
+import { HomeView } from "@/components/site/home";
+import { getHistoryIndex } from "@/content/history/fetch";
+import { composeHomeHistory } from "@/features/homepage/history";
+import { selectOnThisDay } from "@/lib/history/select-today";
 import { siteConfig } from "@/lib/site";
 
 export const revalidate = 300;
@@ -28,7 +30,9 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const data = await getHomePageData();
+  const entries = await getHistoryIndex(false).catch(() => []);
+  const { matches, today } = selectOnThisDay(entries);
+  const { lead } = composeHomeHistory(entries, matches, today);
 
-  return <HomePageView data={data} />;
+  return <HomeView entries={entries} lead={lead} />;
 }

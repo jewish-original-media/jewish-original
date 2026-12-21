@@ -16,6 +16,7 @@ import {
 } from "@/content/podcasts/fetch";
 import { eventsNavEligible } from "@/features/ingest/select";
 import { publicStaticSitemapPaths } from "@/lib/seo/site";
+import { WRITING_PIECES } from "@/content/writing/pieces";
 import { isSampleOriginal } from "@/lib/originals/display";
 import { siteConfig } from "@/lib/site";
 
@@ -66,15 +67,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             ? 0.9
             : path === "/today" || path === "/podcasts"
               ? 0.8
-              : path === "/originals"
-                ? 0.75
-                : path === "/news"
-                  ? 0.6
-                  : path === "/about"
-                    ? 0.5
-                    : path === "/support"
-                      ? 0.4
-                      : 0.2,
+              : path === "/news"
+                ? 0.6
+                : path === "/about"
+                  ? 0.5
+                  : path === "/support"
+                    ? 0.4
+                    : 0.2,
+    })),
+    ...WRITING_PIECES.map(({ slug }) => ({
+      url: `${siteConfig.url}/writing/${slug}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
     })),
     ...historySlugs.map(({ slug }) => ({
       url: `${siteConfig.url}/history/${slug}`,
