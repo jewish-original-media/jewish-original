@@ -8,6 +8,7 @@ import { siteConfig } from "@/lib/site";
 
 import { Button } from "./button";
 import { PieceCard } from "./piece-card";
+import { SignupForm } from "./signup-form";
 import { TimelinePreview } from "./timeline-preview";
 
 const TILES = [
@@ -83,12 +84,15 @@ export function HomeView({
               Aviv. Every story in our archive, on one living map. Now in the
               making.
             </p>
-            <Button
-              gold
-              href={`mailto:${siteConfig.email}?subject=Tell%20me%20when%20the%20Timeline%20opens`}
-            >
-              Tell me when it opens
-            </Button>
+            <div className="j-signup-block">
+              <p className="j-card__title">
+                Be the first to know when it opens
+              </p>
+              <SignupForm from="timeline" />
+              <p className="j-small">
+                You’ll join our email list. Leave any time.
+              </p>
+            </div>
           </div>
         </div>
         <TimelinePreview

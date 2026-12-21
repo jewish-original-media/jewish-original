@@ -1197,3 +1197,26 @@ a.j-card:hover {
 .j-episode-page .podcast-share-links {
   margin-top: 12px;
 }
+
+/* Email signup */
+.j-signup-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 460px;
+}
+.j-signup iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 26px;
+  color-scheme: light;
+}
+.j-signup__done {
+  padding: 12px 22px;
+  border-radius: 26px;
+  background: var(--j-gold-soft);
+  color: var(--j-ink);
+  font-weight: 500;
+}

@@ -10,7 +10,7 @@ import styles from "@/app/editorial.module.css";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy",
   description:
-    "How Jewish Original Media currently treats public-site analytics, cookies, and contact.",
+    "How Jewish Original Media currently treats public-site analytics, cookies, email signup, payments, and contact.",
   path: "/privacy",
 });
 
@@ -40,8 +40,17 @@ export default function PrivacyPage() {
             <h2 className={styles.sectionTitle}>No marketing stack</h2>
             <p className={styles.copy}>
               The public site does not use marketing cookies, an advertising
-              network, or a member account system. There is no public form
-              infrastructure beyond future hosted payment links.
+              network, or a member account system.
+            </p>
+          </div>
+          <div>
+            <h2 className={styles.sectionTitle}>Email signup and payments</h2>
+            <p className={styles.copy}>
+              Our email signup form is run by beehiiv. If you sign up, beehiiv
+              stores your email address for us so we can write to you, and every
+              email has a link to leave the list. Payments are taken on Stripe’s
+              own pages, so we never see your card number. Each company handles
+              your information under its own privacy policy.
             </p>
           </div>
           <div>
