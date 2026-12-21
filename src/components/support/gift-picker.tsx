@@ -57,7 +57,15 @@ export function GiftPicker() {
     frequency: "once",
   });
   const href = giftHref(gift);
-  const money = gift.amount === "other" ? "" : ` $${gift.amount}`;
+  const label = href.startsWith("mailto:")
+    ? "Write to us"
+    : [
+        "Give",
+        gift.amount === "other" ? "your amount" : `$${gift.amount}`,
+        gift.frequency === "monthly" ? "a month" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
 
   return (
     <div className="j-gift">
@@ -91,12 +99,11 @@ export function GiftPicker() {
           event="support_inquiry_compose"
           href={href}
         >
-          Give{money}
-          {gift.frequency === "monthly" ? " a month" : ""} <Arrow />
+          {label} <Arrow />
         </TrackedAnchor>
         {href.startsWith("mailto:") ? (
           <p className="j-small">
-            This opens an email to us. We’ll write back with how to pay.
+            This opens an email to us, and we’ll set up the amount you’d like.
           </p>
         ) : (
           <p className="j-small">
