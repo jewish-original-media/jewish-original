@@ -50,6 +50,11 @@ export default function PrivacyPage() {
             We use Cloudflare Web Analytics to see how many people visit and how
             fast the pages load. It does not use cookies.
           </p>
+          <h2>Our welcome</h2>
+          <p>
+            Your browser keeps a small note that you have seen our welcome, so
+            we don’t show it to you twice. The note stays with you.
+          </p>
           <h2>Videos</h2>
           <p>
             Podcast videos come from YouTube. The player loads only when you

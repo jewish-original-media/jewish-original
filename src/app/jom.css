@@ -1316,3 +1316,112 @@ a.j-card:hover {
 .j-plain h2:first-child {
   padding-top: 0;
 }
+
+/* The founders' welcome, on two stone tablets */
+.j-welcome {
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  overflow: auto;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+.j-welcome:not([open]) {
+  display: none;
+}
+.j-welcome::backdrop {
+  background: rgb(27 32 71 / 0.78);
+}
+/* Hebrew reads from the right, so the first tablet stands on the right. */
+.j-welcome__pair {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+  gap: 6px;
+  width: min(960px, 100%);
+  pointer-events: none;
+  animation: j-tablets 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.j-welcome__pair > * {
+  pointer-events: auto;
+}
+.j-welcome__hebrew {
+  flex: 0 0 43%;
+}
+.j-welcome__hebrew img {
+  width: 100%;
+  height: auto;
+}
+.j-welcome__words {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  border: 44px solid transparent;
+  border-image: url("/art/tablets/english.webp") 90 fill / 44px stretch;
+  padding: 0 16px 8px 8px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.j-welcome__words h2 {
+  color: #7a4c26;
+  text-transform: none;
+  text-shadow: 1px 1.5px 0 #fff6e2;
+}
+.j-welcome__words h2:focus {
+  outline: 0;
+}
+.j-welcome__words a:not(.j-btn) {
+  text-underline-offset: 4px;
+}
+.j-welcome__words .j-actions a {
+  text-decoration: none;
+}
+.j-welcome__close {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--j-navy);
+  color: #fff;
+  cursor: pointer;
+}
+@keyframes j-tablets {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@media (max-width: 820px) {
+  .j-welcome {
+    padding: 12px;
+  }
+  .j-welcome__pair {
+    flex-direction: column;
+    gap: 0;
+    max-width: 460px;
+  }
+  .j-welcome__hebrew {
+    flex: none;
+  }
+  .j-welcome__words {
+    gap: 12px;
+    border-width: 30px;
+    border-image-width: 30px;
+    padding: 0 10px 6px 0;
+    font-size: 1.0625rem;
+  }
+}
