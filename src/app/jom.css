@@ -1181,7 +1181,7 @@ a.j-card:hover {
   border: 0;
 }
 .j-episode-page .podcast-media {
-  max-width: 760px;
+  max-width: var(--width-content);
   margin-inline: auto;
 }
 .j-episode-page .podcast-audio .podcast-kicker {
