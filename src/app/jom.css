@@ -1235,7 +1235,11 @@ a.j-card:hover {
   font-weight: 500;
 }
 
-/* Hero motion: the mill turns, the swifts circle */
+/* Hero motion: the mill turns, the swifts drift */
+.j-swift span {
+  position: absolute;
+  inset: 0;
+}
 .j-motion {
   position: absolute;
   bottom: 14px;
@@ -1265,12 +1269,16 @@ a.j-card:hover {
     animation: j-turn 22s linear infinite reverse;
   }
   .j-swift {
-    animation: j-turn linear infinite;
+    animation: j-across var(--x-time) ease-in-out infinite alternate;
+  }
+  .j-swift span {
+    animation: j-up var(--y-time) ease-in-out infinite alternate;
   }
   .j-swift img {
     animation: j-flap var(--flap) ease-in-out infinite;
   }
-  .j-hero__art[data-paused="true"] :is(.j-sails, .j-swift, .j-swift img) {
+  .j-hero__art[data-paused="true"]
+    :is(.j-sails, .j-swift, .j-swift span, .j-swift img) {
     animation-play-state: paused;
   }
 }
@@ -1282,6 +1290,16 @@ a.j-card:hover {
 @keyframes j-turn {
   to {
     transform: rotate(360deg);
+  }
+}
+@keyframes j-across {
+  to {
+    transform: translateX(var(--across));
+  }
+}
+@keyframes j-up {
+  to {
+    transform: translateY(var(--up));
   }
 }
 @keyframes j-flap {

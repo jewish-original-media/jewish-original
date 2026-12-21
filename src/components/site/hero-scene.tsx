@@ -10,14 +10,50 @@ type Box = readonly [number, number, number, number];
 const SAILS: Box = [31.1429, 47.5765, 16.9286, 30.2296];
 const CYPRESS: Box = [34.3571, 73.2143, 1.8929, 11.8622];
 
-// Swifts circle over the city. tilt is the way each bird was drawn facing,
-// radius is its circle in poster units, lap is seconds per circle.
+// Swifts drift over the city and back, staying upright. across and up are how
+// far each one wanders in poster units, and the two uneven timings (seconds)
+// bend its path into loops that never quite repeat.
 const SWIFTS = [
-  { box: [54.3929, 24.8724, 2.8571, 3.5077], tilt: -22, radius: 230, lap: 26 },
-  { box: [57.8214, 22.1301, 2.3214, 2.4872], tilt: -14, radius: 150, lap: 19 },
-  { box: [51.8571, 29.5918, 1.9286, 2.6148], tilt: -30, radius: 210, lap: 31 },
-  { box: [61.0714, 27.4872, 1.8929, 1.7857], tilt: -8, radius: 120, lap: 17 },
-  { box: [49.5714, 22.1301, 1.6429, 2.2959], tilt: -26, radius: 170, lap: 23 },
+  {
+    box: [54.3929, 24.8724, 2.8571, 3.5077],
+    tilt: -22,
+    across: 300,
+    up: -120,
+    x: 17,
+    y: 11,
+  },
+  {
+    box: [57.8214, 22.1301, 2.3214, 2.4872],
+    tilt: -14,
+    across: 260,
+    up: 60,
+    x: 15,
+    y: 9,
+  },
+  {
+    box: [51.8571, 29.5918, 1.9286, 2.6148],
+    tilt: -30,
+    across: 330,
+    up: -170,
+    x: 21,
+    y: 13,
+  },
+  {
+    box: [61.0714, 27.4872, 1.8929, 1.7857],
+    tilt: -8,
+    across: -230,
+    up: -110,
+    x: 14,
+    y: 10,
+  },
+  {
+    box: [49.5714, 22.1301, 1.6429, 2.2959],
+    tilt: -26,
+    across: 280,
+    up: -90,
+    x: 19,
+    y: 12,
+  },
 ] as const;
 
 const place = ([left, top, width, height]: Box): CSSProperties => ({
@@ -27,19 +63,16 @@ const place = ([left, top, width, height]: Box): CSSProperties => ({
   height: `${height}%`,
 });
 
-function swiftStyle({ box, tilt, radius, lap }: (typeof SWIFTS)[number]) {
-  // The circle's center is to the bird's right, so it always flies forward.
-  const angle = (tilt * Math.PI) / 180;
-  const x = ((radius * Math.cos(angle)) / (box[2] * 20)) * 100;
-  const y = ((radius * Math.sin(angle)) / (box[3] * 11.2)) * 100;
-  return {
-    ...place(box),
-    transformOrigin: `${(50 + x).toFixed(2)}% ${(50 + y).toFixed(2)}%`,
-    animationDuration: `${lap}s`,
-    "--tilt": `${tilt}deg`,
-    "--flap": `${(2.4 + lap / 20).toFixed(2)}s`,
-  } as CSSProperties;
-}
+const swiftStyle = (swift: (typeof SWIFTS)[number]) =>
+  ({
+    ...place(swift.box),
+    "--across": `${((swift.across / (swift.box[2] * 20)) * 100).toFixed(1)}%`,
+    "--up": `${((swift.up / (swift.box[3] * 11.2)) * 100).toFixed(1)}%`,
+    "--x-time": `${swift.x}s`,
+    "--y-time": `${swift.y}s`,
+    "--flap": `${(1.6 + swift.y / 8).toFixed(2)}s`,
+    "--tilt": `${swift.tilt}deg`,
+  }) as CSSProperties;
 
 export function HeroScene() {
   const [paused, setPaused] = useState(false);
@@ -54,18 +87,16 @@ export function HeroScene() {
           src="/art/hero/still.jpg"
         />
         {SWIFTS.map((swift, index) => (
-          <span
-            className="j-swift"
-            key={swift.radius}
-            style={swiftStyle(swift)}
-          >
-            <Image
-              alt=""
-              fill
-              loading="eager"
-              src={`/art/hero/bird${index}.webp`}
-              unoptimized
-            />
+          <span className="j-swift" key={swift.x} style={swiftStyle(swift)}>
+            <span>
+              <Image
+                alt=""
+                fill
+                loading="eager"
+                src={`/art/hero/bird${index}.webp`}
+                unoptimized
+              />
+            </span>
           </span>
         ))}
         <span className="j-sails" style={place(SAILS)}>
