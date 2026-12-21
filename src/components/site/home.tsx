@@ -7,6 +7,7 @@ import { formatHistoricalDate } from "@/lib/history/format-date";
 import { siteConfig } from "@/lib/site";
 
 import { Button } from "./button";
+import { HeroScene } from "./hero-scene";
 import { PieceCard } from "./piece-card";
 import { SignupForm } from "./signup-form";
 import { TimelinePreview } from "./timeline-preview";
@@ -62,15 +63,7 @@ export function HomeView({
           </p>
           <Button href="#timeline">See what we make</Button>
         </div>
-        <div className="j-hero__art">
-          <Image
-            alt="Poster illustration of Jerusalem at sunrise: the Montefiore windmill, the Hurva Synagogue behind the old city wall, the Tower of David and the Chords Bridge, with a hoopoe on a pomegranate branch"
-            fill
-            priority
-            sizes="100vw"
-            src="/art/poster.jpg"
-          />
-        </div>
+        <HeroScene />
       </section>
 
       <section className="j-pad j-navy" id="timeline">
@@ -90,7 +83,7 @@ export function HomeView({
               </p>
               <SignupForm from="timeline" />
               <p className="j-small">
-                You’ll join our email list. Leave any time.
+                You’ll join the Jewish Original mailing list. Leave any time.
               </p>
             </div>
           </div>

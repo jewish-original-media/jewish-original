@@ -3,7 +3,8 @@ random.seed(11)
 W,H,SC=2000,1120,1.4
 G,N,C,S,K,O='#d29046','#2e3460','#768fb5','#eee0cb','#e0e5eb','#505a2a'
 RU,GL,CL,ND,OL,PA='#b8602b','#e9b878','#a9bcd9','#1f2448','#7d8a4a','#fbf6ea'
-B=[];T=[];D=[];nid=[0]
+B=[];T=[];D=[];nid=[0];MARK={}
+def mark(k): MARK.setdefault(k,[]).append((len(B),len(T)))
 def uid():
     nid[0]+=1; return f'i{nid[0]}'
 def grad(sh):
@@ -77,7 +78,7 @@ for x,y,r in((1010,86,13),(745,150,9),(1560,60,12),(1800,140,15),(890,56,7),(124
 def swift(x,y,s,a):
     open_(f'transform="translate({x},{y}) rotate({a}) scale({s})"')
     P('M0,-3C8,-10 24,-17 46,-13C30,-9 16,-1 7,5C6,11 7,17 11,23C6,20 3,17 0,14C-3,17 -6,20 -11,23C-7,17 -6,11 -7,5C-16,-1 -30,-9 -46,-13C-24,-17 -8,-10 0,-3Z',N); close()
-for a_ in((1120,300,.62,-22),(1182,262,.46,-14),(1060,348,.42,-30),(1240,318,.36,-8),(1010,262,.34,-26)): swift(*a_)
+for a_ in((1120,300,.62,-22),(1182,262,.46,-14),(1060,348,.42,-30),(1240,318,.36,-8),(1010,262,.34,-26)): mark('birds'); swift(*a_); mark('birds')
 # ---------------- Judean hills with dry-stone terraces
 P('M0,872C230,792 420,818 640,782C860,744 980,792 1160,764C1400,728 1600,792 2000,734V1120H0Z',CL,('l',0,0,0,1,[(0,.26),(.18,0),(.5,-.2)]))
 P('M0,930C160,858 330,838 520,860C700,880 820,862 1000,872L1000,1120H0Z',mix(CL,C,.62),('l',0,0,0,1,[(0,.24),(.3,0),(.8,-.3)]))
@@ -224,24 +225,20 @@ def mill():
     for y,w in((760,14),(816,15),(868,16)): win(mxc+2,y,w,25)
     P(arch(mxc-2,898,24,40),RU,LR); L(f'M{mxc-2},902v34',ND,1.4)
     P(R(mxc-45,731,90,9),LT,('l',0,0,0,1,[(0,.2),(1,-.5)]))
-    # fantail at the back of the cap
-    L(f'M{mxc+36},716L{mxc+74},690M{mxc+30},700L{mxc+74},690',N,3)
-    for k in range(8):
-        a_=math.radians(k*45+12); P(f'M{mxc+74},{690}L{mxc+74+24*math.cos(a_-.17):.1f},{690+24*math.sin(a_-.17):.1f}L{mxc+74+24*math.cos(a_+.17):.1f},{690+24*math.sin(a_+.17):.1f}Z',PA,ex=f'stroke="{N}" stroke-width="1.3"')
-    P(circ(mxc+74,690,3.6),G)
     # boat-shaped cap
     P(f'M{mxc-46},733C{mxc-50},706 {mxc-30},672 {mxc+4},668C{mxc+34},672 {mxc+48},704 {mxc+46},733Z',C,[('r',.66,.3,.85,[(0,.42),(.45,0),(1,-.6)])])
     for k in(-30,-16,-2,14,30): TL(f'M{mxc+k*1.4:.1f},732Q{mxc+k*1.3:.1f},698 {mxc+2+k*.24:.1f},670',1.6,-.42)
     cx,cy=mxc-8,702
+    mark('sails')
     for ang in(-62,28,118,208):
         t=math.radians(ang);ux,uy=math.cos(t),math.sin(t);px,py=-uy,ux
         Q=lambda l,s:f'{cx+ux*l+px*s:.1f},{cy+uy*l+py*s:.1f}'
         P(f'M{Q(30,-6)}L{Q(158,-6)}L{Q(158,25)}L{Q(30,21)}Z',PA,('l',0,0,1,1,[(0,.1),(1,-.24)]),ex=f'stroke="{N}" stroke-width="3"')
         for k in range(17): l=37+k*7.2; L(f'M{Q(l,-5)}L{Q(l+1.6,22+k*.15)}',N,1.5)
         L(f'M{Q(32,10)}L{Q(157,11)}',N,1.7); L(f'M{cx},{cy}L{Q(163,0)}',N,6.4); TL(f'M{Q(20,1.4)}L{Q(162,1.4)}',1.6,.5)
-    P(circ(cx,cy,10.5),G,('r',.65,.3,.8,[(0,.5),(.5,0),(1,-.5)]),ex=f'stroke="{N}" stroke-width="2.6"'); P(circ(cx,cy,3),N)
+    P(circ(cx,cy,10.5),G,('r',.65,.3,.8,[(0,.5),(.5,0),(1,-.5)]),ex=f'stroke="{N}" stroke-width="2.6"'); P(circ(cx,cy,3),N); mark('sails')
 mill()
-cyp(706,946,122); olive(740,950,1.35); olive(668,956,1.15); olive(862,956,1.1)
+mark('front'); cyp(706,946,122); mark('front'); olive(740,950,1.35); olive(668,956,1.15); olive(862,956,1.1)
 # ---------------- slope below the wall and ribbons
 P('M990,1000C1090,966 1230,980 1290,984C1420,990 1560,960 2000,982V1120H960Z',mix(OL,GL,.3),('l',0,0,0,1,[(0,.2),(.3,0),(1,-.3)]))
 P('M1258,984L1322,984L1372,1040H1206Z','#f0dfc1',('l',0,0,0,1,[(0,.1),(1,-.24)]))
@@ -326,8 +323,18 @@ def hoopoe(x,y,s):
     L('M-2,66v14M12,62v16',BD,4); close()
 hoopoe(1898,392,.86)
 hd=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>'+''.join(D)+'</defs>'
-open('a3b.svg','w').write(hd+''.join(B)+'</svg>'); open('a3t.svg','w').write(hd+f'<rect width="{W}" height="{H}" fill="#808080"/>'+''.join(T)+'</svg>')
+def cut(l,j,ks):
+    drop=set()
+    for k in ks:
+        m=MARK[k]
+        for q0,q1 in zip(m[::2],m[1::2]): drop.update(range(q0[j],q1[j]))
+    return ''.join(x for n,x in enumerate(l) if n not in drop)
+def only(k,q): m=MARK[k]; return ''.join(B[m[2*q][0]:m[2*q+1][0]])
+gray=f'<rect width="{W}" height="{H}" fill="#808080"/>'
+out={'fullb':''.join(B),'fullt':gray+''.join(T),'baseb':cut(B,0,('birds','sails')),'baset':gray+cut(T,1,('birds','sails')),'a_sails':only('sails',0),'a_front':only('front',0)}
+for q in range(5): out[f'a_bird{q}']=only('birds',q)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H},device_scale_factor=SC)
-    for f in('a3b','a3t'): g.set_content('<body style="margin:0;background:#fff">'+open(f+'.svg').read()); g.screenshot(path=f+'.png')
+    for f,x in out.items():
+        g.set_content('<style>html,body{margin:0;background:transparent}</style>'+hd+x+'</svg>'); g.screenshot(path=f'L_{f}.png',omit_background=f[0]=='a')

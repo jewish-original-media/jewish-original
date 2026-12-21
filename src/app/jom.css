@@ -306,9 +306,23 @@ a.j-card:hover {
   position: absolute;
   inset: 0;
 }
-.j-hero__art img {
-  object-fit: cover;
-  object-position: 60% 100%;
+/* The scene covers its box like object-fit: cover, so the moving pieces
+   stay on the picture at every size. --x is the crop position. */
+.j-hero__art {
+  --x: 60%;
+  container-type: size;
+  overflow: hidden;
+}
+.j-scene {
+  position: absolute;
+  bottom: 0;
+  left: var(--x);
+  width: max(100cqw, 178.572cqh);
+  aspect-ratio: 2000 / 1120;
+  transform: translateX(calc(-1 * var(--x)));
+}
+.j-scene > span {
+  position: absolute;
 }
 .j-timeline {
   padding: 14px;
@@ -870,8 +884,8 @@ a.j-card:hover {
     inset: auto;
     aspect-ratio: 1;
   }
-  .j-hero__art img {
-    object-position: 72% 100%;
+  .j-hero__art {
+    --x: 72%;
   }
   .j-split > * {
     flex-basis: 100%;
@@ -1219,4 +1233,70 @@ a.j-card:hover {
   background: var(--j-gold-soft);
   color: var(--j-ink);
   font-weight: 500;
+}
+
+/* Hero motion: the mill turns, the swifts circle */
+.j-motion {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--j-white);
+  color: var(--j-navy);
+  opacity: 0.75;
+  cursor: pointer;
+}
+.j-motion:hover,
+.j-motion:focus-visible {
+  opacity: 1;
+}
+.j-motion svg {
+  width: 20px;
+  height: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .j-sails {
+    animation: j-turn 22s linear infinite reverse;
+  }
+  .j-swift {
+    animation: j-turn linear infinite;
+  }
+  .j-swift img {
+    animation: j-flap var(--flap) ease-in-out infinite;
+  }
+  .j-hero__art[data-paused="true"] :is(.j-sails, .j-swift, .j-swift img) {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .j-motion {
+    display: none;
+  }
+}
+@keyframes j-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes j-flap {
+  0%,
+  48%,
+  100% {
+    transform: none;
+  }
+  56%,
+  72%,
+  88% {
+    transform: rotate(var(--tilt)) scaleX(0.58) rotate(calc(-1 * var(--tilt)));
+  }
+  64%,
+  80% {
+    transform: rotate(var(--tilt)) scaleX(1) rotate(calc(-1 * var(--tilt)));
+  }
 }
