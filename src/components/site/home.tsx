@@ -58,8 +58,8 @@ export function HomeView({
             Original media.
           </h1>
           <p className="j-italic j-lead">
-            We carry yesterday’s lessons into tomorrow, through the stories,
-            shows and games we make for our people.
+            We carry yesterday’s lessons into tomorrow, through the stories we
+            retell and the products we create.
           </p>
           <Button href="#timeline">See what we make</Button>
         </div>
