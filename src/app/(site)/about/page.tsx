@@ -30,7 +30,7 @@ const STEPS = [
     "2026",
     "Kesher opens its first daily puzzles, and On This Day passes 45,000 readers.",
   ],
-  ["Next", "The Jewish History Timeline."],
+  ["Now", "The Jewish History Timeline opens in preview."],
 ] as const;
 
 /** Placeholder until Meyer and Isaac write it. Shown on previews only. */
@@ -177,7 +177,10 @@ export default function AboutPage() {
             </span>
             <span>The daily game of Jewish connections</span>
           </a>
-          <Link className="j-card j-room" href="/#timeline">
+          <a
+            className="j-card j-room"
+            href="https://timeline.jewishoriginal.com"
+          >
             <span className="j-room__mark">
               The Jewish
               <br />
@@ -185,8 +188,8 @@ export default function AboutPage() {
               <br />
               Timeline
             </span>
-            <span>Our story across time and place, now in the making</span>
-          </Link>
+            <span>Our story across time and place, open in preview</span>
+          </a>
         </div>
       </section>
 

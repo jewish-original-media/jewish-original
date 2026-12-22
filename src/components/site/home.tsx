@@ -74,13 +74,16 @@ export function HomeView({
           <div className="j-stack" style={{ flex: "1 1 320px", gap: 18 }}>
             <p className="j-copy">
               Follow our people from Barcelona to Havana, from Warsaw to Tel
-              Aviv. Every story in our archive, on one living map. Now in the
-              making.
+              Aviv. Stories from our archive, on one living map. Come see the
+              first preview.
             </p>
+            <div>
+              <Button gold href="https://timeline.jewishoriginal.com">
+                Explore the Timeline
+              </Button>
+            </div>
             <div className="j-signup-block">
-              <p className="j-card__title">
-                Be the first to know when it opens
-              </p>
+              <p className="j-card__title">Hear what comes next</p>
               <SignupForm from="timeline" />
               <p className="j-small">
                 You’ll join the Jewish Original mailing list. Leave any time.

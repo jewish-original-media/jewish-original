@@ -7,7 +7,7 @@
 - [On This Day in Jewish History](https://www.jewishoriginal.com/history): a daily story from Jewish history, started in 2020. The archive can be read by date, topic and place.
 - [The Two Tall Jews Show](https://www.jewishoriginal.com/podcasts): a podcast hosted by Meyer Grunberg and Isaac Simon.
 - [Kesher](https://kesher.jewishoriginal.com): a daily word game of Jewish connections.
-- The Jewish History Timeline: an interactive map of Jewish history. In the making, not open yet.
+- The Jewish History Timeline: an interactive map of Jewish history. Open in preview at https://timeline.jewishoriginal.com
 
 ## About
 

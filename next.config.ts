@@ -39,8 +39,12 @@ const nextConfig: NextConfig = {
         destination,
         permanent: true,
       })),
-      // The Timeline gets its own page when it opens.
-      { source: "/timeline", destination: "/#timeline", permanent: false },
+      // The Timeline is its own site.
+      {
+        source: "/timeline",
+        destination: "https://timeline.jewishoriginal.com",
+        permanent: false,
+      },
       // History entries removed when the archive was rebuilt from the
       // founder CSV (written by scripts/history/import-founder-csv.ts).
       ...(removedHistorySlugs as string[]).map((slug) => ({
