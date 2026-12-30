@@ -928,8 +928,13 @@ a.j-card:hover {
   .j-h1 {
     font-size: min(2.5rem, 10.2vw);
   }
+  /* Six links: two even rows of three. */
   .j-nav {
-    gap: 0 clamp(7px, 2.6vw, 11px);
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    width: 100%;
+    gap: 0 12px;
   }
   .j-nav a {
     font-size: clamp(0.9rem, 4.05vw, 1rem);
