@@ -95,7 +95,7 @@
 }
 .yd-poster {
   width: 100%;
-  max-width: 520px;
+  max-width: min(520px, max(340px, 56vh));
   box-sizing: border-box;
   background: #fffaf0;
   padding: 22px 22px 30px;
@@ -107,12 +107,13 @@
 }
 .yd-art {
   width: 100%;
-  height: min(400px, 42vh);
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
   border-radius: 240px 240px 8px 8px;
 }
 .yd-art--jerusalem {
-  object-position: 50% 30%;
+  object-position: 50% 100%;
 }
 .yd h2 {
   font-size: 40px;
