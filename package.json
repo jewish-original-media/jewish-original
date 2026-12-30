@@ -24,6 +24,7 @@
     "node": "24.x"
   },
   "dependencies": {
+    "@hebcal/core": "^7.0.1",
     "@sanity/client": "^8.4.0",
     "next": "^16.3.3",
     "next-sanity": "^13.3.3",

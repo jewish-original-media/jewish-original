@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+
+import { getHistoryIndex } from "@/content/history/fetch";
+import { matchesOnThisDayHistory } from "@/lib/history/on-this-day";
+
+import { Studio, type DayStory } from "./studio";
+import "./your-day.css";
+
+export const revalidate = 300;
+
+// Early experiment: kept out of search and not linked from the site.
+export const metadata: Metadata = {
+  title: "Your Jewish Day (preview)",
+  robots: { index: false, follow: false },
+};
+
+// Days of remembrance should not be the first suggestion on a celebration print.
+const HEAVY =
+  /holocaust|shoah|nazi|massacre|pogrom|murder|killed|attack|bomb|expel|expuls|death|dies|war\b|concentration camp|ghetto/i;
+
+export default async function YourDayPage() {
+  const entries = await getHistoryIndex(false).catch(() => []);
+  const stories: DayStory[] = [];
+
+  for (const entry of entries) {
+    const month = entry.historicalDate?.start?.month;
+    const day = entry.historicalDate?.start?.day;
+    if (!month || !day || !matchesOnThisDayHistory(entry, month, day)) continue;
+    stories.push({
+      slug: entry.slug,
+      month,
+      day,
+      year: entry.historicalDate?.start?.year,
+      title: entry.title,
+      text: entry.excerpt ?? "",
+      heavy: HEAVY.test(`${entry.title} ${entry.excerpt ?? ""}`),
+    });
+  }
+
+  stories.sort((a, b) => Number(a.heavy) - Number(b.heavy));
+
+  return <Studio stories={stories} />;
+}

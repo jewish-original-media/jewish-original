@@ -1,0 +1,160 @@
+.yd {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+  background: #fbf4e6;
+  color: #1b2047;
+  font-family: var(--font-jost), sans-serif;
+}
+.yd p,
+.yd h1,
+.yd h2 {
+  margin: 0;
+}
+.yd-panel {
+  flex: 1 1 320px;
+  max-width: 460px;
+  box-sizing: border-box;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.yd-brand,
+.yd h1,
+.yd h2 {
+  font-family: var(--font-libre-baskerville), serif;
+  font-weight: 400;
+}
+.yd-brand span {
+  font:
+    14px var(--font-jost),
+    sans-serif;
+  color: #855418;
+}
+.yd h1 {
+  font-size: 34px;
+}
+.yd label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.yd label.yd-check {
+  flex-direction: row;
+  align-items: center;
+}
+.yd input:not([type="checkbox"]) {
+  font: inherit;
+  font-size: 18px;
+  padding: 12px 16px;
+  border: 2px solid #1b2047;
+  border-radius: 30px;
+  background: #fff;
+  color: inherit;
+}
+.yd fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.yd legend {
+  margin-bottom: 8px;
+}
+.yd button {
+  font: inherit;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid #1b2047;
+  border-radius: 30px;
+  background: transparent;
+  color: #1b2047;
+  cursor: pointer;
+  text-align: left;
+}
+.yd button[aria-pressed="true"] {
+  background: #1b2047;
+  color: #fff;
+}
+.yd button.yd-go {
+  background: #dda25c;
+  border-color: #dda25c;
+  font-weight: 600;
+  text-align: center;
+}
+.yd-wall {
+  flex: 999 1 340px;
+  background: #d9c7a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+.yd-poster {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+  background: #fffaf0;
+  padding: 22px 22px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 34px 60px rgba(27, 32, 71, 0.35);
+}
+.yd-art {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 240px 240px 8px 8px;
+}
+.yd-art--jerusalem {
+  object-position: 50% 100%;
+}
+.yd h2 {
+  font-size: 40px;
+  overflow-wrap: anywhere;
+}
+.yd-he {
+  font-family: var(--font-hebrew), serif;
+  font-size: 24px;
+}
+.yd-story {
+  font-family: var(--font-libre-baskerville), serif;
+  font-style: italic;
+  line-height: 1.6;
+}
+.yd-story strong {
+  display: block;
+  font-weight: 700;
+}
+.yd-mark {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #555b7a;
+}
+@media print {
+  @page {
+    margin: 8mm;
+  }
+  .yd,
+  .yd-wall {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+  }
+  .yd-panel {
+    display: none;
+  }
+  .yd-poster {
+    margin: 0 auto;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
