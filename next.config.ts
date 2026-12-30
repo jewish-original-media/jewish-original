@@ -20,7 +20,6 @@ const nextConfig: NextConfig = {
         "/explore": "/history",
         "/news": "/history",
         "/events": "/history",
-        "/today": "/history",
         "/podcasts/the-two-tall-jews-show": "/podcasts",
         "/originals": "/about",
         "/originals/:slug": "/about",
@@ -39,6 +38,12 @@ const nextConfig: NextConfig = {
         destination,
         permanent: true,
       })),
+      // Jewish Today is its own site, at a temporary address for now.
+      {
+        source: "/today",
+        destination: "https://today.jewishoriginal.com",
+        permanent: false,
+      },
       // The Timeline is its own site.
       {
         source: "/timeline",

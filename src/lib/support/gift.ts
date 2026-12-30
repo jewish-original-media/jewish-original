@@ -6,6 +6,7 @@ export const GIFT_PROJECTS = [
   { id: "timeline", label: "The Timeline" },
   { id: "podcast", label: "Two Tall Jews" },
   { id: "kesher", label: "Kesher" },
+  { id: "jewish-today", label: "Jewish Today" },
 ] as const;
 
 export const GIFT_AMOUNTS = [18, 36, 72, 180] as const;

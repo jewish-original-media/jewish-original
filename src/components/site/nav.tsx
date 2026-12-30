@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { jewishTodayUrl } from "@/lib/site";
+
 const NAV = [
+  { label: "Jewish Today", href: jewishTodayUrl },
   { label: "Timeline", href: "/#timeline" },
   { label: "On This Day", href: "/history" },
   { label: "Kesher", href: "https://kesher.jewishoriginal.com" },

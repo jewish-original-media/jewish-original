@@ -4,7 +4,7 @@ import { TIMELINE_STORIES } from "@/content/timeline/preview";
 import type { HistoryEntrySummary } from "@/content/history/types";
 import { WRITING_AUTHOR, WRITING_PIECES } from "@/content/writing/pieces";
 import { formatHistoricalDate } from "@/lib/history/format-date";
-import { siteConfig } from "@/lib/site";
+import { jewishTodayUrl, siteConfig } from "@/lib/site";
 
 import { Button } from "./button";
 import { HeroScene } from "./hero-scene";
@@ -113,6 +113,36 @@ export function HomeView({
           </p>
         </div>
         <div className="j-wall">
+          <article className="j-stone j-stone--full j-stone--night">
+            <div className="j-stone__face">
+              <div className="j-stone__text">
+                <div>
+                  <h3 className="j-h3">Jewish Today</h3>
+                  <p className="j-copy">
+                    Being Jewish today, on one page. The Hebrew date and the
+                    time in Jerusalem, a story from our history, the news, this
+                    week’s Torah portion, something good to eat and a song to go
+                    with it.
+                  </p>
+                  <p className="j-small">New. Early preview.</p>
+                </div>
+                <Button gold href={jewishTodayUrl}>
+                  Open Jewish Today
+                </Button>
+              </div>
+              <div className="j-stone__art">
+                <Image
+                  alt="Jerusalem at night under a Star of David in the stars, from Jewish Today"
+                  className="j-cover"
+                  fill
+                  sizes="(max-width: 820px) 100vw, 55vw"
+                  src="/art/jewish-today.webp"
+                  style={{ objectPosition: "50% 80%" }}
+                />
+              </div>
+            </div>
+          </article>
+
           <article className="j-stone j-stone--wide j-stone--blue">
             <div className="j-stone__face">
               <div className="j-stone__text">

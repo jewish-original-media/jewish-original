@@ -447,6 +447,26 @@ a.j-card:hover {
 .j-stone--wide {
   flex: 1.62 1 58%;
 }
+.j-stone--full {
+  flex: 1 1 100%;
+  min-height: 440px;
+}
+.j-stone--night {
+  background: var(--j-navy);
+}
+.j-stone--night .j-stone__face {
+  background: #1b2047;
+  color: var(--j-white);
+}
+.j-stone--night .j-stone__face::before {
+  display: none;
+}
+.j-stone--night .j-stone__text {
+  flex: 1 1 320px;
+}
+.j-stone--night .j-stone__art {
+  flex: 1.5 1 360px;
+}
 .j-stone--blue {
   background: var(--j-blue);
 }
