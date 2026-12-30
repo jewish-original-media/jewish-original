@@ -5,6 +5,7 @@ import { matchesOnThisDayHistory } from "@/lib/history/on-this-day";
 
 import { Studio, type DayStory } from "./studio";
 import "./your-day.css";
+import "./storefront.css";
 
 export const revalidate = 300;
 

@@ -21,7 +21,6 @@
   gap: 20px;
 }
 .yd-brand,
-.yd h1,
 .yd h2 {
   font-family: var(--font-libre-baskerville), serif;
   font-weight: 400;
@@ -87,60 +86,177 @@
 }
 .yd-wall {
   flex: 999 1 340px;
-  background: #d9c7a8;
+  background:
+    radial-gradient(
+      ellipse at 50% 0,
+      rgba(255, 238, 200, 0.95),
+      transparent 62%
+    ),
+    repeating-linear-gradient(90deg, #d5c19f 0 62px, #d0bb97 62px 64px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 32px 16px;
 }
-.yd-poster {
+.yd-hung {
   width: 100%;
-  max-width: min(520px, max(340px, 56vh));
-  box-sizing: border-box;
+  max-width: min(500px, max(320px, 54vh));
+  border: 16px solid;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.25),
+    0 40px 70px rgba(27, 32, 71, 0.45);
+  transition: transform 0.25s ease-out;
+}
+.yd-hung--0 {
+  border-color: #b98a55;
+}
+.yd-hung--1 {
+  border-color: #1d1a17;
+}
+.yd-hung--2 {
+  border-color: #c9a24e;
+  border-image: linear-gradient(
+      135deg,
+      #f6dc8f,
+      #a57b28 45%,
+      #f3d27c 70%,
+      #8d6820
+    )
+    1;
+}
+
+/* The print. Sized from its own width, so the window and studio match. */
+.pr {
+  container-type: inline-size;
   background: #fffaf0;
-  padding: 22px 22px 30px;
+  color: #1b2047;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  box-shadow: 0 34px 60px rgba(27, 32, 71, 0.35);
 }
-.yd-art {
-  width: 100%;
-  height: auto;
+.pr p,
+.pr h2 {
+  margin: 0;
+}
+.pr {
+  padding: 0 0 1px;
+}
+.pr-arch {
+  position: relative;
+  margin: 4.5cqw 4.5cqw 3cqw;
   aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 240px 240px 8px 8px;
+  overflow: hidden;
+  border-radius: 50cqw 50cqw 2cqw 2cqw;
+  box-shadow:
+    0 0 0 0.6cqw #fffaf0,
+    0 0 0 1cqw #dda25c;
+  animation: pr-in 0.7s ease both;
 }
-.yd-art--jerusalem {
+.pr-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pr-art--jerusalem {
   object-position: 50% 100%;
 }
-.yd h2 {
-  font-size: 40px;
+.pr-stars i {
+  position: absolute;
+  width: 1cqw;
+  height: 1cqw;
+  border-radius: 50%;
+  background: #ffe9b8;
+  box-shadow: 0 0 2cqw #ffd98a;
+  animation: pr-twinkle 2.8s ease-in-out infinite;
+}
+.pr-stars i:nth-child(1) {
+  left: 22%;
+  top: 18%;
+}
+.pr-stars i:nth-child(2) {
+  left: 74%;
+  top: 14%;
+  animation-delay: -0.6s;
+}
+.pr-stars i:nth-child(3) {
+  left: 83%;
+  top: 34%;
+  animation-delay: -1.4s;
+}
+.pr-stars i:nth-child(4) {
+  left: 14%;
+  top: 38%;
+  animation-delay: -2s;
+}
+.pr-stars i:nth-child(5) {
+  left: 61%;
+  top: 8%;
+  animation-delay: -0.3s;
+}
+.pr-stars i:nth-child(6) {
+  left: 36%;
+  top: 10%;
+  animation-delay: -1.8s;
+}
+.pr h2 {
+  font-family: var(--font-libre-baskerville), serif;
+  font-weight: 400;
+  font-size: 8.4cqw;
+  line-height: 1.25;
+  padding: 0 4cqw;
   overflow-wrap: anywhere;
 }
-.yd-he {
+.pr-he {
   font-family: var(--font-hebrew), serif;
-  font-size: 24px;
+  font-size: 4.8cqw;
+  line-height: 1.5;
+  margin: 1cqw 0;
 }
-.yd-story {
+.pr-en {
+  font-size: 3.2cqw;
+  line-height: 1.6;
+  padding: 0 3cqw;
+}
+.pr p.pr-story {
   font-family: var(--font-libre-baskerville), serif;
   font-style: italic;
+  font-size: 3.3cqw;
   line-height: 1.6;
+  margin: 2.5cqw 8cqw 0;
 }
-.yd-story strong {
+.pr-story strong {
   display: block;
-  font-weight: 700;
 }
-.yd-mark {
-  font-size: 11px;
+.pr p.pr-mark {
+  font-size: 2.3cqw;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: #555b7a;
+  margin: 3cqw 0 4cqw;
 }
+@keyframes pr-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+@keyframes pr-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
 @media print {
   @page {
     margin: 8mm;
+  }
+  .sf,
+  .yd-panel {
+    display: none;
   }
   .yd,
   .yd-wall {
@@ -149,30 +265,13 @@
     padding: 0;
     background: #fff;
   }
-  .yd-panel {
-    display: none;
-  }
-  .yd-poster {
+  .yd-hung {
     margin: 0 auto;
+    border: 0;
     box-shadow: none;
+    transform: none !important;
+    max-width: 180mm;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-  }
-}
-
-.yd h1,
-.yd h2 {
-  line-height: 1.2;
-}
-@media screen and (min-width: 800px) {
-  .yd {
-    flex-wrap: nowrap;
-    align-items: flex-start;
-  }
-  .yd-wall {
-    position: sticky;
-    top: 0;
-    min-height: 100vh;
-    box-sizing: border-box;
   }
 }
