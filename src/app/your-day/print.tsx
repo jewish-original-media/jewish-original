@@ -1,10 +1,38 @@
 import { HDate, Locale, Sedra } from "@hebcal/core";
 
 export const ART = [
-  { key: "jerusalem", name: "Jerusalem", src: "/art/day/jerusalem.jpg" },
-  { key: "morocco", name: "Morocco", src: "/art/day/morocco.svg" },
-  { key: "poland", name: "Poland", src: "/art/day/poland.svg" },
+  {
+    key: "jerusalem",
+    name: "Jerusalem",
+    verse: "אם אשכחך ירושלים",
+    english: "If I forget you, Jerusalem",
+    source: "Psalm 137",
+    about:
+      "The Old City at sunrise. The walls, the dome of the Hurva synagogue and the Montefiore windmill, under a branch heavy with pomegranates.",
+  },
+  {
+    key: "morocco",
+    name: "Morocco",
+    verse: "ברוך אתה בבאך",
+    english: "Blessed are you when you come in",
+    source: "Deuteronomy 28",
+    about:
+      "A doorway of carved arches and star tilework, with orange trees on the step and a hamsa to watch over the house.",
+  },
+  {
+    key: "poland",
+    name: "Poland",
+    verse: "עץ חיים היא",
+    english: "She is a tree of life",
+    source: "Proverbs 3",
+    about:
+      "The Tree of Life, the way Jewish families in Poland cut it from folded paper. Two lions, a crown, and birds in the branches.",
+  },
 ] as const;
+
+export const artSrc = (key: string, size: 480 | 1440 = 1440) =>
+  `/art/day/${key}-${size}.webp`;
+
 export const LANGUAGES = ["English", "עברית", "Both"];
 
 export function describe(value: string, afterSunset: boolean) {
@@ -36,9 +64,11 @@ export function describe(value: string, afterSunset: boolean) {
 
 type Info = ReturnType<typeof describe>;
 
+/** One 2:3 print. Every measure is a share of its width, so it scales whole. */
 export function Print({
   art,
   name,
+  occasion,
   info,
   english = true,
   hebrew = true,
@@ -46,61 +76,62 @@ export function Print({
 }: {
   art: number;
   name: string;
+  occasion?: string;
   info: Info;
   english?: boolean;
   hebrew?: boolean;
   story?: { year?: number; text: string };
 }) {
   const chosen = ART.find((_, i) => i === art) ?? ART[0];
+  const nameSize = Math.min(6.4, 92 / Math.max(name.length, 1));
+  const storySize = story
+    ? Math.max(1.25, Math.min(2.2, Math.sqrt(900 / story.text.length)))
+    : 2;
+
   return (
     <div className="pr">
-      <div className="pr-arch" key={chosen.key}>
+      <div className="pr-sheet">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={chosen.src}
-          alt={`${chosen.name} artwork`}
-          className={`pr-art pr-art--${chosen.key}`}
+          key={chosen.key}
+          src={artSrc(chosen.key)}
+          alt={`${chosen.name}. ${chosen.about}`}
+          width={1440}
+          height={1800}
+          className="pr-art"
         />
-        {chosen.key === "jerusalem" && (
-          <span className="pr-stars" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
+        <p className="pr-name" style={{ fontSize: `${nameSize}cqw` }}>
+          {name}
+        </p>
+        {info ? (
+          <>
+            {hebrew && (
+              <p lang="he" dir="rtl" className="pr-he">
+                {info.hebrew}
+                {!english && info.portionHebrew && ` · ${info.portionHebrew}`}
+              </p>
+            )}
+            {english && (
+              <p className="pr-en">
+                <span>
+                  {occasion && `${occasion} `}
+                  {info.english}
+                </span>
+                <span>{info.hebrewEnglish}</span>
+                {info.portion && <span>{info.portion}</span>}
+              </p>
+            )}
+            <span className="pr-rule" aria-hidden="true" />
+            {story && english && (
+              <p className="pr-story" style={{ fontSize: `${storySize}cqw` }}>
+                {story.text}
+              </p>
+            )}
+          </>
+        ) : (
+          <p className="pr-en">Choose a date to begin.</p>
         )}
       </div>
-      <h2>{name}</h2>
-      {info ? (
-        <>
-          {hebrew && (
-            <div lang="he" dir="rtl" className="pr-he">
-              <p>{info.hebrew}</p>
-              {info.portionHebrew && <p>פרשת {info.portionHebrew}</p>}
-            </div>
-          )}
-          {english && (
-            <p className="pr-en">
-              {info.english} · {info.hebrewEnglish}
-              {info.portion && <br />}
-              {info.portion && `The week of ${info.portion}`}
-            </p>
-          )}
-          {story && (
-            <p className="pr-story">
-              <strong>
-                On this day{story.year ? ` in ${story.year}` : ""}
-              </strong>
-              {story.text}
-            </p>
-          )}
-        </>
-      ) : (
-        <p className="pr-en">Choose a date to begin.</p>
-      )}
-      <p className="pr-mark">Jewish Original</p>
     </div>
   );
 }

@@ -5,7 +5,6 @@ import { matchesOnThisDayHistory } from "@/lib/history/on-this-day";
 
 import { Studio, type DayStory } from "./studio";
 import "./your-day.css";
-import "./storefront.css";
 
 export const revalidate = 300;
 
@@ -40,5 +39,9 @@ export default async function YourDayPage() {
 
   stories.sort((a, b) => Number(a.heavy) - Number(b.heavy));
 
-  return <Studio stories={stories} />;
+  return (
+    <main>
+      <Studio stories={stories} />
+    </main>
+  );
 }

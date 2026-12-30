@@ -1,131 +1,188 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { describe, Print } from "./print";
+export type Sample = {
+  name: string;
+  date: string;
+  art: number;
+  occasion: number;
+};
 
-export type Sample = { name: string; date: string; art: number };
+type Spot = {
+  sample: Sample;
+  wide: [number, number, number, number];
+  tall: [number, number, number, number];
+};
 
-const SAMPLES: Sample[] = [
-  { name: "Noa", date: "2026-04-11", art: 0 },
-  { name: "Maya", date: "2027-08-03", art: 1 },
-  { name: "Talia & Ari", date: "2028-05-14", art: 2 },
+// Where each print hangs in the footage: left, top, right, bottom, in percent.
+const SPOTS: Spot[] = [
+  {
+    sample: { name: "Noa", date: "2026-04-11", art: 0, occasion: 0 },
+    wide: [29, 44.5, 38, 67.5],
+    tall: [15.3, 53, 34, 68.5],
+  },
+  {
+    sample: { name: "Maya", date: "2027-01-03", art: 1, occasion: 0 },
+    wide: [40.5, 40, 52.4, 70.5],
+    tall: [36, 48.3, 64, 71.8],
+  },
+  {
+    sample: { name: "Talia & Ari", date: "2028-05-14", art: 2, occasion: 3 },
+    wide: [55, 44.5, 64, 67.5],
+    tall: [66, 53, 84.5, 68.5],
+  },
 ];
 
-// Fixed positions so the server and the browser draw the same snow.
-const FLAKES = Array.from({ length: 46 }, (_, i) => ({
-  left: `${(i * 37.7) % 100}%`,
-  size: `${2 + ((i * 7) % 4)}px`,
-  duration: `${9 + ((i * 13) % 11)}s`,
-  delay: `-${(i * 29) % 19}s`,
-}));
+const box = ([l, t, r, b]: Spot["wide"]) => ({
+  left: `${l}%`,
+  top: `${t}%`,
+  width: `${r - l}%`,
+  height: `${b - t}%`,
+});
 
-function Candle() {
-  return (
-    <span className="sf-candle">
-      <span className="sf-flame" />
-      <span className="sf-wax" />
-      <span className="sf-stick" />
-    </span>
-  );
-}
-
-export function Storefront({ onEnter }: { onEnter: (s?: Sample) => void }) {
-  const [front, setFront] = useState(0);
-  const [held, setHeld] = useState(false);
+export function Storefront({
+  onEnter,
+  bagCount,
+  onBag,
+}: {
+  onEnter: (sample?: Sample) => void;
+  bagCount: number;
+  onBag: () => void;
+}) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [shape, setShape] = useState<"wide" | "tall" | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [toward, setToward] = useState<string | null>(null);
 
   useEffect(() => {
+    const portrait = window.matchMedia("(max-aspect-ratio: 4/5)");
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (held || calm.matches) return;
-    const timer = setInterval(() => setFront((n) => (n + 1) % 3), 5000);
-    return () => clearInterval(timer);
-  }, [held]);
+    const pick = () =>
+      setShape(calm.matches ? null : portrait.matches ? "tall" : "wide");
+    pick();
+    portrait.addEventListener("change", pick);
+    calm.addEventListener("change", pick);
+    return () => {
+      portrait.removeEventListener("change", pick);
+      calm.removeEventListener("change", pick);
+    };
+  }, []);
 
-  // Left, middle, right: the middle print changes, its neighbours follow.
-  const order = [(front + 2) % 3, front, (front + 1) % 3];
+  // Rest the footage when the window is out of sight.
+  useEffect(() => {
+    const el = video.current;
+    if (!el || !shape) return;
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) void el.play().catch(() => {});
+      else el.pause();
+    });
+    watcher.observe(el);
+    return () => watcher.disconnect();
+  }, [shape]);
+
+  function walkIn(origin: string, sample?: Sample) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onEnter(sample);
+      return;
+    }
+    setToward(origin);
+    setTimeout(() => {
+      onEnter(sample);
+      setTimeout(() => setToward(null), 400);
+    }, 950);
+  }
 
   return (
-    <section className="sf" aria-label="Our shop window">
-      <header className="sf-sign">
-        <p className="sf-city">Jerusalem · New York</p>
-        <h1>Your Jewish Day</h1>
-        <p className="sf-by">by Jewish Original</p>
-      </header>
-      <div className="sf-awning" aria-hidden="true" />
-
-      <div className="sf-front">
-        <div
-          className="sf-window"
-          onPointerEnter={() => setHeld(true)}
-          onPointerLeave={() => setHeld(false)}
+    <section
+      className={toward ? "sf sf--in" : "sf"}
+      aria-labelledby="shop-title"
+    >
+      <h1 id="shop-title" className="yd-sr">
+        Your Jewish Day, by Jewish Original
+      </h1>
+      <div
+        className="sf-stage"
+        style={toward ? { transformOrigin: toward } : undefined}
+      >
+        <picture>
+          <source
+            media="(max-aspect-ratio: 4/5)"
+            srcSet="/art/day/shop-tall.webp"
+          />
+          {}
+          <img
+            src="/art/day/shop-wide.webp"
+            alt="A navy New York shopfront on a snowy evening. Three framed prints hang in the lit window beside candles and pomegranates."
+            className="sf-shot"
+            fetchPriority="high"
+          />
+        </picture>
+        {shape && (
+          <video
+            key={shape}
+            ref={video}
+            className={playing ? "sf-shot sf-film is-on" : "sf-shot sf-film"}
+            src={`/art/day/shop-${shape}.mp4`}
+            muted
+            loop
+            playsInline
+            autoPlay
+            preload="auto"
+            aria-hidden="true"
+            onPlaying={() => setPlaying(true)}
+          />
+        )}
+        {SPOTS.map(({ sample, wide, tall }) =>
+          [wide, tall].map((area, i) => (
+            <button
+              type="button"
+              key={`${sample.name}-${i}`}
+              className={i ? "sf-spot sf-spot--tall" : "sf-spot sf-spot--wide"}
+              style={box(area)}
+              onClick={() =>
+                walkIn(
+                  `${(area[0] + area[2]) / 2}% ${(area[1] + area[3]) / 2}%`,
+                  sample,
+                )
+              }
+            >
+              <span>Make one like {sample.name}’s</span>
+            </button>
+          )),
+        )}
+        <button
+          type="button"
+          className="sf-spot sf-spot--wide sf-spot--door"
+          style={box([71, 40, 81.2, 84])}
+          onClick={() => walkIn("76% 55%")}
         >
-          <p className="sf-gilt">Every date holds a Jewish story</p>
-          <div className="sf-display">
-            {order.map((n, place) => {
-              const sample = SAMPLES[n] ?? SAMPLES[0]!;
-              return (
-                <button
-                  type="button"
-                  key={place}
-                  className={`sf-hang sf-hang--${place}`}
-                  onClick={() => onEnter(sample)}
-                  aria-label={`Come in and start from the print for ${sample.name}`}
-                >
-                  <span className="sf-lamp" aria-hidden="true" />
-                  <span className="sf-frame" key={sample.name}>
-                    <Print
-                      art={sample.art}
-                      name={sample.name}
-                      info={describe(sample.date, false)}
-                    />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <div className="sf-ledge" aria-hidden="true">
-            <span className="sf-pair">
-              <Candle />
-              <Candle />
-            </span>
-            <span className="sf-card">Made for one person, on one day.</span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/art/pomegranate.png" alt="" className="sf-pom" />
-          </div>
-          <div className="sf-glass" aria-hidden="true">
-            <span className="sf-sheen" />
-            <span className="sf-cab" />
-            <span className="sf-cab sf-cab--white" />
-          </div>
-        </div>
-
-        <button type="button" className="sf-door" onClick={() => onEnter()}>
-          <span className="sf-mezuzah" aria-hidden="true">
-            ש
-          </span>
-          <span className="sf-pane" aria-hidden="true" />
-          <span className="sf-open">
-            <b lang="he">ברוכים הבאים</b>
-            Come in
-          </span>
-          <span className="sf-knob" aria-hidden="true" />
+          <span>Come in</span>
         </button>
       </div>
 
-      <div className="sf-walk" aria-hidden="true" />
-      <div className="sf-snow" aria-hidden="true">
-        {FLAKES.map((flake, i) => (
-          <i
-            key={i}
-            style={{
-              left: flake.left,
-              width: flake.size,
-              height: flake.size,
-              animationDuration: flake.duration,
-              animationDelay: flake.delay,
-            }}
-          />
-        ))}
+      <div className="sf-top">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" className="sf-home">
+          Jewish Original
+        </a>
+        <button type="button" className="yd-bagbtn" onClick={onBag}>
+          Bag{bagCount > 0 && ` (${bagCount})`}
+        </button>
+      </div>
+
+      <div className="sf-foot">
+        <p>
+          Give them the day they were born, stood under the chuppah or read from
+          the Torah.
+        </p>
+        <button
+          type="button"
+          className="yd-cta"
+          onClick={() => walkIn("47% 55%")}
+        >
+          Come in
+        </button>
       </div>
     </section>
   );

@@ -1,11 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { ART, describe, LANGUAGES, Print } from "./print";
+import { More } from "./more";
+import { ART, artSrc, describe, LANGUAGES, Print } from "./print";
 import { Storefront, type Sample } from "./storefront";
-
-const FRAMES = ["Oak", "Black", "Gold"];
 
 export type DayStory = {
   slug: string;
@@ -17,147 +16,161 @@ export type DayStory = {
   heavy: boolean;
 };
 
+const OCCASIONS = [
+  { label: "A birth", line: "Born" },
+  { label: "Bat mitzvah", line: "Bat mitzvah," },
+  { label: "Bar mitzvah", line: "Bar mitzvah," },
+  { label: "Wedding", line: "Married" },
+  { label: "Another day", line: "" },
+];
+
+// Placeholder prices until a print partner is chosen.
+const FINISHES = [
+  { label: "Download", note: "Print it yourself", price: 18, framed: false },
+  { label: "Art print", note: "12 × 18 in", price: 36, framed: false },
+  { label: "Framed", note: "12 × 18 in", price: 108, framed: true },
+  { label: "Framed, large", note: "16 × 24 in", price: 144, framed: true },
+] as const;
+
+const FRAMES = ["Oak", "Black", "Brass"];
+const NO_STORY = "none";
+
+type BagItem = {
+  id: number;
+  name: string;
+  date: string;
+  art: number;
+  finish: number;
+  frame: number;
+  note: string;
+};
+
+const BAG_KEY = "your-jewish-day-bag";
+
+function Choice({
+  name,
+  label,
+  note,
+  checked,
+  onPick,
+  children,
+}: {
+  name: string;
+  label: string;
+  note?: string;
+  checked: boolean;
+  onPick: () => void;
+  children?: React.ReactNode;
+}) {
+  return (
+    <label className="yd-choice">
+      <input type="radio" name={name} checked={checked} onChange={onPick} />
+      {children}
+      <span className="yd-choice-label">{label}</span>
+      {note && <span className="yd-choice-note">{note}</span>}
+    </label>
+  );
+}
+
 export function Studio({ stories }: { stories: DayStory[] }) {
   const [name, setName] = useState("");
   const [date, setDate] = useState("2026-04-11");
+  const [occasion, setOccasion] = useState(0);
   const [afterSunset, setAfterSunset] = useState(false);
   const [art, setArt] = useState(0);
   const [language, setLanguage] = useState(2);
   const [slug, setSlug] = useState("");
+  const [finish, setFinish] = useState(2);
   const [frame, setFrame] = useState(0);
+  const [gift, setGift] = useState(false);
+  const [note, setNote] = useState("");
+  const [bag, setBag] = useState<BagItem[]>([]);
+  const [closing, setClosing] = useState(false);
   const inside = useRef<HTMLDivElement>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(BAG_KEY) ?? "[]");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (Array.isArray(saved)) setBag(saved);
+    } catch {
+      // A private window may refuse storage. The bag still works on the page.
+    }
+  }, []);
+
+  function saveBag(next: BagItem[]) {
+    setBag(next);
+    try {
+      localStorage.setItem(BAG_KEY, JSON.stringify(next));
+    } catch {
+      // See above.
+    }
+  }
 
   function enter(sample?: Sample) {
     if (sample) {
       setName(sample.name);
       setDate(sample.date);
       setArt(sample.art);
+      setOccasion(sample.occasion);
       setAfterSunset(false);
+      setSlug("");
     }
-    inside.current?.scrollIntoView({ behavior: "smooth" });
+    inside.current?.scrollIntoView({ behavior: "instant" });
+  }
+
+  function openBag() {
+    setClosing(false);
+    drawer.current?.showModal();
   }
 
   const info = describe(date, afterSunset);
   const matches = info
     ? stories.filter((s) => s.month === info.month && s.day === info.day)
     : [];
-  const story = matches.find((s) => s.slug === slug) ?? matches[0];
-  const english = language !== 1;
-  const hebrew = language !== 0;
+  // Hard days are offered, never chosen for you.
+  const story =
+    slug === NO_STORY
+      ? undefined
+      : (matches.find((s) => s.slug === slug) ?? matches.find((s) => !s.heavy));
+  const chosen = FINISHES[finish] ?? FINISHES[2];
+  const total = bag.reduce(
+    (sum, item) => sum + (FINISHES[item.finish]?.price ?? 0),
+    0,
+  );
+
+  function add() {
+    saveBag([
+      ...bag,
+      {
+        id: Date.now(),
+        name: name || "Noa",
+        date: info?.english ?? "",
+        art,
+        finish,
+        frame,
+        note: gift ? note : "",
+      },
+    ]);
+    openBag();
+  }
 
   return (
     <>
-      <Storefront onEnter={enter} />
-      <div className="yd" ref={inside}>
-        <form className="yd-panel" onSubmit={(event) => event.preventDefault()}>
-          <p className="yd-brand">
-            Welcome in <span>early preview</span>
-          </p>
-          <h2>What’s your date?</h2>
-          <label>
-            Date
-            <input
-              type="date"
-              value={date}
-              min="1600-01-01"
-              onChange={(event) => setDate(event.target.value)}
-            />
-          </label>
-          <label className="yd-check">
-            <input
-              type="checkbox"
-              checked={afterSunset}
-              onChange={(event) => setAfterSunset(event.target.checked)}
-            />
-            After sunset
-          </label>
-          <label>
-            Name
-            <input
-              value={name}
-              maxLength={28}
-              placeholder="Noa"
-              onChange={(event) => setName(event.target.value)}
-            />
-          </label>
-          <fieldset>
-            <legend>Artwork</legend>
-            {ART.map((option, i) => (
-              <button
-                type="button"
-                key={option.key}
-                aria-pressed={art === i}
-                onClick={() => setArt(i)}
-              >
-                {option.name}
-              </button>
-            ))}
-          </fieldset>
-          {matches.length > 1 && (
-            <fieldset>
-              <legend>Story</legend>
-              {matches.map((option) => (
-                <button
-                  type="button"
-                  key={option.slug}
-                  aria-pressed={story?.slug === option.slug}
-                  onClick={() => setSlug(option.slug)}
-                >
-                  {option.title}
-                </button>
-              ))}
-            </fieldset>
-          )}
-          <fieldset>
-            <legend>Frame</legend>
-            {FRAMES.map((option, i) => (
-              <button
-                type="button"
-                key={option}
-                aria-pressed={frame === i}
-                onClick={() => setFrame(i)}
-              >
-                {option}
-              </button>
-            ))}
-          </fieldset>
-          <fieldset>
-            <legend>Language</legend>
-            {LANGUAGES.map((label, i) => (
-              <button
-                type="button"
-                key={label}
-                aria-pressed={language === i}
-                onClick={() => setLanguage(i)}
-              >
-                {label}
-              </button>
-            ))}
-          </fieldset>
-          {info && !story && (
-            <p role="status">
-              We are still writing the story for this day. Your print shows the
-              date and Torah portion.
-            </p>
-          )}
-          <button
-            type="button"
-            className="yd-go"
-            onClick={() => window.print()}
-          >
-            Print or save
-          </button>
-        </form>
+      <Storefront onEnter={enter} bagCount={bag.length} onBag={openBag} />
 
+      <div className="yd" ref={inside} id="make">
         <div className="yd-wall">
           <article
-            className={`yd-hung yd-hung--${frame}`}
-            aria-live="polite"
+            className={`yd-hung yd-hung--${chosen.framed ? FRAMES[frame]?.toLowerCase() : "paper"}`}
+            aria-label="Your print"
             onPointerMove={(event) => {
-              const box = event.currentTarget.getBoundingClientRect();
-              const x = (event.clientX - box.left) / box.width - 0.5;
-              const y = (event.clientY - box.top) / box.height - 0.5;
-              event.currentTarget.style.transform = `perspective(1400px) rotateY(${x * 7}deg) rotateX(${y * -5}deg)`;
+              if (event.pointerType !== "mouse") return;
+              const area = event.currentTarget.getBoundingClientRect();
+              const x = (event.clientX - area.left) / area.width - 0.5;
+              const y = (event.clientY - area.top) / area.height - 0.5;
+              event.currentTarget.style.transform = `perspective(1600px) rotateY(${x * 5}deg) rotateX(${y * -4}deg)`;
             }}
             onPointerLeave={(event) => {
               event.currentTarget.style.transform = "";
@@ -166,16 +179,289 @@ export function Studio({ stories }: { stories: DayStory[] }) {
             <Print
               art={art}
               name={name || "Noa"}
+              occasion={OCCASIONS[occasion]?.line}
               info={info}
-              english={english}
-              hebrew={hebrew}
+              english={language !== 1}
+              hebrew={language !== 0}
               story={
                 story && { year: story.year, text: story.text || story.title }
               }
             />
           </article>
+          <p className="yd-scale">Not shown to scale</p>
         </div>
+
+        <form className="yd-panel" onSubmit={(event) => event.preventDefault()}>
+          <header>
+            <h2>Make it theirs</h2>
+            <p className="yd-sub">It changes on the wall as you go.</p>
+          </header>
+
+          <fieldset>
+            <legend>The day</legend>
+            <div className="yd-row">
+              {OCCASIONS.map((option, i) => (
+                <Choice
+                  key={option.label}
+                  name="occasion"
+                  label={option.label}
+                  checked={occasion === i}
+                  onPick={() => setOccasion(i)}
+                />
+              ))}
+            </div>
+            <div className="yd-fields">
+              <label className="yd-field">
+                Name or names
+                <input
+                  value={name}
+                  maxLength={28}
+                  placeholder="Noa"
+                  autoComplete="off"
+                  onChange={(event) => setName(event.target.value)}
+                />
+              </label>
+              <label className="yd-field">
+                Date
+                <input
+                  type="date"
+                  value={date}
+                  min="1600-01-01"
+                  onChange={(event) => {
+                    setDate(event.target.value);
+                    setSlug("");
+                  }}
+                />
+              </label>
+            </div>
+            <label className="yd-check">
+              <input
+                type="checkbox"
+                checked={afterSunset}
+                onChange={(event) => setAfterSunset(event.target.checked)}
+              />
+              It was after sunset, so the next Hebrew day had begun
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>The art</legend>
+            <div className="yd-arts">
+              {ART.map((option, i) => (
+                <Choice
+                  key={option.key}
+                  name="art"
+                  label={option.name}
+                  checked={art === i}
+                  onPick={() => setArt(i)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={artSrc(option.key, 480)}
+                    alt=""
+                    width={480}
+                    height={600}
+                    loading="lazy"
+                  />
+                </Choice>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>The story from that day</legend>
+            {matches.length > 0 ? (
+              <div className="yd-stack">
+                {matches.map((option) => (
+                  <Choice
+                    key={option.slug}
+                    name="story"
+                    label={option.title}
+                    note={option.year ? String(option.year) : undefined}
+                    checked={story?.slug === option.slug}
+                    onPick={() => setSlug(option.slug)}
+                  />
+                ))}
+                <Choice
+                  name="story"
+                  label="Leave the story off"
+                  checked={!story}
+                  onPick={() => setSlug(NO_STORY)}
+                />
+              </div>
+            ) : (
+              <p role="status">
+                We are still writing the story for this day. The print shows the
+                date and the Torah portion.
+              </p>
+            )}
+          </fieldset>
+
+          <fieldset>
+            <legend>The words</legend>
+            <div className="yd-row">
+              {LANGUAGES.map((label, i) => (
+                <Choice
+                  key={label}
+                  name="language"
+                  label={label}
+                  checked={language === i}
+                  onPick={() => setLanguage(i)}
+                />
+              ))}
+            </div>
+            {language === 1 && story && (
+              <p>The stories are only in English for now.</p>
+            )}
+          </fieldset>
+
+          <fieldset>
+            <legend>How it arrives</legend>
+            <div className="yd-finishes">
+              {FINISHES.map((option, i) => (
+                <Choice
+                  key={option.label}
+                  name="finish"
+                  label={option.label}
+                  note={`${option.note} · $${option.price}`}
+                  checked={finish === i}
+                  onPick={() => setFinish(i)}
+                />
+              ))}
+            </div>
+            {chosen.framed && (
+              <div className="yd-row" role="group" aria-label="Frame">
+                {FRAMES.map((option, i) => (
+                  <Choice
+                    key={option}
+                    name="frame"
+                    label={option}
+                    checked={frame === i}
+                    onPick={() => setFrame(i)}
+                  />
+                ))}
+              </div>
+            )}
+          </fieldset>
+
+          <fieldset>
+            <legend>A gift?</legend>
+            <label className="yd-check">
+              <input
+                type="checkbox"
+                checked={gift}
+                onChange={(event) => setGift(event.target.checked)}
+              />
+              Yes, add a note from me
+            </label>
+            {gift && (
+              <label className="yd-field">
+                Your note
+                <textarea
+                  rows={3}
+                  maxLength={240}
+                  value={note}
+                  onChange={(event) => setNote(event.target.value)}
+                />
+              </label>
+            )}
+          </fieldset>
+
+          <div className="yd-buy">
+            <p>
+              <b>${chosen.price}</b>
+              <span>Sample price</span>
+            </p>
+            <button
+              type="button"
+              className="yd-cta"
+              disabled={!info}
+              onClick={add}
+            >
+              Add to bag
+            </button>
+          </div>
+        </form>
       </div>
+
+      <More
+        onMake={(piece) => {
+          setArt(piece);
+          inside.current?.scrollIntoView();
+        }}
+      />
+
+      <dialog
+        ref={drawer}
+        className="yd-bag"
+        aria-labelledby="bag-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className="yd-bag-in">
+          <header>
+            <h2 id="bag-title">Your bag</h2>
+            <button type="button" onClick={() => drawer.current?.close()}>
+              Close
+            </button>
+          </header>
+          {bag.length === 0 ? (
+            <p>Nothing here yet. Start with a name and a date.</p>
+          ) : (
+            <>
+              <ul>
+                {bag.map((item) => {
+                  const made = FINISHES[item.finish] ?? FINISHES[2];
+                  const work = ART[item.art as 0 | 1 | 2] ?? ART[0];
+                  return (
+                    <li key={item.id}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={artSrc(work.key, 480)} alt="" />
+                      <div>
+                        <b>{item.name}</b>
+                        <span>{item.date}</span>
+                        <span>
+                          {work.name}, {made.label.toLowerCase()}
+                          {made.framed &&
+                            ` in ${FRAMES[item.frame]?.toLowerCase()}`}
+                        </span>
+                        {item.note && <em>{item.note}</em>}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            saveBag(bag.filter((other) => other.id !== item.id))
+                          }
+                        >
+                          Remove
+                        </button>
+                      </div>
+                      <b>${made.price}</b>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="yd-total">
+                <span>Total before shipping</span>
+                <b>${total}</b>
+              </p>
+              <button
+                type="button"
+                className="yd-cta"
+                onClick={() => setClosing(true)}
+              >
+                Check out
+              </button>
+              {closing && (
+                <p role="status">
+                  Checkout opens when the shop does. This is a preview, so
+                  nothing has been ordered or charged.
+                </p>
+              )}
+            </>
+          )}
+        </div>
+      </dialog>
     </>
   );
 }
