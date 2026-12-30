@@ -275,3 +275,10 @@
     print-color-adjust: exact;
   }
 }
+
+.yd-panel h2 {
+  font-size: 34px;
+}
+.yd-hung {
+  flex: none;
+}
