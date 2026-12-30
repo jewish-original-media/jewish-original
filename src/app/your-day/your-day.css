@@ -282,3 +282,22 @@
 .yd-hung {
   flex: none;
 }
+.yd h2 {
+  line-height: 1.2;
+}
+@media screen and (min-width: 800px) {
+  .yd {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .yd-wall {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    padding-block: 12px;
+  }
+  .yd-hung {
+    max-width: min(500px, 52vh);
+  }
+}
