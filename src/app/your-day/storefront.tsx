@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { siteConfig } from "@/lib/site";
+
 import { type Light, LIGHTS } from "./light";
 
 export type Sample = {
@@ -182,8 +184,7 @@ export function Storefront({
       </div>
 
       <div className="sf-top">
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" className="yd-bagbtn sf-home">
+        <a href={siteConfig.url} className="yd-bagbtn sf-home">
           Jewish Original
         </a>
         <button type="button" className="yd-bagbtn" onClick={onBag}>
@@ -192,6 +193,7 @@ export function Storefront({
       </div>
 
       <div className="sf-foot">
+        <span className="sf-soon">Early preview. Not taking orders yet.</span>
         <p>
           Give them the day they were born, stood under the chuppah or read from
           the Torah.

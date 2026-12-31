@@ -4,7 +4,7 @@ import { TIMELINE_STORIES } from "@/content/timeline/preview";
 import type { HistoryEntrySummary } from "@/content/history/types";
 import { WRITING_AUTHOR, WRITING_PIECES } from "@/content/writing/pieces";
 import { formatHistoricalDate } from "@/lib/history/format-date";
-import { jewishTodayUrl, siteConfig } from "@/lib/site";
+import { jewishTodayUrl, siteConfig, yourDayUrl } from "@/lib/site";
 
 import { Button } from "./button";
 import { HeroScene } from "./hero-scene";
@@ -138,6 +138,37 @@ export function HomeView({
                   sizes="(max-width: 820px) 100vw, 55vw"
                   src="/art/jewish-today.webp"
                   style={{ objectPosition: "50% 80%" }}
+                />
+              </div>
+            </div>
+          </article>
+
+          <article className="j-stone j-stone--full j-stone--night">
+            <div className="j-stone__face">
+              <div className="j-stone__text">
+                <div>
+                  <h3 className="j-h3">Your Jewish Day</h3>
+                  <p className="j-copy">
+                    The day they were born, stood under the chuppah or read from
+                    the Torah, made into a print with its Hebrew date, its Torah
+                    portion and a story from our history. Step into our little
+                    gallery in Jerusalem and make one.
+                  </p>
+                  <p className="j-small">
+                    New. Early preview, not taking orders yet.
+                  </p>
+                </div>
+                <Button gold href={yourDayUrl}>
+                  Visit the shop
+                </Button>
+              </div>
+              <div className="j-stone__art">
+                <Image
+                  alt="A gallery window in a Jerusalem market lane at dusk, with three framed prints"
+                  className="j-cover"
+                  fill
+                  sizes="(max-width: 820px) 100vw, 55vw"
+                  src="/art/day/shop-dusk-wide.webp"
                 />
               </div>
             </div>

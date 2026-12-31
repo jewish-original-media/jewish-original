@@ -8,7 +8,7 @@ import "./your-day.css";
 
 export const revalidate = 300;
 
-// Early experiment: kept out of search and not linked from the site.
+// Early preview: linked from the site, but kept out of search for now.
 export const metadata: Metadata = {
   title: "Your Jewish Day (preview)",
   robots: { index: false, follow: false },

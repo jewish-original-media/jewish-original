@@ -34,6 +34,8 @@ const FINISHES = [
 ] as const;
 
 const FRAMES = ["Oak", "Black", "Brass"];
+// Sample price for adding the day to our archive.
+const KEEP_PRICE = 18;
 const NO_STORY = "none";
 
 type BagItem = {
@@ -44,6 +46,7 @@ type BagItem = {
   finish: number;
   frame: number;
   note: string;
+  keep?: boolean;
 };
 
 const BAG_KEY = "your-jewish-day-bag";
@@ -85,6 +88,7 @@ export function Studio({ stories }: { stories: DayStory[] }) {
   const [frame, setFrame] = useState(0);
   const [gift, setGift] = useState(false);
   const [note, setNote] = useState("");
+  const [keep, setKeep] = useState(false);
   const [bag, setBag] = useState<BagItem[]>([]);
   const [closing, setClosing] = useState(false);
   const [light, setLight] = useState<Light | null>(null);
@@ -155,7 +159,8 @@ export function Studio({ stories }: { stories: DayStory[] }) {
       : (matches.find((s) => s.slug === slug) ?? matches.find((s) => !s.heavy));
   const chosen = FINISHES[finish] ?? FINISHES[2];
   const total = bag.reduce(
-    (sum, item) => sum + (FINISHES[item.finish]?.price ?? 0),
+    (sum, item) =>
+      sum + (FINISHES[item.finish]?.price ?? 0) + (item.keep ? KEEP_PRICE : 0),
     0,
   );
 
@@ -182,6 +187,7 @@ export function Studio({ stories }: { stories: DayStory[] }) {
         finish,
         frame,
         note: gift ? note : "",
+        keep,
       },
     ]);
     openBag();
@@ -403,9 +409,27 @@ export function Studio({ stories }: { stories: DayStory[] }) {
             )}
           </fieldset>
 
+          <fieldset>
+            <legend>Keep it in our story</legend>
+            <label className="yd-check">
+              <input
+                type="checkbox"
+                checked={keep}
+                onChange={(event) => setKeep(event.target.checked)}
+              />
+              Add this day to the Jewish Original archive, ${KEEP_PRICE}
+            </label>
+            <p>
+              Each year on its Hebrew date, it could appear on Jewish Today and
+              beside our history stories. First names and the occasion only,
+              checked by our team first. For a child, a parent or guardian adds
+              it. We are still building this, so nothing is published yet.
+            </p>
+          </fieldset>
+
           <div className="yd-buy">
             <p>
-              <b>${chosen.price}</b>
+              <b>${chosen.price + (keep ? KEEP_PRICE : 0)}</b>
               <span>Sample price</span>
             </p>
             <button
@@ -474,6 +498,7 @@ export function Studio({ stories }: { stories: DayStory[] }) {
                           {made.framed &&
                             ` in ${FRAMES[item.frame]?.toLowerCase()}`}
                         </span>
+                        {item.keep && <span>With a place in our archive</span>}
                         {item.note && <em>{item.note}</em>}
                         <button
                           type="button"
@@ -484,7 +509,7 @@ export function Studio({ stories }: { stories: DayStory[] }) {
                           Remove
                         </button>
                       </div>
-                      <b>${made.price}</b>
+                      <b>${made.price + (item.keep ? KEEP_PRICE : 0)}</b>
                     </li>
                   );
                 })}

@@ -6,6 +6,20 @@ import removedHistorySlugs from "./scripts/history/data/removed-slugs.json";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // yourday.jewishoriginal.com is this same site, opening on the shop.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host", value: "yourday.jewishoriginal.com" }],
+          destination: "/your-day",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       // The Sanity editor is hosted by Sanity, not by this site.
@@ -42,6 +56,11 @@ const nextConfig: NextConfig = {
       {
         source: "/today",
         destination: "https://today.jewishoriginal.com",
+        permanent: false,
+      },
+      {
+        source: "/day",
+        destination: "https://yourday.jewishoriginal.com",
         permanent: false,
       },
       // The Timeline is its own site.
