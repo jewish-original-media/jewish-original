@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { type Light, LIGHTS } from "./light";
+
 export type Sample = {
   name: string;
   date: string;
@@ -19,18 +21,18 @@ type Spot = {
 const SPOTS: Spot[] = [
   {
     sample: { name: "Noa", date: "2026-04-11", art: 0, occasion: 0 },
-    wide: [29, 44.5, 38, 67.5],
-    tall: [15.3, 53, 34, 68.5],
+    wide: [30.6, 46.6, 38.6, 67.4],
+    tall: [16.8, 53, 33.8, 68],
   },
   {
     sample: { name: "Maya", date: "2027-01-03", art: 1, occasion: 0 },
-    wide: [40.5, 40, 52.4, 70.5],
-    tall: [36, 48.3, 64, 71.8],
+    wide: [41.6, 41.6, 52.4, 70.4],
+    tall: [36.6, 48.4, 63.4, 71.2],
   },
   {
     sample: { name: "Talia & Ari", date: "2028-05-14", art: 2, occasion: 3 },
-    wide: [55, 44.5, 64, 67.5],
-    tall: [66, 53, 84.5, 68.5],
+    wide: [55.4, 46.6, 63.3, 67.4],
+    tall: [66.2, 53, 83.2, 68],
   },
 ];
 
@@ -41,18 +43,31 @@ const box = ([l, t, r, b]: Spot["wide"]) => ({
   height: `${b - t}%`,
 });
 
+const SCENES: Record<Light, { alt: string; next: string }> = {
+  morning: { alt: "early morning sun", next: "See it at midday" },
+  day: { alt: "bright midday sun", next: "See it at dusk" },
+  dusk: { alt: "violet dusk, with the lamps lit", next: "See it at night" },
+  night: { alt: "night, lit by lanterns", next: "See it in the morning" },
+};
+
 export function Storefront({
+  light,
+  onLight,
   onEnter,
   bagCount,
   onBag,
 }: {
+  light: Light | null;
+  onLight: (light: Light) => void;
   onEnter: (sample?: Sample) => void;
   bagCount: number;
   onBag: () => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [shape, setShape] = useState<"wide" | "tall" | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const film = shape && light ? `${light}-${shape}` : null;
+  const lit = LIGHTS.filter((option) => option === light);
   const [toward, setToward] = useState<string | null>(null);
 
   useEffect(() => {
@@ -72,14 +87,14 @@ export function Storefront({
   // Rest the footage when the window is out of sight.
   useEffect(() => {
     const el = video.current;
-    if (!el || !shape) return;
+    if (!el || !film) return;
     const watcher = new IntersectionObserver(([entry]) => {
       if (entry?.isIntersecting) void el.play().catch(() => {});
       else el.pause();
     });
     watcher.observe(el);
     return () => watcher.disconnect();
-  }, [shape]);
+  }, [film]);
 
   function walkIn(origin: string, sample?: Sample) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -97,6 +112,7 @@ export function Storefront({
     <section
       className={toward ? "sf sf--in" : "sf"}
       aria-labelledby="shop-title"
+      data-light={light ?? undefined}
     >
       <h1 id="shop-title" className="yd-sr">
         Your Jewish Day, by Jewish Original
@@ -105,32 +121,36 @@ export function Storefront({
         className="sf-stage"
         style={toward ? { transformOrigin: toward } : undefined}
       >
-        <picture>
-          <source
-            media="(max-aspect-ratio: 4/5)"
-            srcSet="/art/day/shop-tall.webp"
-          />
-          {}
-          <img
-            src="/art/day/shop-wide.webp"
-            alt="A navy New York shopfront on a snowy evening. Three framed prints hang in the lit window beside candles and pomegranates."
-            className="sf-shot"
-            fetchPriority="high"
-          />
-        </picture>
-        {shape && (
+        {lit.map((option) => (
+          <picture key={option}>
+            <source
+              media="(max-aspect-ratio: 4/5)"
+              srcSet={`/art/day/shop-${option}-tall.webp`}
+            />
+            {}
+            <img
+              src={`/art/day/shop-${option}-wide.webp`}
+              alt={`A gallery in a Jerusalem market lane, in ${SCENES[option].alt}. Three framed prints hang in an arched window between a spice stall and a wall of bougainvillea.`}
+              className="sf-shot sf-still"
+              fetchPriority="high"
+            />
+          </picture>
+        ))}
+        {film && (
           <video
-            key={shape}
+            key={film}
             ref={video}
-            className={playing ? "sf-shot sf-film is-on" : "sf-shot sf-film"}
-            src={`/art/day/shop-${shape}.mp4`}
+            className={
+              playing === film ? "sf-shot sf-film is-on" : "sf-shot sf-film"
+            }
+            src={`/art/day/shop-${film}.mp4`}
             muted
             loop
             playsInline
             autoPlay
             preload="auto"
             aria-hidden="true"
-            onPlaying={() => setPlaying(true)}
+            onPlaying={() => setPlaying(film)}
           />
         )}
         {SPOTS.map(({ sample, wide, tall }) =>
@@ -154,7 +174,7 @@ export function Storefront({
         <button
           type="button"
           className="sf-spot sf-spot--wide sf-spot--door"
-          style={box([71, 40, 81.2, 84])}
+          style={box([70.6, 27, 81.2, 84])}
           onClick={() => walkIn("76% 55%")}
         >
           <span>Come in</span>
@@ -163,7 +183,7 @@ export function Storefront({
 
       <div className="sf-top">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" className="sf-home">
+        <a href="/" className="yd-bagbtn sf-home">
           Jewish Original
         </a>
         <button type="button" className="yd-bagbtn" onClick={onBag}>
@@ -183,6 +203,17 @@ export function Storefront({
         >
           Come in
         </button>
+        {light && (
+          <button
+            type="button"
+            className="sf-light"
+            onClick={() =>
+              onLight(LIGHTS[(LIGHTS.indexOf(light) + 1) % 4] ?? "morning")
+            }
+          >
+            {SCENES[light].next}
+          </button>
+        )}
       </div>
     </section>
   );

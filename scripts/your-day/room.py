@@ -32,6 +32,8 @@ x=.80
 for k,(w,h,m) in enumerate([(.30,.035,navyp if 0 else M('n','#2e3460',.6)),(.27,.03,M('g','#c98a43',.55)),(.25,.028,M('s2','#e4dccb',.6))]):
     B(.95-w/2+k*.01,.95+w/2+k*.01,-.34,-.14,.84+sum([.035,.03,.028][:k]),.84+sum([.035,.03,.028][:k+1])-.001,m,.003)
 src2=src[src.index('def candle('):src.index('CAND=')];exec(src2)
+NIGHT='night' in OUT
+if NIGHT:base=False;group='candle'
 candle(1.26,-.25,.17);candle(1.40,-.19,.125)
 exec(src[src.index('def pome('):src.index('PX=0')])
 for p in((.90,-.26,.933,.05,.3),(1.0,-.22,.933,.046,-.5)):pome(*p)
@@ -39,10 +41,13 @@ for p in((.90,-.26,.933,.05,.3),(1.0,-.22,.933,.046,-.5)):pome(*p)
 mb=M('mb','#000000',1)
 for i in range(4):B(-3.6,-3.58,-3.9+i*.62,-3.84+i*.62,0,5,mb,0)
 for z in(1.0,1.9,2.8,3.7):B(-3.6,-3.58,-4.2,-1.8,z,z+.05,mb,0)
-sun=bpy.data.lights.new('s','SUN');sun.energy=3.6;sun.angle=.022;sun.color=lin('#ffdca8')[:3];so=link(bpy.data.objects.new('s',sun));so.rotation_euler=V((1,.92,-.42)).to_track_quat('-Z','Y').to_euler()
+sun=bpy.data.lights.new('s','SUN');sun.energy=.42 if NIGHT else 3.6;sun.angle=.022;sun.color=lin('#8fb0ff' if NIGHT else '#ffdca8')[:3];so=link(bpy.data.objects.new('s',sun));so.rotation_euler=V((1,.92,-.42)).to_track_quat('-Z','Y').to_euler()
 B(-3.61,-3.59,-9,-3.9,0,6,mb,0);B(-3.61,-3.59,-1.9,.2,0,6,mb,0);B(-3.61,-3.59,-4.2,-1.8,3.75,6,mb,0);B(-3.61,-3.59,-4.2,-1.8,0,1.0,mb,0)
-area((-1.5,-4.5,3.2),(0,0,1.6),95,4,2.5,'#cfe0ff');area((3,-4,2.4),(0,0,1.4),26,3,2,'#ffe6c4')
-w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[0].default_value=lin('#cdd9ee');bg.inputs[1].default_value=.28
+area((-1.5,-4.5,3.2),(0,0,1.6),5 if NIGHT else 95,4,2.5,'#cfe0ff');area((3,-4,2.4),(0,0,1.4),4 if NIGHT else 26,3,2,'#ffe6c4')
+w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[0].default_value=lin('#cdd9ee');bg.inputs[1].default_value=.02 if NIGHT else .28
+if NIGHT:
+    spot((0,-.95,2.95),(0,0,1.75),95,62,'#ffcf96',.05,.9)
+    area((-3.4,-1.6,1.9),(0,0,1.2),34,.5,.5,'#ffb870')
 cam=bpy.data.cameras.new('c');co=link(bpy.data.objects.new('c',cam));S.camera=co;cam.sensor_width=36;cam.sensor_fit='HORIZONTAL';cam.lens=50
 co.location=(0,-4.9,1.55);co.rotation_euler=(math.pi/2,0,0);cam.shift_y=.04
 r=S.render;r.resolution_x=W0;r.resolution_y=int(W0*.8);C=S.cycles;r.engine='CYCLES';C.samples=SPP;C.use_adaptive_sampling=True;C.adaptive_threshold=.02;C.use_denoising=True;C.denoiser='OPENIMAGEDENOISE';C.max_bounces=6

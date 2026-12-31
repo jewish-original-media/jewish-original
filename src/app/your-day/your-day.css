@@ -89,7 +89,7 @@ html:has(.yd) {
   height: 100svh;
   min-height: 520px;
   overflow: hidden;
-  background: #141830;
+  background: #cdb794;
 }
 .sf-stage {
   position: absolute;
@@ -290,16 +290,6 @@ html:has(.yd) {
 }
 .yd-hung--paper::after {
   box-shadow: none;
-}
-.yd-scale {
-  position: absolute;
-  right: 14px;
-  bottom: 10px;
-  font-size: 13px;
-  color: var(--yd-ink);
-  background: rgba(255, 250, 240, 0.8);
-  padding: 2px 8px !important;
-  border-radius: 3px;
 }
 .yd-panel {
   padding: clamp(24px, 3vw, 44px) clamp(20px, 2.6vw, 40px) 0;
@@ -768,4 +758,106 @@ html:has(.yd) {
 }
 .mo-art {
   overflow: hidden;
+}
+
+/* Time of day */
+.sf-still {
+  animation: sf-dawn 0.9s ease both;
+}
+@keyframes sf-dawn {
+  from {
+    opacity: 0;
+  }
+}
+.sf[data-light="dusk"],
+.sf[data-light="night"] {
+  background: #3a2a2c;
+}
+.sf--in {
+  background: #f0d9b0 !important;
+}
+.sf a.sf-home {
+  background: rgba(20, 24, 48, 0.72);
+  text-decoration: none;
+  text-shadow: none;
+  padding: 8px 16px;
+  margin-right: auto;
+}
+.sf-top {
+  gap: 10px;
+}
+.sf:is([data-light="morning"], [data-light="day"]) .sf-foot {
+  color: var(--yd-ink);
+  background: linear-gradient(transparent, rgba(255, 246, 228, 0.93) 58%);
+}
+.yd-wall[data-light="dusk"],
+.yd-wall[data-light="night"] {
+  background-image: url("/art/day/room-night.webp");
+}
+.yd-wall:is([data-light="dusk"], [data-light="night"]) .yd-hung {
+  filter: brightness(0.94) sepia(0.07);
+}
+.yd-closer {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  font:
+    16px var(--font-jost),
+    sans-serif;
+  color: var(--yd-ink);
+  background: rgba(255, 250, 240, 0.9);
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 16px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.yd-close {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: none;
+  max-height: none;
+}
+.yd-close[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.yd-close::backdrop {
+  background: rgba(20, 24, 48, 0.82);
+}
+.yd-close-in {
+  width: min(94vw, calc((100dvh - 96px) * 2 / 3));
+  aspect-ratio: 2 / 3;
+  cursor: zoom-out;
+}
+@media (max-width: 520px) {
+  .sf-top .yd-bagbtn {
+    font-size: 15px;
+    padding: 8px 11px;
+  }
+  .sf .sf-foot p {
+    font-size: 16px;
+  }
+}
+
+.sf .sf-light {
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 16px;
+  padding: 12px 0;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+@media (max-aspect-ratio: 4/5) {
+  .sf-foot {
+    gap: 10px;
+    padding-bottom: 12px;
+  }
 }

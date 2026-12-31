@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 // Days of remembrance should not be the first suggestion on a celebration print.
 const HEAVY =
-  /holocaust|shoah|nazi|massacre|pogrom|murder|killed|attack|bomb|expel|expuls|death|dies|war\b|concentration camp|ghetto/i;
+  /holocaust|shoah|nazi|massacre|pogrom|murder|kill|attack|bomb|expel|expuls|death|dies\b|\bwar\b|camp\b|ghetto|arrest|round-?up|deport|riot|execut|hang(ed|ing)|terror|hijack|destr(oy|uct)|burn|libel|victim|hostage|crash|assassin/i;
 
 export default async function YourDayPage() {
   const entries = await getHistoryIndex(false).catch(() => []);

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { type Light, lightAt, LIGHTS, momentOf } from "./light";
 import { More } from "./more";
 import { ART, artSrc, describe, LANGUAGES, Print } from "./print";
 import { Storefront, type Sample } from "./storefront";
@@ -86,8 +87,26 @@ export function Studio({ stories }: { stories: DayStory[] }) {
   const [note, setNote] = useState("");
   const [bag, setBag] = useState<BagItem[]>([]);
   const [closing, setClosing] = useState(false);
+  const [light, setLight] = useState<Light | null>(null);
+  const chosenLight = useRef(false);
   const inside = useRef<HTMLDivElement>(null);
   const drawer = useRef<HTMLDialogElement>(null);
+  const closer = useRef<HTMLDialogElement>(null);
+
+  // The shop keeps the visitor's own hours. ?light=dusk shows a set one.
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("light");
+    const fixed = LIGHTS.find((option) => option === asked);
+    if (fixed) chosenLight.current = true;
+    const read = () => {
+      if (!chosenLight.current) setLight(lightAt(momentOf(new Date())));
+    };
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (fixed) setLight(fixed);
+    read();
+    const timer = setInterval(read, 5 * 60 * 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     try {
@@ -140,6 +159,18 @@ export function Studio({ stories }: { stories: DayStory[] }) {
     0,
   );
 
+  const print = (
+    <Print
+      art={art}
+      name={name || "Noa"}
+      occasion={OCCASIONS[occasion]?.line}
+      info={info}
+      english={language !== 1}
+      hebrew={language !== 0}
+      story={story && { year: story.year, text: story.text || story.title }}
+    />
+  );
+
   function add() {
     saveBag([
       ...bag,
@@ -158,10 +189,19 @@ export function Studio({ stories }: { stories: DayStory[] }) {
 
   return (
     <>
-      <Storefront onEnter={enter} bagCount={bag.length} onBag={openBag} />
+      <Storefront
+        light={light}
+        onLight={(next) => {
+          chosenLight.current = true;
+          setLight(next);
+        }}
+        onEnter={enter}
+        bagCount={bag.length}
+        onBag={openBag}
+      />
 
       <div className="yd" ref={inside} id="make">
-        <div className="yd-wall">
+        <div className="yd-wall" data-light={light ?? undefined}>
           <article
             className={`yd-hung yd-hung--${chosen.framed ? FRAMES[frame]?.toLowerCase() : "paper"}`}
             aria-label="Your print"
@@ -176,19 +216,15 @@ export function Studio({ stories }: { stories: DayStory[] }) {
               event.currentTarget.style.transform = "";
             }}
           >
-            <Print
-              art={art}
-              name={name || "Noa"}
-              occasion={OCCASIONS[occasion]?.line}
-              info={info}
-              english={language !== 1}
-              hebrew={language !== 0}
-              story={
-                story && { year: story.year, text: story.text || story.title }
-              }
-            />
+            {print}
           </article>
-          <p className="yd-scale">Not shown to scale</p>
+          <button
+            type="button"
+            className="yd-closer"
+            onClick={() => closer.current?.showModal()}
+          >
+            Look closer
+          </button>
         </div>
 
         <form className="yd-panel" onSubmit={(event) => event.preventDefault()}>
@@ -390,6 +426,18 @@ export function Studio({ stories }: { stories: DayStory[] }) {
           inside.current?.scrollIntoView();
         }}
       />
+
+      <dialog
+        ref={closer}
+        className="yd-close"
+        aria-label="Your print, up close"
+        onClick={() => closer.current?.close()}
+      >
+        <div className="yd-close-in">{print}</div>
+        <button type="button" className="yd-cta">
+          Back to the wall
+        </button>
+      </dialog>
 
       <dialog
         ref={drawer}
