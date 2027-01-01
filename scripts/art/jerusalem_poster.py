@@ -64,7 +64,53 @@ P(R(0,0,W,H),'#f6ecd9'); n=44
 for i in range(0,n,2):
     t0,t1=2*math.pi*i/n,2*math.pi*(i+1)/n; w=.012
     P(f'M{sx},{sy}L{sx+2400*math.cos(t0+w):.0f},{sy+2400*math.sin(t0+w):.0f}L{sx+2400*math.cos(t1-w):.0f},{sy+2400*math.sin(t1-w):.0f}Z','#d9e3f0')
+# ---- every blue ray carries a pattern from one Jewish community, all of them meeting in Jerusalem
+RB='#d9e3f0'
+def at(x,y,a,s): open_(f'transform="translate({x:.1f},{y:.1f}) rotate({a:.1f}) scale({s:.3f})"')
+def poly(pts): return 'M'+'L'.join(f'{x:.1f},{y:.1f}' for x,y in pts)+'Z'
+def sq(r,o): return poly([(r*math.cos(math.radians(o+90*k)),r*math.sin(math.radians(o+90*k))) for k in range(4)])
+# all motifs sit in a box of about -50..50, top of the motif pointing away from the city
+def m_star(a,b):    # Morocco, star tilework
+    P(sq(46,0),a);P(sq(46,45),a);P(sq(27,0),b);P(sq(27,45),b);P(circ(0,0,10),a)
+def m_tulip(a,b):   # Poland, paper-cut tulip
+    L('M0,48V-4',a,6);P('M0,40C-26,38 -42,20 -44,2C-22,4 -6,18 0,40Z',a);P('M0,40C26,38 42,20 44,2C22,4 6,18 0,40Z',a)
+    P('M0,4C-26,0 -28,-26 -22,-48L-9,-30L0,-50L9,-30L22,-48C28,-26 26,0 0,4Z',b);P(circ(0,-16,6),a)
+def m_basket(a,b):  # Ethiopia, coiled baskets
+    for k,c in((34,a),(12,b),(-10,a),(-32,b)): L(f'M-46,{k+10}L-23,{k-10}L0,{k+10}L23,{k-10}L46,{k+10}',c,9,'butt')
+def m_pom(a,b):     # Bukhara, pomegranate
+    P('M0,-22C28,-26 44,-8 42,14C40,36 20,46 0,46C-20,46 -40,36 -42,14C-44,-8 -28,-26 0,-22Z',a);P('M-15,-50L-7,-40L0,-52L7,-40L15,-50L9,-20H-9Z',a);P(circ(0,13,23),b)
+    for x,y in((0,2),(-10,12),(10,12),(0,23)): P(circ(x,y,4.6),a)
+def m_lotus(a,b):   # Cochin, lotus
+    for r in(-62,62,-34,34): at(0,34,r,1);P('M0,4C-15,-20 -13,-48 0,-70C13,-48 15,-20 0,4Z',a if abs(r)>40 else b);close()
+    P('M0,38C-17,10 -15,-22 0,-48C15,-22 17,10 0,38Z',a)
+def m_filigree(a,b):# Yemen, silver filigree
+    L(circ(0,0,40),a,4);L(circ(0,0,22),b,5);P(circ(0,0,9),a)
+    for k in range(12): t=k*math.pi/6;P(circ(31*math.cos(t),31*math.sin(t),4.6),b if k%2 else a)
+def m_boteh(a,b):   # Persia, boteh
+    P('M6,48C-32,48 -42,16 -24,-6C-10,-24 12,-26 10,-50C40,-30 48,48 6,48Z',a);P('M4,34C-18,34 -22,14 -10,2C0,-8 14,-12 18,-22C30,0 26,34 4,34Z',b);P(circ(4,18,6),a)
+def m_deco(a,b):    # New York, deco fan
+    for r,c in((48,a),(36,b),(24,a),(12,b)): P(f'M{-r},30A{r},{r*1.5:.0f} 0 0 1 {r},30Z',c)
+    L('M-48,42H48',a,6)
+def m_carn(a,b):    # Istanbul, carnation
+    L('M0,50V4',a,5)
+    for r in(-64,-32,0,32,64): at(0,10,r,1);P('M0,2L-15,-42L-8,-52L-2,-44L2,-44L8,-52L15,-42Z',a if r%64==0 else b);close()
+    P(circ(0,8,9),a)
+def m_bird(a,b):    # Lithuania, paper-cut bird
+    P('M-46,-20C-30,-18 -22,-2 -4,-4C4,-26 24,-34 36,-22L50,-17L37,-11C36,14 14,32 -10,26C-28,22 -38,4 -46,-20Z',a);P('M-12,2C4,-2 14,2 18,10C8,20 -6,18 -12,2Z',b);P(circ(28,-18,3.6),b)
+    L('M-4,27v16M8,24v18',a,4)
+MOT=[m_star,m_tulip,m_basket,m_pom,m_lotus,m_filigree,m_boteh,m_deco,m_carn,m_bird]
+for i,m_ in((22,6),(24,5),(26,3),(28,1),(30,0),(32,4),(34,8),(36,7),(38,9),(40,2),(42,0)):
+    ang=math.degrees(2*math.pi*(i+.5)/n); quiet=i<28; r_=575
+    while r_<1700:
+        wd=2*r_*math.tan(math.pi/n); x_=sx+r_*math.cos(math.radians(ang)); y_=sy+r_*math.sin(math.radians(ang))
+        if -90<x_<W+90 and -90<y_<H:
+            at(x_,y_,ang+90,wd*.0066)
+            if quiet: MOT[m_](mix(RB,CL,.42),mix(RB,PA,.55))
+            else: MOT[m_](mix(RB,C,.62),(mix(G,RB,.12),PA,mix(G,RB,.12))[(i//2)%3])
+            close()
+        r_+=wd*.84
 TP(R(0,0,W,H),sh=('l',0,0,0,1,[(0,-.10),(.35,0),(.8,.14)]))
+SKY=len(B)
 # sun rings, each airbrushed
 prev=None
 for r,c,t in((530,CL,-.30),(484,PA,-.12),(440,GL,-.34),(396,PA,-.12),(354,RU,-.34),(328,G,0)):
@@ -73,7 +119,7 @@ for rr,wd in((530,26),(440,24),(354,14)): TL(circ(sx,sy,rr-wd),wd*.9,-.13)
 TP(circ(sx,sy,328),sh=('r',.5,.42,.62,[(0,.36),(.45,.10),(.8,-.10),(1,-.42)]))
 for k in range(60): # fine engraved rays in the sun
     a_=math.pi+math.pi*(k+.5)/60; r0=232+ (k%2)*22; L(f'M{sx+r0*math.cos(a_):.1f},{sy+r0*math.sin(a_):.1f}L{sx+(306)*math.cos(a_):.1f},{sy+(306)*math.sin(a_):.1f}',mix(G,RU,.38),2.1)
-for x,y,r in((1010,86,13),(745,150,9),(1560,60,12),(1800,140,15),(890,56,7),(1240,40,8),(560,64,8),(1690,44,7),(300,56,10),(1955,56,8),(130,120,7)): star(x,y,r,N if r>9 else G)
+for x,y,r in((1010,86,13),(1560,60,12),(1888,168,14),(944,26,7),(1240,40,8),(480,92,8),(1690,44,7),(300,56,10),(1965,40,8),(184,52,7)): star(x,y,r,N if r>9 else G)
 # swifts, which nest in the city's old stones each spring
 def swift(x,y,s,a):
     open_(f'transform="translate({x},{y}) rotate({a}) scale({s})"')
@@ -91,7 +137,74 @@ def olive(x,y,s,far=False):
     L(f'M{x},{y}C{x-3*s:.1f},{y-9*s:.1f} {x+5*s:.1f},{y-14*s:.1f} {x},{y-24*s:.1f}M{x+1*s:.1f},{y-13*s:.1f}L{x+9*s:.1f},{y-24*s:.1f}',mix(N,RU,.35) if not far else mix(N,C,.5),3.4*s)
     for dx,dy,r in((-13,-26,11),(12,-27,12),(0,-36,14),(-7,-22,9),(8,-20,8)): P(circ(x+dx*s,y+dy*s,r*s,r*.8*s),c1,('r',.62,.3,.75,[(0,.42),(.5,0),(1,-.32)]))
     for dx,dy,r in((-10,-31,5),(13,-32,5.5),(2,-41,7),(5,-26,4)): P(circ(x+dx*s,y+dy*s,r*s,r*.62*s),c2)
-for x,y,s in((70,926,1),(128,900,.82),(196,884,.9),(262,872,.72),(340,868,.86),(430,872,.76),(505,880,.94),(585,886,.8),(655,892,.92),(235,918,.95),(395,908,.9),(555,922,1),(310,950,1.05),(150,958,1.1),(470,950,1.1)): olive(x,y,s,True)
+RN=random.Random(5)
+SH=('l',0,0,1,0,[(0,-.36),(.45,0),(1,.16)])
+def door(cx,y,w,h,c=N,f=PA): P(arch(cx,y-h-3,w+6,h+3),f);P(arch(cx,y-h,w,h),c)
+def horseshoe(cx,y,w,h,c):
+    r=w*.58; P(f'M{cx-w/2:.1f},{y}V{y-h+r*1.5:.1f}A{r:.1f},{r:.1f} 0 1 1 {cx+w/2:.1f},{y-h+r*1.5:.1f}V{y}Z',c)
+def cochin(x,y): # Paradesi, Cochin: white clock tower, tiled roofs, palms
+    palm(x-34,y,92);palm(x+62,y+2,78)
+    P(R(x+14,y-52,58,52),LT0,[SH,VD]);P(f'M{x+8},{y-50}L{x+20},{y-74}H{x+66}L{x+78},{y-50}Z',RU,[SH])
+    for k in range(6): TL(f'M{x+14+k*11},{y-51}L{x+21+k*8.6:.1f},{y-73}',1.6,-.4)
+    for k in(30,54): door(x+k,y-14,10,20)
+    P(R(x-20,y-96,36,96),LT0,[SH,VD]);P(R(x-23,y-66,42,5),C);P(f'M{x-26},{y-96}L{x-2},{y-124}L{x+22},{y-96}Z',RU,[SH]);L(f'M{x-2},{y-124}v-9',N,2.4);P(circ(x-2,y-134,3),G)
+    P(circ(x-2,y-81,10.5),N);P(circ(x-2,y-81,8),PA);L(f'M{x-2},{y-87}V{y-81}H{x+3}',N,1.9);door(x-2,y,15,30,C)
+def gondar(x,y): # Gondar: round house of prayer with a thatched roof
+    for xx,yy,q_ in((x+56,y+2,.62),(x,y,1)):
+        P(R(xx-34*q_,yy-38*q_,68*q_,38*q_),'#e6b98a',[SH]);door(xx,yy,15*q_,29*q_,'#7b3a20','#f3dcb8')
+        for k in(-24,24): P(circ(xx+k*q_,yy-20*q_,4*q_),N)
+        P(f'M{xx-50*q_:.1f},{yy-33*q_:.1f}Q{xx-20*q_:.1f},{yy-58*q_:.1f} {xx},{yy-96*q_:.1f}Q{xx+20*q_:.1f},{yy-58*q_:.1f} {xx+50*q_:.1f},{yy-33*q_:.1f}Q{xx},{yy-22*q_:.1f} {xx-50*q_:.1f},{yy-33*q_:.1f}Z',mix(G,RU,.25),[SH,VD])
+        for k in range(-5,6): TL(f'M{xx},{yy-92*q_:.1f}Q{xx+k*4*q_:.1f},{yy-58*q_:.1f} {xx+k*9*q_:.1f},{yy-31*q_:.1f}',1.5,-.42)
+        L(f'M{xx},{yy-95*q_:.1f}v{-9*q_:.1f}',N,2.2)
+        if q_==1: star(xx,yy-112,8,N)
+def fez(x,y): # Fez: horseshoe gate with star tiles and a balcony house
+    P(R(x+40,y-96,46,96),'#f1dfc2',[SH,VD]);P(R(x+37,y-101,52,7),PA)
+    P(R(x+45,y-62,36,24),O,[SH]);L(f'M{x+45},{y-50}h36',PA,1.5)
+    for k in range(7): L(f'M{x+47+k*5.3:.1f},{y-50}v11',PA,1.3)
+    for k in(54,72): door(x+k,y-70,9,17)
+    door(x+63,y,14,26,C)
+    P(R(x-40,y-112,80,112),LT0,[SH,VD])
+    for k in range(6): P(f'M{x-40+k*13.8:.1f},{y-111}v-6h4v-5h3.5v5h4v6Z',LT0)
+    P(R(x-33,y-103,66,13),C)
+    for k in range(5): at(x-26+k*13,y-96.5,0,.12);P(sq(46,0),PA);P(sq(46,45),PA);close()
+    P(R(x-28,y-84,56,84),C,[VD]);horseshoe(x,y,42,76,PA);horseshoe(x,y,33,68,RU);horseshoe(x,y,26,61,N)
+def venice(x,y): # Venice: the tall Ghetto houses, five arched windows of a synagogue on top
+    for xx,w,h,c,rows in((x-48,40,126,'#d98e63',4),(x-7,58,150,'#eec79a',4),(x+52,34,112,'#c9743f',3)):
+        P(R(xx,y-h,w,h),c,[SH,VD]);P(f'M{xx-4},{y-h+1}L{xx+5},{y-h-13}H{xx+w-5}L{xx+w+4},{y-h+1}Z',RU,[SH])
+        P(R(xx+w*.68,y-h-25,6,18),c);P(R(xx+w*.68-3,y-h-29,12,6),PA)
+        for r in range(rows):
+            yy=y-h+22+r*27
+            if w==58 and r==0:
+                for k in range(5): door(xx+8+k*10.5,yy+17,6.5,20)
+            else:
+                m=2 if w<50 else 3
+                for k in range(m): fx=xx+w*(k+.5)/m; P(R(fx-8,yy,4,14),O);P(R(fx+4,yy,4,14),O);P(R(fx-4,yy,8,14),N);L(f'M{fx-5},{yy+16}h10',PA,2)
+def wooden(x,y): # Poland: wooden synagogue, roof above roof
+    WD,RF='#b9743f','#6f3a24'
+    P(R(x-58,y-44,116,44),WD,[SH,VD])
+    for k in range(5): TL(f'M{x-58},{y-9-k*8}h116',1.5,-.4)
+    for k in(-40,40): door(x+k,y-14,13,20)
+    door(x,y,18,31)
+    def roof(w0,w1,y0,h): 
+        P(f'M{x-w0},{y0}Q{x-w1*1.15:.1f},{y0-h*.25:.1f} {x-w1},{y0-h}H{x+w1}Q{x+w1*1.15:.1f},{y0-h*.25:.1f} {x+w0},{y0}Z',RF,[SH,('l',0,0,0,1,[(0,.18),(1,-.3)])])
+        for k in range(1,4): TL(f'M{x-w0+(w0-w1)*k/4*1.1:.1f},{y0-h*k/4:.1f}H{x+w0-(w0-w1)*k/4*1.1:.1f}',1.5,.34)
+    roof(68,42,y-41,34);P(R(x-40,y-85,80,13),WD,[SH]); 
+    for k in(-26,-9,9,26): P(R(x+k-4,y-83,8,8),GL)
+    roof(50,28,y-84,26);P(R(x-27,y-119,54,11),WD,[SH]);roof(35,3,y-117,28);L(f'M{x},{y-144}v-12',N,2.4);star(x,y-160,7.5,G)
+def newyork(x,y): # New York: brownstone, fire escape and a water tank
+    P(R(x-40,y-128,46,128),RU,[SH,VD]);P(R(x-44,y-134,54,8),mix(RU,ND,.3));P(R(x+6,y-104,42,104),'#d9a273',[SH,VD]);P(R(x+4,y-110,48,7),PA)
+    for r in range(4):
+        for k in range(3): P(R(x-34+k*14,y-118+r*25,8,14),GL if (r*3+k)%4==1 else N);L(f'M{x-35+k*14},{y-102+r*25}h10',PA,2)
+    for r in range(3):
+        for k in range(2): P(R(x+14+k*17,y-94+r*25,9,14),N if (r+k)%3 else GL);L(f'M{x+13+k*17},{y-78+r*25}h11',PA,2)
+    for r in range(3): L(f'M{x-37},{y-99+r*25}h40M{x-37},{y-106+r*25}h40',ND,1.5);L(f'M{x-33+r%2*30},{y-99+r*25}L{x-3-r%2*30},{y-76+r*25}',ND,1.5)
+    for k in range(4): P(R(x-27+k*0,y-4-k*5,20-k*4,5),PA)
+    door(x-17,y-18,10,1,ND)
+    L(f'M{x-32},{y-134}v-12M{x-12},{y-134}v-12',ND,2.6);P(R(x-36,y-165,28,21),mix(RU,G,.4),[SH]);P(f'M{x-39},{y-164}L{x-22},{y-179}L{x-5},{y-164}Z',ND)
+LT0='#fbf5e9'
+def later_places():
+    for f,x,y in((cochin,58,926),(gondar,158,900),(fez,262,888),(venice,368,884),(wooden,474,892),(newyork,578,900)): f(x,y)
+    for x,y,s in((108,952,1),(212,940,.95),(316,934,1),(424,930,.95),(530,940,1.05),(34,978,1.1),(636,934,.9)): olive(x,y,s)
 # ---------------- Bridge of Strings: mast leans away from the span, kinked, 66 cables in life
 def q(p0,p1,p2,t): return tuple((1-t)**2*a+2*(1-t)*t*b+t*t*c for a,b,c in zip(p0,p1,p2))
 tip,kn,ft=(1640,214),(1668,520),(1722,802)
@@ -130,6 +243,7 @@ def palm(x,y,h):
     for a_ in(-168,-140,-112,-84,-58,-30,-6,18,162):
         t=math.radians(a_); l=34; ex_,ey=x-2+l*math.cos(t),y-h+l*.8*math.sin(t)+9; mx_,my_=x-2+l*.55*math.cos(t),y-h+l*.95*math.sin(t)-6
         P(f'M{x-2},{y-h}Q{mx_:.1f},{my_-4:.1f} {ex_:.1f},{ey:.1f}Q{mx_:.1f},{my_+7:.1f} {x-2},{y-h}Z',O if a_%4 else OL,LR)
+later_places()
 for v in((1036,742,66,140,LS,.0,((.3,24,11,24),(.7,24,11,24),(.5,70,12,26))),(1424,716,74,150,LS,.36,((.32,28,12,26),(.7,28,12,26),(.5,76,13,28)))): house(*v)
 palm(1132,790,96)
 for v in((1086,772,70,110,ST,.34,((.32,24,11,24),(.7,24,11,24))),(1000,792,58,90,LT,.36,((.5,24,12,26),)),(1460,764,66,120,LT,0,((.3,22,11,24),(.7,22,11,24)),False,58),(1524,784,60,90,ST,.36,((.5,24,12,26),)),(1786,790,70,90,LS,.36,((.34,22,11,24),(.7,22,11,24))),(1868,800,82,80,LT,0,((.25,20,11,22),(.55,20,11,22),(.82,20,11,22))),(1950,782,70,100,ST,.34,((.4,24,11,24),))): house(*v)
@@ -247,6 +361,28 @@ def rib(y,c,t):
     d=f'M0,{y+90}C340,{y-10} 640,{y+100} 960,{y+36}C1240,{y-22} 1500,{y+66} 2000,{y-10}V1130H0Z'; P(d,c)
     TL(f'M0,{y+92}C340,{y-8} 640,{y+102} 960,{y+38}C1240,{y-20} 1500,{y+68} 2000,{y-8}',7,.34); TL(f'M0,{y+112}C340,{y+12} 640,{y+122} 960,{y+58}C1240,{y} 1500,{y+88} 2000,{y+12}',18,t)
 for y,c,t in((922,PA,-.10),(944,C,-.22),(976,PA,-.10),(990,G,-.22),(1024,PA,-.10)): rib(y,c,t)
+def ribxy(x,y):
+    sg=((0,90,340,-10,640,100,960,36),(960,36,1240,-22,1500,66,2000,-10)); g_=sg[0] if x<960 else sg[1]; lo,hi=0,1
+    bz=lambda t,o:(1-t)**3*g_[o]+3*(1-t)**2*t*g_[2+o]+3*(1-t)*t*t*g_[4+o]+t**3*g_[6+o]
+    for _ in range(24):
+        mid=(lo+hi)/2
+        if bz(mid,0)<x: lo=mid
+        else: hi=mid
+    return bz(lo,1)+y,math.degrees(math.atan2(bz(lo+.01,1)-bz(lo,1),bz(lo+.01,0)-bz(lo,0)))
+def w_dia(a,b): P('M0,-10L13,0L0,10L-13,0Z',a);P('M0,-4.5L6,0L0,4.5L-6,0Z',b)
+def w_star(a,b): P(sq(10,0),a);P(sq(10,45),a);P(circ(0,0,3.6),b);P(circ(14,0,2.4),a)
+def w_zig(a,b): L('M-14,8L-7,-8L0,8L7,-8L14,8',a,3.4);P(circ(-7,5.5,2.2),b);P(circ(7,5.5,2.2),b)
+def w_flow(a,b):
+    for k in range(6): t=k*math.pi/3;P(circ(6.4*math.cos(t),6.4*math.sin(t),3.7),a)
+    P(circ(0,0,3.2),b);P('M11,0Q14,-7 17,0Q14,7 11,0Z',a)
+def w_leaf(a,b): L('M-14,0H14',a,2);P('M-10,0Q-4,-10 3,-9Q0,-1 -10,0Z',a);P('M-4,0Q2,10 9,9Q6,1 -4,0Z',a);P(circ(11,0,2.2),b)
+for y0,off,a,b in((944,18,PA,GL),(990,19,PA,N)):
+    fs=[w_dia,w_star,w_zig,w_flow,w_leaf]; x=10;k=0
+    if y0==990: fs=fs[2:]+fs[:2]
+    while x<W+20:
+        seg=int(x//230)%5; yy,an=ribxy(min(max(x,1),W-1),y0+off); at(x,yy,an,.92); fs[seg](a,b); close(); nx=x+28
+        if int(nx//230)!=int(x//230): yy,an=ribxy(min(nx-2,W-1),y0+off); L(f'M{nx-6},{yy-11:.1f}v22M{nx},{yy-11:.1f}v22',a,2.4); nx+=20
+        x=nx
 y=1038;P(f'M0,{y+90}C340,{y-10} 640,{y+100} 960,{y+36}C1240,{y-22} 1500,{y+66} 2000,{y-10}V1130H0Z',N)
 # ---------------- pomegranate branch
 def leaf(x,y,l,ang,c=O,c2=OL):
@@ -332,6 +468,7 @@ def cut(l,j,ks):
 def only(k,q): m=MARK[k]; return ''.join(B[m[2*q][0]:m[2*q+1][0]])
 gray=f'<rect width="{W}" height="{H}" fill="#808080"/>'
 out={'fullb':''.join(B),'fullt':gray+''.join(T),'baseb':cut(B,0,('birds','sails')),'baset':gray+cut(T,1,('birds','sails')),'a_sails':only('sails',0),'a_front':only('front',0)}
+out['a_ground']=''.join(B[SKY:])
 for q in range(5): out[f'a_bird{q}']=only('birds',q)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:

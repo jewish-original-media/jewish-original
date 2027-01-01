@@ -41,7 +41,7 @@ def fit(path, height):
 
 
 def art_card(name, lines, line):
-    art = Image.open(PUBLIC / "art/poster.jpg").convert("RGB")
+    art = Image.open(PUBLIC / "art/poster-road.jpg").convert("RGB")
     height = round(art.width * H / W)
     art = art.crop((0, art.height - height, art.width, art.height)).resize((W, H), Image.LANCZOS)
     draw = ImageDraw.Draw(art)

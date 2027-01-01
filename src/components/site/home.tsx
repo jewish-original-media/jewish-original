@@ -6,7 +6,9 @@ import { WRITING_AUTHOR, WRITING_PIECES } from "@/content/writing/pieces";
 import { formatHistoricalDate } from "@/lib/history/format-date";
 import { siteConfig } from "@/lib/site";
 
+import { ArchiveWheel } from "./archive-wheel";
 import { Button } from "./button";
+import { Doors } from "./doors";
 import { HeroScene } from "./hero-scene";
 import { PieceCard } from "./piece-card";
 import { ShopCard } from "./shop-card";
@@ -63,41 +65,12 @@ export function HomeView({
             We carry yesterday’s lessons into tomorrow, through the stories we
             retell and the products we create.
           </p>
-          <Button href="#timeline">See what we make</Button>
+          <Button href="#doors">See what we make</Button>
         </div>
         <HeroScene />
       </section>
 
-      <section className="j-pad j-navy" id="timeline">
-        <div className="j-row">
-          <h2 className="j-h2" style={{ flex: "1.4 1 380px" }}>
-            The Jewish History Timeline
-          </h2>
-          <div className="j-stack" style={{ flex: "1 1 320px", gap: 18 }}>
-            <p className="j-copy">
-              Follow our people from Barcelona to Havana, from Warsaw to Tel
-              Aviv. Stories from our archive, on one living map. Come see the
-              first preview.
-            </p>
-            <div>
-              <Button gold href="https://timeline.jewishoriginal.com">
-                Explore the Timeline
-              </Button>
-            </div>
-            <div className="j-signup-block">
-              <p className="j-card__title">Hear what comes next</p>
-              <SignupForm from="timeline" />
-              <p className="j-small">
-                You’ll join the Jewish Original mailing list. Leave any time.
-              </p>
-            </div>
-          </div>
-        </div>
-        <TimelinePreview
-          start={stories.findIndex((story) => story.year === START_YEAR)}
-          stories={stories}
-        />
-      </section>
+      <Doors />
 
       <section
         className="j-cream"
@@ -183,7 +156,7 @@ export function HomeView({
 
           <ShopCard />
 
-          <article className="j-stone j-stone--sky">
+          <article className="j-stone j-stone--olive">
             <div className="j-stone__face">
               <div className="j-stone__text">
                 <div>
@@ -201,7 +174,9 @@ export function HomeView({
                   src="/art/pomegranate.png"
                   width={920}
                 />
-                <Button href={`mailto:${siteConfig.email}`}>Talk to us</Button>
+                <Button gold href={`mailto:${siteConfig.email}`}>
+                  Talk to us
+                </Button>
               </div>
             </div>
           </article>
@@ -239,6 +214,39 @@ export function HomeView({
           </article>
         </div>
       </section>
+
+      <section className="j-pad j-navy" id="timeline">
+        <div className="j-row">
+          <h2 className="j-h2" style={{ flex: "1.4 1 380px" }}>
+            The Jewish History Timeline
+          </h2>
+          <div className="j-stack" style={{ flex: "1 1 320px", gap: 18 }}>
+            <p className="j-copy">
+              Follow our people from Barcelona to Havana, from Warsaw to Tel
+              Aviv. Stories from our archive, on one living map. Come see the
+              first preview.
+            </p>
+            <div>
+              <Button gold href="https://timeline.jewishoriginal.com">
+                Explore the Timeline
+              </Button>
+            </div>
+            <div className="j-signup-block">
+              <p className="j-card__title">Hear what comes next</p>
+              <SignupForm from="timeline" />
+              <p className="j-small">
+                You’ll join the Jewish Original mailing list. Leave any time.
+              </p>
+            </div>
+          </div>
+        </div>
+        <TimelinePreview
+          start={stories.findIndex((story) => story.year === START_YEAR)}
+          stories={stories}
+        />
+      </section>
+
+      <ArchiveWheel entries={entries} />
 
       {feature ? (
         <section className="j-pad">

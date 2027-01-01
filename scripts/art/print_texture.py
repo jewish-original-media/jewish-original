@@ -21,7 +21,6 @@ def press(name):
     wr=NW; m=np.clip((wr-3.35)*3,0,1)[...,None]; b=b*(1-m*.55)+np.array([222,238,250],np.float32)*m*.55
     return np.clip(b,0,255)
 full=press('full'); base=press('base')
-old=cv2.imread('poster3_v1.png'); d=np.abs(full.astype(np.int16)-old).max(2)>3; ys,xs=np.where(d); print('changed vs live art, box in art units:',xs.min()/1.4,xs.max()/1.4,ys.min()/1.4,ys.max()/1.4,d.mean())
 cv2.imwrite('full.png',full.astype(np.uint8)); cv2.imwrite('base.png',base.astype(np.uint8))
 import json; geo={}; comp=base.copy()
 for n in ('sails','front','bird0','bird1','bird2','bird3','bird4'):
@@ -42,4 +41,6 @@ for n in ('sails','front','bird0','bird1','bird2','bird3','bird4'):
 e=np.abs(comp-full).max(2); print('layers vs whole picture: worst pixel',e.max(),'pixels off by >8:',(e>8).sum())
 print(json.dumps(geo))
 for n,im in(('hero_base',base),('hero_full',full)): cv2.imwrite(n+'.jpg',cv2.resize(im.astype(np.uint8),(2400,1344),interpolation=3),[1,82])
-z=lambda im:im[760:1340,840:1460].astype(np.uint8); cv2.imwrite('chk2.jpg',np.hstack([z(old),z(full),z(base)]),[1,88])
+# where the sky shows, for the light that travels round the rays
+a=cv2.imread('L_a_ground.png',-1)[...,3]; a=cv2.remap(a,mx,my,cv2.INTER_LINEAR,borderValue=0); a=cv2.resize(255-a,(1200,672),interpolation=3)
+cv2.imwrite('sky.webp',np.dstack([a*0+255]*3+[a]),[cv2.IMWRITE_WEBP_QUALITY,70])

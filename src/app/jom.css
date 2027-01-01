@@ -9,6 +9,8 @@
   --j-blue: #8fa6c9;
   --j-gold: #dda25c;
   --j-gold-soft: #e3b071;
+  --j-rust: #a04a1d;
+  --j-olive: #454e23;
   --j-pad: clamp(20px, 4vw, 60px);
   --j-block: clamp(48px, 6vw, 96px);
 }
@@ -228,7 +230,7 @@ a.j-card:hover {
 .j-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 clamp(11px, 2.4vw, 36px);
+  gap: 0 clamp(11px, 2vw, 32px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -241,12 +243,35 @@ a.j-card:hover {
   white-space: nowrap;
   text-decoration: none;
 }
-.j-nav a:hover,
-.j-nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-color: #d29046;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
+.j-nav a {
+  position: relative;
+  font-weight: 500;
+}
+.j-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 7px;
+  background: var(--j-rust);
+  mask: url("/art/wave.svg") 0 50% / 22px 7px repeat-x;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s;
+}
+.j-nav a:is(:hover, :focus-visible, [aria-current="page"])::after {
+  transform: none;
+}
+.j-new {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--j-rust);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
 }
 .j-footer {
   background: var(--j-white);
@@ -279,6 +304,27 @@ a.j-card:hover {
   list-style: none;
   font-size: 1.125rem;
 }
+.j-ribbon__beads {
+  fill: none;
+  stroke-dasharray: 0 19;
+  stroke-linecap: round;
+}
+.j-footer__pages ul {
+  justify-content: flex-end;
+}
+@media (max-width: 1000px) {
+  .j-footer__pages ul {
+    justify-content: flex-start;
+  }
+}
+.j-footer .j-footer__make {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  max-width: 520px;
+  font-weight: 500;
+}
 .j-footer ul a {
   display: inline-flex;
   align-items: center;
@@ -300,7 +346,11 @@ a.j-card:hover {
   position: relative;
   z-index: 1;
   max-width: 780px;
-  padding: clamp(40px, 6.6vw, 110px) var(--j-pad) clamp(28px, 24vw, 370px);
+  padding: clamp(40px, 5.6vw, 100px) var(--j-pad) clamp(28px, 27vw, 500px);
+  pointer-events: none;
+}
+.j-hero__text > * {
+  pointer-events: auto;
 }
 .j-hero__art {
   position: absolute;
@@ -324,6 +374,298 @@ a.j-card:hover {
 .j-scene > span {
   position: absolute;
 }
+/* A slow light that passes over the patterned rays, never over the city. */
+.j-scene > .j-light {
+  inset: 0;
+  overflow: hidden;
+  mask: url("/art/hero/sky.webp") 0 0 / 100% 100%;
+  mix-blend-mode: soft-light;
+}
+.j-light span {
+  position: absolute;
+  top: 53.571%;
+  left: 66.5%;
+  width: 190%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    transparent 0 4%,
+    #fff 11%,
+    transparent 18% 37%,
+    #fff 44%,
+    transparent 51% 71%,
+    #fff 78%,
+    transparent 85%
+  );
+}
+.j-scene > .j-glint {
+  width: 2.4%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: #fff;
+  clip-path: polygon(
+    50% 0,
+    54% 46%,
+    100% 50%,
+    54% 54%,
+    50% 100%,
+    46% 54%,
+    0 50%,
+    46% 46%
+  );
+  opacity: 0;
+}
+.j-road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.j-road__edge {
+  stroke: #fffaf0;
+  stroke-width: 8;
+  stroke-opacity: 0.8;
+}
+.j-road__steps {
+  stroke: #b0531f;
+  stroke-width: 5;
+  stroke-dasharray: 1 13;
+}
+.j-scene > .j-place {
+  width: 5%;
+  height: 19%;
+  translate: -50% 0;
+}
+.j-place span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding: 5px 13px;
+  border-radius: 16px;
+  background: var(--j-navy);
+  color: #fff;
+  font-size: 1rem;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 8px;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+  pointer-events: none;
+}
+.j-place:hover span {
+  opacity: 1;
+  translate: -50% 0;
+}
+.j-place:first-of-type span {
+  left: 0;
+}
+
+/* The doors: one into each thing we make. */
+.j-doors {
+  padding: clamp(28px, 3vw, 48px) var(--j-pad) var(--j-block);
+  background: var(--j-navy);
+  color: var(--j-white);
+}
+.j-doors__row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 32px);
+}
+.j-door {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+}
+.j-door__frame {
+  position: relative;
+  aspect-ratio: 0.66;
+  margin-bottom: 16px;
+  border-bottom: 7px solid #d8bd8f;
+}
+.j-door__stone,
+.j-door__view {
+  position: absolute;
+  display: block;
+}
+.j-door__stone {
+  inset: 0;
+  background: #f0dfc1 url("/art/stone.webp") center / cover;
+  background-blend-mode: multiply;
+}
+.j-door__view {
+  inset: 9% 9% 0;
+  overflow: hidden;
+  background: var(--j-ink);
+}
+.j-door__view img {
+  object-fit: cover;
+}
+.j-door__view > * {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.j-door:is(:hover, :focus-visible) .j-door__view > * {
+  transform: scale(1.09);
+}
+.j-door:is(:hover, :focus-visible) .j-door__frame {
+  filter: drop-shadow(0 0 22px rgb(255 205 130 / 0.55));
+}
+.j-door__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.j-door:is(:hover, :focus-visible) .j-door__name {
+  color: #f3c07f;
+}
+.j-door__line {
+  padding-top: 4px;
+  color: #e3e7f3;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.j-door .j-new {
+  background: var(--j-gold);
+  color: var(--j-ink);
+}
+.j-door__sky {
+  --hill: #27305c;
+  --stone: #8b84a3;
+  --shade: #6a6488;
+  --leaf: #18233a;
+  --lit: 1;
+  background:
+    radial-gradient(circle at 30% 30%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 68% 22%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 52% 40%, #fff 1.2px, transparent 1.8px),
+    radial-gradient(circle at 22% 48%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 74% 34%, #ffe9b8 9px, transparent 10px),
+    linear-gradient(#1c2557, #5363a8);
+}
+.j-door__sky svg {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 62%;
+}
+.j-door__lion {
+  background: linear-gradient(#7d97c0, #a5b9d8);
+}
+.j-door .j-door__lion img {
+  object-fit: contain;
+  object-position: 50% 100%;
+  padding: 34% 8% 0;
+}
+.j-door__map {
+  background: #b9c9e0 url("/art/map.svg") 84% 60% / auto 190%;
+}
+.j-door__map svg {
+  width: 100%;
+  height: 100%;
+}
+.j-door__map path {
+  fill: none;
+  stroke: var(--j-rust);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 10;
+}
+.j-door__map circle {
+  fill: #fff;
+  stroke: var(--j-navy);
+  stroke-width: 3.5;
+}
+.j-door__map .is-here {
+  fill: #d29046;
+}
+.j-door__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: end;
+  gap: 5%;
+  padding: 0 11% 12%;
+  background: linear-gradient(#b0531f, #8a3c14);
+  color: var(--j-ink);
+  font-family: var(--font-hebrew), "Times New Roman", serif;
+  font-size: clamp(1.25rem, 2.1vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.j-door__tiles span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 18%;
+  background: var(--j-cream);
+  transition: background 0.3s;
+}
+.j-door__tiles span:nth-child(-n + 3),
+.j-door:hover .j-door__tiles span:nth-child(3n + 1) {
+  background: var(--j-gold-soft);
+}
+
+/* The archive, as a year of days. */
+.j-archive {
+  position: relative;
+  background: var(--j-sand) url("/brand/otd-pattern.png") 0 0 / 560px auto;
+  background-blend-mode: normal;
+}
+.j-archive .j-split {
+  padding: clamp(24px, 3.4vw, 54px);
+  border-radius: 30px;
+  background: var(--j-white);
+  box-shadow: 0 18px 50px rgb(27 32 71 / 0.12);
+}
+.j-wheel {
+  position: relative;
+  max-width: 560px;
+}
+.j-wheel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.j-wheel path {
+  fill: none;
+  stroke-linecap: round;
+}
+.j-wheel__empty {
+  stroke: #b9c1d6;
+  stroke-width: 1.6;
+}
+.j-wheel__story {
+  stroke: #c47f31;
+  stroke-width: 3;
+}
+.j-wheel__today {
+  stroke: var(--j-rust);
+  stroke-width: 6;
+}
+.j-wheel text {
+  fill: var(--j-ink);
+  font-size: 17px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.j-wheel img {
+  position: absolute;
+  inset: 0;
+  width: 47%;
+  height: auto;
+  margin: auto;
+}
+
 .j-timeline {
   padding: 14px;
   border-radius: 30px;
@@ -623,8 +965,12 @@ a.j-card:hover {
 .j-stone--sand {
   background: #f0e4d0;
 }
-.j-stone--sky {
-  background: var(--j-sky);
+.j-stone--olive {
+  background: var(--j-olive);
+  color: var(--j-white);
+}
+.j-stone--olive .j-stone__face::before {
+  opacity: 0.1;
 }
 .j-stone--gold {
   background: #e0ad6d;
@@ -1078,16 +1424,16 @@ a.j-card:hover {
   .j-h1 {
     font-size: min(2.5rem, 10.2vw);
   }
-  /* Six links: two even rows of three. */
+  /* Eight links: two even rows of four. */
   .j-nav {
     display: grid;
-    grid-template-columns: repeat(3, auto);
+    grid-template-columns: repeat(4, auto);
     justify-content: space-between;
     width: 100%;
-    gap: 0 12px;
+    gap: 0 10px;
   }
   .j-nav a {
-    font-size: clamp(0.9rem, 4.05vw, 1rem);
+    font-size: clamp(0.8rem, 3.85vw, 1rem);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1401,14 +1747,56 @@ a.j-card:hover {
   .j-swift img {
     animation: j-flap var(--flap) ease-in-out infinite;
   }
+  .j-light span {
+    animation: j-turn 90s linear infinite;
+  }
+  .j-glint {
+    animation: j-glint 10s ease-in-out infinite;
+  }
+  .j-road__steps {
+    animation: j-walk 1.6s linear infinite;
+  }
+  .j-wheel__today {
+    animation: j-pulse 2.6s ease-in-out infinite;
+  }
   .j-hero__art[data-paused="true"]
-    :is(.j-sails, .j-swift, .j-swift span, .j-swift img) {
+    :is(
+      .j-sails,
+      .j-swift,
+      .j-swift span,
+      .j-swift img,
+      .j-light span,
+      .j-glint,
+      .j-road__steps
+    ) {
     animation-play-state: paused;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .j-motion {
     display: none;
+  }
+}
+@keyframes j-glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-30deg);
+  }
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes j-walk {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+@keyframes j-pulse {
+  50% {
+    stroke-opacity: 0.45;
   }
 }
 @keyframes j-turn {
@@ -1602,5 +1990,31 @@ a.j-card:hover {
   }
   .j-welcome__words .j-btn {
     padding: 0 20px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .j-doors__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 34px;
+  }
+}
+@media (max-width: 560px) {
+  .j-wheel text {
+    font-size: 25px;
+  }
+  .j-footer .j-footer__make {
+    flex-basis: 100%;
+  }
+  .j-doors__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .j-nav .j-new {
+    position: absolute;
+    top: -3px;
+    right: -8px;
+    margin: 0;
+    padding: 1px 5px;
+    font-size: 0.625rem;
   }
 }

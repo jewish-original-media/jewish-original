@@ -3,15 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { jewishTodayUrl } from "@/lib/site";
+import { products } from "@/lib/site";
 
-const NAV = [
-  { label: "Jewish Today", href: jewishTodayUrl },
-  { label: "Timeline", href: "/#timeline" },
-  { label: "On This Day", href: "/history" },
-  { label: "Kesher", href: "https://kesher.jewishoriginal.com" },
-  { label: "Podcast", href: "/podcasts" },
-  { label: "About", href: "/about" },
+const PAGES = [
+  { short: "About", href: "/about", isNew: false },
+  { short: "Support", href: "/support", isNew: false },
 ] as const;
 
 export function SiteNav() {
@@ -19,13 +15,14 @@ export function SiteNav() {
   return (
     <nav aria-label="Main">
       <ul className="j-nav">
-        {NAV.map((item) => (
-          <li key={item.href}>
+        {[...products, ...PAGES].map(({ href, isNew, short }) => (
+          <li key={href}>
             <Link
-              aria-current={pathname.startsWith(item.href) ? "page" : undefined}
-              href={item.href}
+              aria-current={pathname.startsWith(href) ? "page" : undefined}
+              href={href}
             >
-              {item.label}
+              {short}
+              {isNew ? <span className="j-new">New</span> : null}
             </Link>
           </li>
         ))}

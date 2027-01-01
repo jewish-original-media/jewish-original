@@ -56,7 +56,7 @@ function FoundersLetter() {
             className="j-cover"
             fill
             sizes="(max-width: 820px) 100vw, 40vw"
-            src="/art/poster.jpg"
+            src="/art/poster-road.jpg"
           />
         </div>
       </div>

@@ -74,18 +74,67 @@ const swiftStyle = (swift: (typeof SWIFTS)[number]) =>
     "--tilt": `${swift.tilt}deg`,
   }) as CSSProperties;
 
+// The places on the road to Jerusalem, in poster units.
+const PLACES = [
+  ["Cochin", 64, 786],
+  ["Gondar", 160, 782],
+  ["Fez", 262, 768],
+  ["Venice", 372, 712],
+  ["Poland", 474, 722],
+  ["New York", 572, 714],
+] as const;
+const ROAD =
+  "M56,932C95,948 120,915 158,908S225,900 262,896S335,896 368,893S440,900 474,900S535,904 561,912C620,928 660,958 730,962S820,950 870,954S930,960 960,957C1060,945 1180,944 1290,938";
+const GLINTS = [
+  [300, 56],
+  [480, 92],
+  [1010, 86],
+  [1240, 40],
+  [1560, 60],
+  [1888, 168],
+] as const;
+
+const at = (x: number, y: number): CSSProperties => ({
+  left: `${x / 20}%`,
+  top: `${y / 11.2}%`,
+});
+
 export function HeroScene() {
   const [paused, setPaused] = useState(false);
   return (
     <div className="j-hero__art" data-paused={paused}>
       <div className="j-scene">
         <Image
-          alt="Poster illustration of Jerusalem at sunrise: the Montefiore windmill, the Hurva Synagogue behind the old city wall, the Tower of David and the Chords Bridge, with a hoopoe on a pomegranate branch"
+          alt="Poster illustration of Jerusalem at sunrise: the Montefiore windmill, the Hurva Synagogue behind the old city wall, the Tower of David and the Chords Bridge, with a hoopoe on a pomegranate branch. A road runs to the city from Cochin, Gondar, Fez, Venice, a wooden synagogue in Poland and New York, and each ray of the sun carries a pattern from a different Jewish community"
           fill
           priority
           sizes="(max-width: 820px) 179vw, 100vw"
-          src="/art/hero/still.jpg"
+          src="/art/hero/road.jpg"
         />
+        <span className="j-light">
+          <span />
+        </span>
+        {GLINTS.map(([x, y], index) => (
+          <span
+            className="j-glint"
+            key={x}
+            style={{ ...at(x, y), animationDelay: `${index * -1.7}s` }}
+          />
+        ))}
+        <svg aria-hidden="true" className="j-road" viewBox="0 0 2000 1120">
+          <path className="j-road__edge" d={ROAD} />
+          <path className="j-road__steps" d={ROAD} />
+        </svg>
+        {PLACES.map(([name, x, y]) => (
+          <span
+            aria-hidden="true"
+            className="j-place"
+            key={name}
+            style={at(x, y)}
+          >
+            <span>{name}</span>
+          </span>
+        ))}
         {SWIFTS.map((swift, index) => (
           <span className="j-swift" key={swift.x} style={swiftStyle(swift)}>
             <span>
