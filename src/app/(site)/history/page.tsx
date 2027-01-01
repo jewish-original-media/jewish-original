@@ -212,7 +212,8 @@ export default async function HistoryIndexPage({
           <div className="j-row">
             <h2 className="j-h2">Follow a thread</h2>
             <p className="j-copy" style={{ maxWidth: "34ch" }}>
-              Each bead is a story, strung on the year it happened.
+              Each bead is a year with a story in it. Pick a thread to read
+              along.
             </p>
           </div>
           <Threads hubs={collectHubs(entries, "topic")} label="By topic" />
