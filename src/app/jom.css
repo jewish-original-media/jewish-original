@@ -447,25 +447,175 @@ a.j-card:hover {
 .j-stone--wide {
   flex: 1.62 1 58%;
 }
-.j-stone--full {
+/* Jewish Today: its own sky, with the real time in Jerusalem. */
+.j-sky-card {
+  --sky1: #121838;
+  --sky2: #39467f;
+  --hill: #27305c;
+  --stone: #77708c;
+  --shade: #5b5577;
+  --leaf: #18233a;
+  --lit: 1;
+  position: relative;
   flex: 1 1 100%;
-  min-height: 440px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 30px;
+  background: linear-gradient(var(--sky1) 55%, var(--sky2) 84%);
+  color: #fff;
 }
-.j-stone--night {
-  background: var(--j-navy);
+.j-sky-card[data-sky="sunrise"] {
+  --sky1: #4560a3;
+  --sky2: #f7bfa2;
+  --hill: #94839f;
+  --stone: #e4c29c;
+  --shade: #bd9a86;
+  --leaf: #4a5240;
+  --lit: 0.45;
 }
-.j-stone--night .j-stone__face {
-  background: #1b2047;
-  color: var(--j-white);
+.j-sky-card[data-sky="day"] {
+  --sky1: #8fc1ea;
+  --sky2: #d9ecf5;
+  --hill: #a3b5bd;
+  --stone: #ead7ae;
+  --shade: #cdb483;
+  --leaf: #56622f;
+  --lit: 0;
+  color: var(--j-ink);
 }
-.j-stone--night .j-stone__face::before {
-  display: none;
+.j-sky-card[data-sky="sunset"] {
+  --sky1: #3f4590;
+  --sky2: #fba167;
+  --hill: #7f5a86;
+  --stone: #e8b27c;
+  --shade: #b57e66;
+  --leaf: #3c3a3c;
+  --lit: 0.7;
 }
-.j-stone--night .j-stone__text {
+.j-sky-card[data-sky="night"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 40%;
+  background:
+    radial-gradient(circle at 77% 77%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 69% 38%, #fff 0.8px, transparent 1.4px),
+    radial-gradient(circle at 36% 80%, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 92% 42%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 72% 18%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 38% 65%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 74% 68%, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 20% 67%, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 89% 84%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 22% 28%, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 28% 86%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 89% 59%, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 18% 56%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 67% 65%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 75% 16%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 92% 29%, #fff 0.8px, transparent 1.4px),
+    radial-gradient(circle at 77% 37%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 70% 47%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 86% 73%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 62% 15%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 64% 22%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 63% 23%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 64% 14%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 33% 86%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 13% 73%, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 47% 30%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 82% 54%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 76% 72%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 89% 71%, #fff 0.8px, transparent 1.4px),
+    radial-gradient(circle at 2% 21%, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 90% 15%, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 63% 55%, #fff 1px, transparent 1.6px),
+    radial-gradient(circle at 53% 27%, #fff 1.8px, transparent 2.4px),
+    radial-gradient(circle at 51% 57%, #fff 1.4px, transparent 2px);
+  opacity: 0.75;
+}
+.j-sky-card__city {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(210px, 25vw, 380px);
+}
+.j-sky-card__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(32px, 3.6vw, 54px) 22px clamp(190px, 21vw, 320px);
+  text-align: center;
+}
+.j-sky-card__clock {
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 11vw, 9.5rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.j-sky-card__date {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Your Jewish Day: the shop window, with a label under it like a print. */
+.j-shop {
+  flex: 1 1 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 10px 40px rgb(27 32 71 / 0.1);
+}
+.j-shop__view {
+  position: relative;
+  display: block;
+  aspect-ratio: 2.15;
+  overflow: hidden;
+}
+.j-shop__view :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 8%;
+}
+.j-shop__view video {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.j-shop__view video.is-on {
+  opacity: 1;
+}
+.j-shop__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px 40px;
+  padding: clamp(24px, 2.6vw, 40px) clamp(22px, 3.2vw, 50px);
+}
+.j-shop__label .j-copy {
   flex: 1 1 320px;
+  max-width: 52ch;
 }
-.j-stone--night .j-stone__art {
-  flex: 1.5 1 360px;
+.j-shop__go {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+@media (max-width: 820px) {
+  .j-shop__view {
+    aspect-ratio: 0.82;
+  }
+  .j-shop__view :is(img, video) {
+    object-position: 50% 30%;
+  }
 }
 .j-stone--blue {
   background: var(--j-blue);

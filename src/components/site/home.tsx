@@ -4,13 +4,15 @@ import { TIMELINE_STORIES } from "@/content/timeline/preview";
 import type { HistoryEntrySummary } from "@/content/history/types";
 import { WRITING_AUTHOR, WRITING_PIECES } from "@/content/writing/pieces";
 import { formatHistoricalDate } from "@/lib/history/format-date";
-import { jewishTodayUrl, siteConfig, yourDayUrl } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 
 import { Button } from "./button";
 import { HeroScene } from "./hero-scene";
 import { PieceCard } from "./piece-card";
+import { ShopCard } from "./shop-card";
 import { SignupForm } from "./signup-form";
 import { TimelinePreview } from "./timeline-preview";
+import { TodayCard } from "./today-card";
 
 const TILES = [
   "Meir",
@@ -113,66 +115,7 @@ export function HomeView({
           </p>
         </div>
         <div className="j-wall">
-          <article className="j-stone j-stone--full j-stone--night">
-            <div className="j-stone__face">
-              <div className="j-stone__text">
-                <div>
-                  <h3 className="j-h3">Jewish Today</h3>
-                  <p className="j-copy">
-                    Being Jewish today, on one page. The Hebrew date and the
-                    time in Jerusalem, a story from our history, the news, this
-                    week’s Torah portion, something good to eat and a song to go
-                    with it.
-                  </p>
-                  <p className="j-small">New. Early preview.</p>
-                </div>
-                <Button gold href={jewishTodayUrl}>
-                  Open Jewish Today
-                </Button>
-              </div>
-              <div className="j-stone__art">
-                <Image
-                  alt="Jerusalem at night under a Star of David in the stars, from Jewish Today"
-                  className="j-cover"
-                  fill
-                  sizes="(max-width: 820px) 100vw, 55vw"
-                  src="/art/jewish-today.webp"
-                  style={{ objectPosition: "50% 80%" }}
-                />
-              </div>
-            </div>
-          </article>
-
-          <article className="j-stone j-stone--full j-stone--night">
-            <div className="j-stone__face">
-              <div className="j-stone__text">
-                <div>
-                  <h3 className="j-h3">Your Jewish Day</h3>
-                  <p className="j-copy">
-                    The day they were born, stood under the chuppah or read from
-                    the Torah, made into a print with its Hebrew date, its Torah
-                    portion and a story from our history. Step into our little
-                    gallery in Jerusalem and make one.
-                  </p>
-                  <p className="j-small">
-                    New. Early preview, not taking orders yet.
-                  </p>
-                </div>
-                <Button gold href={yourDayUrl}>
-                  Visit the shop
-                </Button>
-              </div>
-              <div className="j-stone__art">
-                <Image
-                  alt="A gallery window in a Jerusalem market lane at dusk, with three framed prints"
-                  className="j-cover"
-                  fill
-                  sizes="(max-width: 820px) 100vw, 55vw"
-                  src="/art/day/shop-dusk-wide.webp"
-                />
-              </div>
-            </div>
-          </article>
+          <TodayCard />
 
           <article className="j-stone j-stone--wide j-stone--blue">
             <div className="j-stone__face">
@@ -237,6 +180,8 @@ export function HomeView({
               </div>
             </div>
           </article>
+
+          <ShopCard />
 
           <article className="j-stone j-stone--sky">
             <div className="j-stone__face">

@@ -8,7 +8,7 @@ import {
   buildPageMetadata,
   isPreviewDeployment,
 } from "@/lib/seo/site";
-import { jewishTodayUrl, siteConfig } from "@/lib/site";
+import { jewishTodayUrl, siteConfig, yourDayUrl } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
@@ -30,7 +30,10 @@ const STEPS = [
     "2026",
     "Kesher opens its first daily puzzles, and On This Day passes 45,000 readers.",
   ],
-  ["Now", "Jewish Today and the Jewish History Timeline open in preview."],
+  [
+    "Now",
+    "Jewish Today, the Jewish History Timeline and Your Jewish Day open in preview.",
+  ],
 ] as const;
 
 /** Placeholder until Meyer and Isaac write it. Shown on previews only. */
@@ -197,6 +200,16 @@ export default function AboutPage() {
               Timeline
             </span>
             <span>Our story across time and place, open in preview</span>
+          </a>
+          <a className="j-card j-room" href={yourDayUrl}>
+            <span className="j-room__mark">
+              Your
+              <br />
+              Jewish
+              <br />
+              Day
+            </span>
+            <span>Their Hebrew date, made into a print for the wall</span>
           </a>
         </div>
       </section>
