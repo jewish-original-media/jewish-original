@@ -60,7 +60,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/day",
-        destination: "/your-day",
+        destination: "https://yourday.jewishoriginal.com",
         permanent: false,
       },
       // The Timeline is its own site.

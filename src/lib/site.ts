@@ -9,8 +9,8 @@ export const siteSocial = [
 /** Jewish Today's temporary home. Every link on this site reads it from here. */
 export const jewishTodayUrl = "https://today.jewishoriginal.com";
 
-/** Where Your Jewish Day lives until its own subdomain is connected. */
-export const yourDayUrl = "/your-day";
+/** Your Jewish Day's own address. */
+export const yourDayUrl = "https://yourday.jewishoriginal.com";
 
 export const siteConfig = {
   name: "Jewish Original Media",
