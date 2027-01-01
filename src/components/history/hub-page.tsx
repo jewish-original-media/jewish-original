@@ -103,7 +103,7 @@ export async function HubPage({ kind, slug }: { kind: HubKind; slug: string }) {
           },
         }}
       />
-      <header className="j-pattern j-story-head">
+      <header className="j-pattern j-story-head j-woven">
         <h1 className="j-h1">{hubHeading(hub)}</h1>
         <p className="j-italic j-lead">{hubIntroduction(hub)}</p>
       </header>

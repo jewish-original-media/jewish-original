@@ -8,7 +8,7 @@ import { HistoryBody } from "@/components/history/history-body";
 import { HistoryFeaturedMedia } from "@/components/history/history-featured-media";
 import { HubLinks } from "@/components/history/hub-page";
 import { HistoryPreviewBanner } from "@/components/history/history-preview-banner";
-import { Button } from "@/components/site/button";
+import { Arrow, Button } from "@/components/site/button";
 import {
   getHistoryEntry,
   getHistoryIndex,
@@ -17,6 +17,7 @@ import {
 import { hubsForEntry } from "@/content/history/hubs";
 import { formatContentWarningList } from "@/lib/history/content-warnings";
 import { formatHistoricalDate } from "@/lib/history/format-date";
+import { dayLabel, neighborsInYear } from "@/lib/history/neighbors";
 import { selectRelated } from "@/lib/history/select-related";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -75,6 +76,7 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
   const entries = await getHistoryIndex(false);
   const related = selectRelated(entry, entries);
   const hubs = hubsForEntry(entry, entries);
+  const { before, after } = neighborsInYear(entry.slug, entries);
 
   return (
     <>
@@ -94,7 +96,7 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
 
       <div className="j">
         <article>
-          <header className="j-pattern j-story-head">
+          <header className="j-pattern j-story-head j-woven">
             <Link href="/history">
               <Image
                 alt="On This Day in Jewish History"
@@ -149,6 +151,22 @@ export default async function HistoryEntryPage({ params }: HistoryPageProps) {
         </article>
 
         <section style={{ padding: "0 var(--j-pad) var(--j-block)" }}>
+          {before && after ? (
+            <nav aria-label="Turn the page" className="j-turn">
+              <Link href={`/history/${before.slug}`}>
+                <span className="j-turn__day">
+                  <Arrow back /> {dayLabel(before)}
+                </span>
+                <span className="j-card__title">{before.title}</span>
+              </Link>
+              <Link href={`/history/${after.slug}`}>
+                <span className="j-turn__day">
+                  {dayLabel(after)} <Arrow />
+                </span>
+                <span className="j-card__title">{after.title}</span>
+              </Link>
+            </nav>
+          ) : null}
           {related.length ? (
             <>
               <h2 className="j-h3" style={{ paddingBottom: 24 }}>

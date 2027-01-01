@@ -91,6 +91,17 @@ const hebrewDate = (language: string) =>
     year: "numeric",
   });
 
+/** The Hebrew date that a civil day falls on until sunset. */
+export function hebrewDateOf(year: number, month: number, day: number) {
+  const noon = Date.UTC(year, month - 1, day, 12);
+  const english = partsOf(hebrewDate("en"), noon);
+  const hebrew = partsOf(hebrewDate("he"), noon);
+  return {
+    hebrew: `${inLetters(Number(hebrew.day))} ${hebrew.month} ${inLetters(Number(hebrew.year) % 1000)}`,
+    english: `${english.day} ${english.month} ${english.year}`,
+  };
+}
+
 export type JerusalemSky = "night" | "sunrise" | "day" | "sunset";
 
 /** The time, the Hebrew date and the sky in Jerusalem, as Jewish Today shows them. */

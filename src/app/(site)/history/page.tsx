@@ -7,6 +7,7 @@ import { HubLinks } from "@/components/history/hub-page";
 import { HistoryPreviewBanner } from "@/components/history/history-preview-banner";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/site/button";
+import { Threads } from "@/components/site/threads";
 import { YearBrowser } from "@/components/site/year-browser";
 import {
   collectPublishedFacets,
@@ -23,6 +24,7 @@ import { composeHomeHistory } from "@/features/homepage/history";
 import { MONTHS } from "@/lib/history/calendar";
 import { formatHistoricalDate } from "@/lib/history/format-date";
 import { selectOnThisDay } from "@/lib/history/select-today";
+import { hebrewDateOf } from "@/lib/jerusalem";
 import { siteSocial } from "@/lib/site";
 import {
   buildHistoryArchiveJsonLd,
@@ -74,7 +76,7 @@ export default async function HistoryIndexPage({
       <>
         {preview ? <HistoryPreviewBanner /> : null}
         <div className="j">
-          <header className="j-pattern j-story-head">
+          <header className="j-pattern j-story-head j-woven">
             <h1 className="j-h1">On This Day in Jewish History</h1>
             <Button href="/history">Walk through the year</Button>
           </header>
@@ -96,6 +98,10 @@ export default async function HistoryIndexPage({
   const { matches, today } = selectOnThisDay(entries);
   const { lead, onThisDay } = composeHomeHistory(entries, matches, today);
   const others = matches.filter((entry) => entry._id !== lead?._id);
+  const hebrewDay = hebrewDateOf(today.year, today.month, today.day);
+  const weekday = new Date(
+    Date.UTC(today.year, today.month - 1, today.day),
+  ).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
   const stories = entries
     .flatMap((entry) => {
       const start = entry.historicalDate?.start;
@@ -135,60 +141,82 @@ export default async function HistoryIndexPage({
                 src="/brand/otd-seal.png"
                 width={944}
               />
-              <h1 className="j-h1">
-                {onThisDay ? "On this day," : "Today is"}
-                <br />
-                {MONTHS[today.month - 1]} {today.day}
-              </h1>
+              <h1 className="j-h1">A story for every day</h1>
               <p className="j-italic j-lead">
                 A daily dose of Jewish history. Yesterday’s lessons for
                 tomorrow.
               </p>
+              <div>
+                <Button href="#year">Find your birthday</Button>
+              </div>
             </div>
-            {lead ? (
-              <article className="j-today">
-                <p className="j-date">
-                  {formatHistoricalDate(
-                    lead.historicalDate,
-                    lead.entryKind,
-                    lead.observanceRule,
-                  )}
-                </p>
-                <h2 className="j-today__title">{lead.title}</h2>
-                {lead.excerpt ? (
-                  <p className="j-serif">{lead.excerpt}</p>
+            <article className="j-leaf">
+              <header className="j-leaf__top">
+                <span>{MONTHS[today.month - 1]}</span>
+                <span>{weekday}</span>
+              </header>
+              <div className="j-leaf__page">
+                <div className="j-leaf__day">
+                  <strong>{today.day}</strong>
+                  <span>
+                    <span className="j-hebrew" dir="rtl" lang="he">
+                      {hebrewDay.hebrew}
+                    </span>
+                    <br />
+                    {hebrewDay.english}
+                  </span>
+                </div>
+                {lead ? (
+                  <div className="j-leaf__story">
+                    <p className="j-story-card__year">
+                      {onThisDay ? "On this day, " : "Close to today, "}
+                      {formatHistoricalDate(
+                        lead.historicalDate,
+                        lead.entryKind,
+                        lead.observanceRule,
+                      )}
+                    </p>
+                    <h2 className="j-today__title">{lead.title}</h2>
+                    {lead.excerpt ? (
+                      <p className="j-serif">{lead.excerpt}</p>
+                    ) : null}
+                    <Button href={`/history/${lead.slug}`}>
+                      Read the full story
+                    </Button>
+                    {others.map((entry) => (
+                      <p key={entry._id}>
+                        Also on this day:{" "}
+                        <a href={`/history/${entry.slug}`}>{entry.title}</a>
+                      </p>
+                    ))}
+                  </div>
                 ) : null}
-                <Button href={`/history/${lead.slug}`}>
-                  Read the full story
-                </Button>
-                {others.map((entry) => (
-                  <p key={entry._id}>
-                    Also on this day:{" "}
-                    <a href={`/history/${entry.slug}`}>{entry.title}</a>
-                  </p>
-                ))}
-              </article>
-            ) : null}
+              </div>
+            </article>
           </div>
         </section>
+        <div aria-hidden="true" className="j-weave" />
 
         <section className="j-pad" id="year">
           <div className="j-row">
             <h2 className="j-h2">Walk through the year</h2>
             <p className="j-copy" style={{ maxWidth: "34ch" }}>
-              {entries.length} stories and counting. Find your birthday, or
-              follow a thread across the centuries.
+              {entries.length} stories and counting. Every gold line is a day
+              that has one. Turn the wheel to find yours.
             </p>
           </div>
-          <YearBrowser month={today.month} stories={stories} />
+          <YearBrowser stories={stories} today={today} />
         </section>
 
         <section className="j-pad j-cream" id="browse">
-          <h2 className="j-h2">Follow a thread</h2>
-          <h3 className="j-hubs__label">By topic</h3>
-          <HubLinks hubs={collectHubs(entries, "topic")} />
-          <h3 className="j-hubs__label">By place</h3>
-          <HubLinks hubs={collectHubs(entries, "region")} />
+          <div className="j-row">
+            <h2 className="j-h2">Follow a thread</h2>
+            <p className="j-copy" style={{ maxWidth: "34ch" }}>
+              Each bead is a story, strung on the year it happened.
+            </p>
+          </div>
+          <Threads hubs={collectHubs(entries, "topic")} label="By topic" />
+          <Threads hubs={collectHubs(entries, "region")} label="By place" />
           <h3 className="j-hubs__label">By month</h3>
           <HubLinks hubs={collectHubs(entries, "month")} />
         </section>

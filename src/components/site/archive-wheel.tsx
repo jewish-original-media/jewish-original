@@ -1,25 +1,10 @@
 import Image from "next/image";
 
 import type { HistoryEntrySummary } from "@/content/history/types";
-import { MONTHS } from "@/lib/history/calendar";
 import { civilDateParts } from "@/lib/history/on-this-day";
+import { DAYS, dayOfYear, MONTH_SPOTS, spoke } from "@/lib/history/year-wheel";
 
 import { Button } from "./button";
-
-const DAY = 86_400_000;
-/** 0 to 365, counted in a leap year so February 29 has its place. */
-const dayOfYear = (month: number, day: number) =>
-  Math.round((Date.UTC(2024, month - 1, day) - Date.UTC(2024, 0, 1)) / DAY);
-
-const point = (day: number, radius: number) => {
-  const turn = (day / 366) * 2 * Math.PI - Math.PI / 2;
-  return [
-    (300 + radius * Math.cos(turn)).toFixed(1),
-    (300 + radius * Math.sin(turn)).toFixed(1),
-  ];
-};
-const spoke = (day: number, from: number, to: number) =>
-  `M${point(day, from)}L${point(day, to)}`;
 
 /** The year as a ring: one line a day, gold where our archive has a story. */
 export function ArchiveWheel({
@@ -36,7 +21,7 @@ export function ArchiveWheel({
   }
   const now = civilDateParts();
   const today = dayOfYear(now.month, now.day);
-  const days = Array.from({ length: 366 }, (_, day) => day);
+  const days = Array.from({ length: DAYS }, (_, day) => day);
 
   return (
     <section className="j-pad j-archive">
@@ -63,14 +48,11 @@ export function ArchiveWheel({
                 .join("")}
             />
             <path className="j-wheel__today" d={spoke(today, 198, 274)} />
-            {MONTHS.map((month, index) => {
-              const [x, y] = point(dayOfYear(index + 1, 15), 285);
-              return (
-                <text key={month} x={x} y={y}>
-                  {month.slice(0, 3)}
-                </text>
-              );
-            })}
+            {MONTH_SPOTS.map(({ name, x, y }) => (
+              <text key={name} x={x} y={y}>
+                {name.slice(0, 3)}
+              </text>
+            ))}
           </svg>
           <Image
             alt=""

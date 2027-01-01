@@ -99,13 +99,17 @@ export function Studio({ stories }: { stories: DayStory[] }) {
 
   // The shop keeps the visitor's own hours. ?light=dusk shows a set one.
   useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get("light");
+    const query = new URLSearchParams(window.location.search);
+    const day = query.get("date");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) setDate(day);
+    const asked = query.get("light");
     const fixed = LIGHTS.find((option) => option === asked);
     if (fixed) chosenLight.current = true;
     const read = () => {
       if (!chosenLight.current) setLight(lightAt(momentOf(new Date())));
     };
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+
     if (fixed) setLight(fixed);
     read();
     const timer = setInterval(read, 5 * 60 * 1000);
