@@ -345,8 +345,8 @@ a.j-card:hover {
 .j-hero__text {
   position: relative;
   z-index: 1;
-  max-width: 780px;
-  padding: clamp(40px, 5.6vw, 100px) var(--j-pad) clamp(28px, 27vw, 500px);
+  max-width: 940px;
+  padding: clamp(40px, 5.2vw, 100px) var(--j-pad) clamp(28px, 25vw, 450px);
   pointer-events: none;
 }
 .j-hero__text > * {
@@ -1417,6 +1417,12 @@ a.j-card:hover {
 .j-actions a {
   padding: 10px 8px;
 }
+@media (min-width: 821px) {
+  .j-hero .j-h1 {
+    white-space: nowrap;
+    font-size: clamp(2.5rem, 4.4vw, 4.875rem);
+  }
+}
 .j-hero .j-lead {
   max-width: 21em;
 }
@@ -1723,7 +1729,7 @@ a.j-card:hover {
   border-radius: 50%;
   background: var(--j-white);
   color: var(--j-navy);
-  opacity: 0.75;
+  opacity: 0.92;
   cursor: pointer;
 }
 .j-motion:hover,
