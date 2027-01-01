@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -8,7 +7,8 @@ import {
   buildPageMetadata,
   isPreviewDeployment,
 } from "@/lib/seo/site";
-import { jewishTodayUrl, siteConfig, yourDayUrl } from "@/lib/site";
+import { Doors } from "@/components/site/doors";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
@@ -136,83 +136,11 @@ export default function AboutPage() {
 
       {isPreviewDeployment() ? <FoundersLetter /> : null}
 
-      <section className="j-pad j-cream">
-        <div className="j-row">
-          <h2 className="j-h2">One house, many rooms</h2>
-          <p style={{ maxWidth: "34ch" }}>
-            Jewish Original Media is the home for everything we make.
-          </p>
-        </div>
-        <div className="j-cards">
-          <a className="j-card j-room" href={jewishTodayUrl}>
-            <span className="j-room__mark">
-              Jewish
-              <br />
-              Today
-            </span>
-            <span>Being Jewish today, on one page</span>
-          </a>
-          <Link className="j-card j-room" href="/history">
-            <span className="j-room__mark">
-              <Image
-                alt="On This Day in Jewish History"
-                height={934}
-                sizes="150px"
-                src="/brand/otd-seal.png"
-                width={944}
-              />
-            </span>
-            <span>A daily dose of Jewish history</span>
-          </Link>
-          <Link className="j-card j-room" href="/podcasts">
-            <span className="j-room__mark">
-              <Image
-                alt="The Two Tall Jews Show"
-                height={469}
-                sizes="180px"
-                src="/brand/ttjs-logo.png"
-                width={577}
-              />
-            </span>
-            <span>Long talks on the people, places and ideas that make us</span>
-          </Link>
-          <a className="j-card j-room" href="https://kesher.jewishoriginal.com">
-            <span className="j-room__mark">
-              <span>
-                Kesher
-                <br />
-                <span className="j-hebrew" dir="rtl" lang="he">
-                  קשר
-                </span>
-              </span>
-            </span>
-            <span>The daily game of Jewish connections</span>
-          </a>
-          <a
-            className="j-card j-room"
-            href="https://timeline.jewishoriginal.com"
-          >
-            <span className="j-room__mark">
-              The Jewish
-              <br />
-              History
-              <br />
-              Timeline
-            </span>
-            <span>Our story across time and place, open in preview</span>
-          </a>
-          <a className="j-card j-room" href={yourDayUrl}>
-            <span className="j-room__mark">
-              Your
-              <br />
-              Jewish
-              <br />
-              Day
-            </span>
-            <span>Their Hebrew date, made into a print for the wall</span>
-          </a>
-        </div>
-      </section>
+      <Doors title="One house, many doors">
+        Jewish Original Media is the home
+        <br />
+        for everything we make.
+      </Doors>
 
       <section className="j-pad">
         <h2 className="j-h2" style={{ paddingBottom: 36 }}>

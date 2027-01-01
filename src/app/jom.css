@@ -1345,24 +1345,6 @@ a.j-card:hover {
 .j-letter__art img {
   object-position: 70% 60%;
 }
-.j-room {
-  align-items: center;
-  text-align: center;
-}
-.j-room__mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 150px;
-  font-size: 1.75rem;
-  font-weight: 500;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-.j-room__mark img {
-  width: auto;
-  height: 145px;
-}
 .j .j-steps {
   display: flex;
   flex-wrap: wrap;

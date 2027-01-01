@@ -91,7 +91,19 @@ const VIEWS: Record<
   },
 };
 
-export function Doors() {
+export function Doors({
+  title = "Where to first?",
+  children = (
+    <>
+      Six doors into one story.
+      <br />
+      Every one of them is open.
+    </>
+  ),
+}: {
+  title?: string;
+  children?: ReactNode;
+}) {
   return (
     <section className="j-doors" id="doors">
       <svg aria-hidden="true" height="0" width="0">
@@ -106,12 +118,8 @@ export function Doors() {
         ))}
       </svg>
       <div className="j-row">
-        <h2 className="j-h2">Where to first?</h2>
-        <p className="j-italic">
-          Six doors into one story.
-          <br />
-          Every one of them is open.
-        </p>
+        <h2 className="j-h2">{title}</h2>
+        <p className="j-italic">{children}</p>
       </div>
       <ul className="j-doors__row">
         {products.map(({ id, name, line, href, isNew }) => {
